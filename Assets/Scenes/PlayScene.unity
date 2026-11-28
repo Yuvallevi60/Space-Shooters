@@ -706,7 +706,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1111803202}
-        m_TargetAssemblyTypeName: PasueMenuHandler, Assembly-CSharp
+        m_TargetAssemblyTypeName: PauseMenuHandler, Assembly-CSharp
         m_MethodName: Continue
         m_Mode: 1
         m_Arguments:
@@ -839,7 +839,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1111803202}
-        m_TargetAssemblyTypeName: PasueMenuHandler, Assembly-CSharp
+        m_TargetAssemblyTypeName: PauseMenuHandler, Assembly-CSharp
         m_MethodName: EndGame
         m_Mode: 1
         m_Arguments:

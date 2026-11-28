@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4104519147120972773}
   - component: {fileID: 2238239791869294417}
   m_Layer: 0
-  m_Name: ExploasionEffect
+  m_Name: ExplosionEffect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

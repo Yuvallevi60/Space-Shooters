@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PasueMenuHandler : MonoBehaviour
+public class PauseMenuHandler : MonoBehaviour
 {
     // return to the game - exit 'pause mode'
     public void Continue()

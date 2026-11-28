@@ -4,6 +4,8 @@ A 2D mobile space shooter made in Unity and C#, built solo in 2024.
 
 You fly a spaceship, shoot down waves of enemies, collect coins and power-ups, and spend your coins on permanent upgrades between runs.
 
+**▶ [Play in your browser](https://yuvallevi60.github.io/Space-Shooters/)** (WebGL build, no install needed. On a computer: click and drag to use the joystick, or move with WASD/arrow keys, and shoot with the crosshair button or Space.)
+
 ![Gameplay](docs/screenshots/gameplay.png)
 
 ## Features

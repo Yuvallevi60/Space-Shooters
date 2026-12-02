@@ -70,8 +70,8 @@ public class Player : MonoBehaviour, IDamageable
         while (magnetTimer < magnetDuration)
         {
             magnetTimer += Time.deltaTime;
-            foreach (GameObject coin in GameObject.FindGameObjectsWithTag("Coin"))
-                coin.GetComponent<Coin>().PullToPlayer();
+            foreach (Coin coin in Coin.ActiveCoins)
+                coin.PullToPlayer(transform);
             
             yield return null;
         }

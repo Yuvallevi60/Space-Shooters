@@ -13,11 +13,15 @@ public class EnemyShotController : MonoBehaviour, IDamageDealer
 
     public ParticleSystem HitExploasionEffect;
 
+    void Start()
+    {
+        Destroy(gameObject, lifeTime); // Scheduled once, instead of a new coroutine every frame
+    }
+
     // Update is called once per frame
     void Update()
     {
         transform.Translate(speed * Time.deltaTime * direction, Space.World);
-        StartCoroutine(nameof(SelfDestruct));
     }
 
     public void Initialize(Vector2 targetPos, float speed)
@@ -44,11 +48,5 @@ public class EnemyShotController : MonoBehaviour, IDamageDealer
             Instantiate(HitExploasionEffect, transform.position, Quaternion.identity);
             Destroy(gameObject);
         }
-    }
-
-    IEnumerator SelfDestruct()
-    {
-        yield return new WaitForSeconds(lifeTime);
-        Destroy(gameObject);
     }
 }

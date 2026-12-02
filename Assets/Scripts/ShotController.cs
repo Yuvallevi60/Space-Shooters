@@ -14,12 +14,12 @@ public class ShotController : MonoBehaviour, IDamageDealer
     void Start()
     {
         strngth *= GameManager.Instance.playerStats.GetStatValue("Strength");
+        Destroy(gameObject, lifeTime); // Scheduled once, instead of a new coroutine every frame
     }
 
     void Update()
     {
         transform.Translate(speed * Time.deltaTime * Vector2.up);
-        StartCoroutine(nameof(SelfDestruct));
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -37,10 +37,4 @@ public class ShotController : MonoBehaviour, IDamageDealer
             Destroy(gameObject, destroyDelay);
         }
     }
-
-    IEnumerator SelfDestruct()
-    {
-        yield return new WaitForSeconds(lifeTime);
-        Destroy(gameObject);
-    }    
 }

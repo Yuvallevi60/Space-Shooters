@@ -13,8 +13,19 @@ public class ShotController : MonoBehaviour, IDamageDealer
 
     void Start()
     {
+        // Stays in Start: runs once per object, not on every reuse from the pool
         strngth *= GameManager.Instance.playerStats.GetStatValue("Strength");
-        Destroy(gameObject, lifeTime); // Scheduled once, instead of a new coroutine every frame
+    }
+
+    // Runs on every reuse: undo what a previous hit turned off, start a fresh lifetime
+    private void OnEnable()
+    {
+        GetComponent<Collider2D>().enabled = true;
+        GetComponent<SpriteRenderer>().enabled = true;
+        TrailRenderer trail = GetComponent<TrailRenderer>();
+        trail.enabled = true;
+        trail.Clear(); // Otherwise the trail streaks from the previous position
+        StartCoroutine(DespawnAfter(lifeTime));
     }
 
     void Update()
@@ -34,7 +45,15 @@ public class ShotController : MonoBehaviour, IDamageDealer
             GetComponent<Collider2D>().enabled = false;
             GetComponent<SpriteRenderer>().enabled = false;
             GetComponent<TrailRenderer>().enabled = false;
-            Destroy(gameObject, destroyDelay);
+            StopAllCoroutines(); // Cancel the lifetime timer
+            StartCoroutine(DespawnAfter(destroyDelay));
         }
+    }
+
+    // Game time, so it pauses with the game
+    private IEnumerator DespawnAfter(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        PooledObject.Despawn(gameObject);
     }
 }

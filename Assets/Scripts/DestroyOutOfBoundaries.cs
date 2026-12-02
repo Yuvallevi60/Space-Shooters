@@ -28,7 +28,7 @@ public class DestroyOutOfBoundaries : MonoBehaviour
     {
         if ((transform.position.y > topY+offset) || (transform.position.y < bottomY-offset) || (transform.position.x > rightX+offset) || (transform.position.x < leftX-offset))
         {
-            Destroy(gameObject);
+            PooledObject.Despawn(gameObject); // Pooled objects go back to their pool, others are destroyed
         }
     }
 }

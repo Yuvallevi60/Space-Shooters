@@ -15,7 +15,7 @@ public class Player : MonoBehaviour, IDamageable
 
     [SerializeField] private GameObject Shield;
 
-    private bool isMagnetActive;
+    private Coroutine magnetCoroutine; // Running magnet effect, null when inactive
     private float magnetDuration; // Duration of the magnet effect
 
     void Start()
@@ -57,11 +57,10 @@ public class Player : MonoBehaviour, IDamageable
 
     public void ActivateMagnet()
     {
-        if (!isMagnetActive)
-            isMagnetActive = true;
-        else
-            StopCoroutine(MagnetCoroutine());
-        StartCoroutine(MagnetCoroutine());
+        // Restart the timer: stop the running magnet (if any) before starting a new one
+        if (magnetCoroutine != null)
+            StopCoroutine(magnetCoroutine);
+        magnetCoroutine = StartCoroutine(MagnetCoroutine());
     }
 
     private IEnumerator MagnetCoroutine()
@@ -77,6 +76,6 @@ public class Player : MonoBehaviour, IDamageable
             yield return null;
         }
 
-        isMagnetActive = false;
+        magnetCoroutine = null;
     }
 }

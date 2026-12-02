@@ -14,12 +14,12 @@ public class DestroyOutOfBoundaries : MonoBehaviour
 
     private void Start()
     {
-        GameObject Boundaries = GameObject.Find("Boundaries");
+        Boundaries boundaries = Boundaries.Instance;
 
-        leftX = Boundaries.transform.Find("Left").gameObject.transform.position.x;
-        topY = Boundaries.transform.Find("Top").gameObject.transform.position.y;
-        rightX = Boundaries.transform.Find("Right").gameObject.transform.position.x;
-        bottomY = Boundaries.transform.Find("Bottom").gameObject.transform.position.y;
+        leftX = boundaries.LeftX;
+        topY = boundaries.TopY;
+        rightX = boundaries.RightX;
+        bottomY = boundaries.BottomY;
     }
 
 

@@ -18,10 +18,9 @@ public class EnemyShooting : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
-        if (player != null)
+        if (Player.Instance != null)
         {
-            playerTransform = player.transform;
+            playerTransform = Player.Instance.transform;
         }
 
         lastShootTime = Time.time;

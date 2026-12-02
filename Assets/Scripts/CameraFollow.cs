@@ -14,14 +14,12 @@ public class CameraFollow : MonoBehaviour
 
     private void Start()
     {
-        float worldScale = GameManager.Instance.gameSettings.WorldScale;
-        GameObject boundaries = GameObject.Find("Boundaries");
-
-        // Get the positions of the boundary children and adjust them acording to the "World Sale"
-        leftX = boundaries.transform.Find("Left").position.x * worldScale;
-        topY = boundaries.transform.Find("Top").position.y * worldScale;
-        rightX = boundaries.transform.Find("Right").position.x * worldScale;
-        bottomY = boundaries.transform.Find("Bottom").position.y * worldScale;
+        // Boundaries already applies the World Scale in Awake, so no extra multiplication here
+        Boundaries boundaries = Boundaries.Instance;
+        leftX = boundaries.LeftX;
+        topY = boundaries.TopY;
+        rightX = boundaries.RightX;
+        bottomY = boundaries.BottomY;
 
         // Calculate the screen's width and height in world units
         float cameraHeight = Camera.main.orthographicSize;

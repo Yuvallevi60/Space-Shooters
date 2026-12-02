@@ -4,9 +4,32 @@ using UnityEngine;
 
 public class Boundaries : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    // Single scene instance; other scripts read the edges from here instead of GameObject.Find
+    public static Boundaries Instance { get; private set; }
+
+    private Transform left, top, right, bottom;
+
+    // World-space edges (already include the World Scale)
+    public float LeftX => left.position.x;
+    public float TopY => top.position.y;
+    public float RightX => right.position.x;
+    public float BottomY => bottom.position.y;
+
+    // Awake runs before every Start, so readers always get the scaled values
+    private void Awake()
     {
-        gameObject.transform.localScale = Vector3.one * GameManager.Instance.gameSettings.WorldScale;
+        Instance = this;
+        transform.localScale = Vector3.one * GameManager.Instance.gameSettings.WorldScale;
+
+        left = transform.Find("Left");
+        top = transform.Find("Top");
+        right = transform.Find("Right");
+        bottom = transform.Find("Bottom");
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 }

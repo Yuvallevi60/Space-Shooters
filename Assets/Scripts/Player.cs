@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class Player : MonoBehaviour, IDamageable
 {
+    // The single player in the scene, so enemies don't need FindGameObjectWithTag
+    public static Player Instance { get; private set; }
+
     private float maxHealth;
     [SerializeField] private float health;
     [SerializeField] private HealthBar healthBar;
@@ -17,6 +20,17 @@ public class Player : MonoBehaviour, IDamageable
 
     private Coroutine magnetCoroutine; // Running magnet effect, null when inactive
     private float magnetDuration; // Duration of the magnet effect
+
+    private void Awake()
+    {
+        Instance = this;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
+    }
 
     void Start()
     {

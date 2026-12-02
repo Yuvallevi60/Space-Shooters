@@ -8,7 +8,7 @@ public class StatsMenu : MonoBehaviour
     [SerializeField] private TextMeshProUGUI gamesPlayed;
     [SerializeField] private TextMeshProUGUI recordScore;
     [SerializeField] private TextMeshProUGUI totalCoins;
-    [SerializeField] private TextMeshProUGUI spendedCoins;
+    [SerializeField] private TextMeshProUGUI spentCoins;
     [SerializeField] private TextMeshProUGUI enemiesKilled;
 
 
@@ -33,7 +33,7 @@ public class StatsMenu : MonoBehaviour
         gamesPlayed.text = $"Games Played: {GameManager.Instance.gameStats.GamesPlayed}";
         recordScore.text = $"Best Score: {GameManager.Instance.gameStats.RecordScore}";
         totalCoins.text = $"Total Coins: {GameManager.Instance.gameStats.TotalCoins}";
-        spendedCoins.text = $"Spended Coins: {GameManager.Instance.gameStats.SpendedCoins}";
+        spentCoins.text = $"Spent Coins: {GameManager.Instance.gameStats.SpentCoins}";
         enemiesKilled.text = $"Enemies Killed: {GameManager.Instance.gameStats.TotalEnemiesKilled}";
     }
 }

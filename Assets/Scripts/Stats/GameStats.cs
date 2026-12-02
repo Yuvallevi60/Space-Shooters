@@ -7,7 +7,7 @@ public class GameStats
     public int GamesPlayed;
     public int RecordScore;
     public float TotalCoins;
-    public float SpendedCoins;
+    public float SpentCoins;
     public int TotalEnemiesKilled;
 
     public GameStats() 

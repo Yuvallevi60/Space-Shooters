@@ -2164,7 +2164,7 @@ GameObject:
   - component: {fileID: 363630196}
   - component: {fileID: 363630195}
   m_Layer: 5
-  m_Name: Spended Coins Text
+  m_Name: Spent Coins Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2190,7 +2190,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Spended Coins: '
+  m_text: 'Spent Coins: '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -8080,7 +8080,7 @@ MonoBehaviour:
     GamesPlayed: 0
     RecordScore: 0
     TotalCoins: 0
-    SpendedCoins: 0
+    SpentCoins: 0
     TotalEnemiesKilled: 0
   isPlaying: 0
   isPaused: 0
@@ -8730,7 +8730,7 @@ MonoBehaviour:
   gamesPlayed: {fileID: 203010259}
   recordScore: {fileID: 998870371}
   totalCoins: {fileID: 18406142}
-  spendedCoins: {fileID: 363630195}
+  spentCoins: {fileID: 363630195}
   enemiesKilled: {fileID: 17885150}
 --- !u!1 &1991154500
 GameObject:

@@ -49,7 +49,7 @@ public class EnemyShooting : MonoBehaviour
         {           
             Vector2 playerPos = playerTransform.position; 
 
-            GameObject shot = Instantiate(ShotPrefab,transform.position, Quaternion.identity); 
+            GameObject shot = PoolManager.Spawn(ShotPrefab, transform.position, Quaternion.identity);
 
             // Initialize the shot with the target position and speed
             EnemyShotController shotMover = shot.GetComponent<EnemyShotController>();

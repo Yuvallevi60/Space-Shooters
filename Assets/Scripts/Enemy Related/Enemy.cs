@@ -50,8 +50,8 @@ public class Enemy : MonoBehaviour, IDamageable, IDamageDealer
         if (damage > 0)
         {
             transform.position += new Vector3(0, pushBackDistance, 0); // Push back
-            Instantiate(BloodDropEffect, transform.position, Quaternion.identity); //blood effect
-            GameObject dPopup = Instantiate(damagePopup, transform.position, Quaternion.identity); //Damage Popup
+            PoolManager.Spawn(BloodDropEffect, transform.position, Quaternion.identity); //blood effect
+            GameObject dPopup = PoolManager.Spawn(damagePopup, transform.position, Quaternion.identity); //Damage Popup
             dPopup.GetComponent<DamagePopup>().SetDamageText(damage.ToString());
 
             health -= damage;
@@ -70,7 +70,7 @@ public class Enemy : MonoBehaviour, IDamageable, IDamageDealer
         EventManager.Instance.ScoreChanged(scorePoints); // Add score when chicken is killed              
         if (isDrop)
             HandleDrops();
-        Instantiate(ExploasionEffect, transform.position, Quaternion.identity); // ExploasionEffect
+        PoolManager.Spawn(ExploasionEffect, transform.position, Quaternion.identity); // ExploasionEffect
         Destroy(gameObject);
     }
 

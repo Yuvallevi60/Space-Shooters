@@ -13,12 +13,22 @@ public class EnemyShotController : MonoBehaviour, IDamageDealer
 
     public ParticleSystem HitExploasionEffect;
 
-    // Destroy is deferred to the end of the frame, so block a second hit in the same physics step
+    // Block a second hit in the same physics step (both would despawn and spawn a hit effect)
     private bool hasHit;
 
-    void Start()
+    // Runs on every reuse from the pool: reset the previous life and start a fresh lifetime
+    private void OnEnable()
     {
-        Destroy(gameObject, lifeTime); // Scheduled once, instead of a new coroutine every frame
+        hasHit = false;
+        GetComponent<TrailRenderer>().Clear(); // Otherwise the trail streaks from the previous position
+        StartCoroutine(DespawnAfter(lifeTime));
+    }
+
+    // Game time, so it pauses with the game
+    private IEnumerator DespawnAfter(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        PooledObject.Despawn(gameObject);
     }
 
     // Update is called once per frame
@@ -52,8 +62,8 @@ public class EnemyShotController : MonoBehaviour, IDamageDealer
             if (damageable != null)
                 DamageManager.Instance.Attack(this, damageable);
 
-            Instantiate(HitExploasionEffect, transform.position, Quaternion.identity);
-            Destroy(gameObject);
+            PoolManager.Spawn(HitExploasionEffect, transform.position, Quaternion.identity);
+            PooledObject.Despawn(gameObject);
         }
     }
 }

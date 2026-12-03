@@ -13,6 +13,9 @@ public class PooledObject : MonoBehaviour
     // Use instead of Destroy(gameObject): pooled objects go back to their pool, others are destroyed
     public static void Despawn(GameObject obj)
     {
+        if (obj == null)
+            return; // Already destroyed, e.g. while PlayScene unloads
+
         if (obj.TryGetComponent(out PooledObject pooled) && pooled.pool != null)
         {
             if (pooled.isReleased)

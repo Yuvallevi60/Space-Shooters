@@ -12,12 +12,20 @@ public class DamagePopup : MonoBehaviour
 
 
 
-    // Start is called before the first frame update
-    void Start()
+    // Runs on every reuse from the pool. The spawner sets the position before activating,
+    // so the offset is added to this spawn's position and doesn't pile up across reuses.
+    private void OnEnable()
     {
-        Destroy(gameObject, destroyTime);
         transform.localPosition += Offset;
-        transform.localPosition += new Vector3(UnityEngine.Random.Range(-XPosRange, XPosRange), 0, 0); 
+        transform.localPosition += new Vector3(UnityEngine.Random.Range(-XPosRange, XPosRange), 0, 0);
+        StartCoroutine(DespawnAfter(destroyTime));
+    }
+
+    // Game time, so it pauses with the game
+    private IEnumerator DespawnAfter(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        PooledObject.Despawn(gameObject);
     }
 
     // Update is called once per frame

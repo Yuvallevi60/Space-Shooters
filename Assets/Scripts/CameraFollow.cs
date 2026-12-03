@@ -32,8 +32,8 @@ public class CameraFollow : MonoBehaviour
         bottomY += (cameraHeight);
     }
 
-    // Update is called once per frame
-    void Update()
+    // LateUpdate runs after every Update, so the target has already moved this frame and the camera never lags behind
+    void LateUpdate()
     {
         if (GameManager.Instance.gameSettings.WorldScale > 1)
         {

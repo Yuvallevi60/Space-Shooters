@@ -39,7 +39,9 @@ public class Player : MonoBehaviour, IDamageable
         healthBar.SetMaxHealth(maxHealth);
         magnetDuration = GameManager.Instance.playerStats.MagnetDuration;
 
-        AutoHealPerSec = maxHealth / 100 * GameManager.Instance.playerStats.AutoHealPrecent;
+        // HealRate is a multiplier on the base auto-heal rate (1 = base rate).
+        AutoHealPerSec = maxHealth / 100 * GameManager.Instance.playerStats.AutoHealPrecent
+            * GameManager.Instance.playerStats.GetStatValue("HealRate");
         InvokeRepeating(nameof(AutoHeal), 1, 1);
     }
 

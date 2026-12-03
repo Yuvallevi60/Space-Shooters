@@ -26,7 +26,7 @@ public class UIManager : MonoBehaviour
     private void OnDisable()
     {
         EventManager.Instance.OnScoreChanged -= AddScore;
-        EventManager.Instance.OnScoreChanged -= AddScore;
+        EventManager.Instance.OnMoneyChanged -= AddMoney;
         EventManager.Instance.OnToggleGamePause -= TogglePauseMenu;
     }
 

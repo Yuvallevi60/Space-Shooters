@@ -36,6 +36,10 @@ public class Coin : MonoBehaviour
 
             GetComponent<AudioSource>().Play();
 
+            // collected: leave the magnet list now so the hidden coin isn't pulled while its sound plays
+            ActiveCoins.Remove(this);
+            isPulled = false;
+
             // delied destory of the coin for the sound to be played
             GetComponent<Collider2D>().enabled = false;
             GetComponent<SpriteRenderer>().enabled = false;

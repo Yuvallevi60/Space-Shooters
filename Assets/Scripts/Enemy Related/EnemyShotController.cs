@@ -13,6 +13,9 @@ public class EnemyShotController : MonoBehaviour, IDamageDealer
 
     public ParticleSystem HitExploasionEffect;
 
+    // Destroy is deferred to the end of the frame, so block a second hit in the same physics step
+    private bool hasHit;
+
     void Start()
     {
         Destroy(gameObject, lifeTime); // Scheduled once, instead of a new coroutine every frame
@@ -41,6 +44,10 @@ public class EnemyShotController : MonoBehaviour, IDamageDealer
     {
         if (collision.gameObject.CompareTag("Player") || collision.gameObject.CompareTag("Shot") || collision.gameObject.CompareTag("PlayerShield"))
         {
+            if (hasHit)
+                return;
+            hasHit = true;
+
             IDamageable damageable = collision.GetComponent<IDamageable>();
             if (damageable != null)
                 DamageManager.Instance.Attack(this, damageable);

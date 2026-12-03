@@ -11,6 +11,9 @@ public class ShotController : MonoBehaviour, IDamageDealer
 
     [SerializeField] private float destroyDelay = 1.0f;
 
+    // One shot hits one target, even if it overlaps several in the same physics step
+    private bool hasHit;
+
     void Start()
     {
         // Stays in Start: runs once per object, not on every reuse from the pool
@@ -20,6 +23,7 @@ public class ShotController : MonoBehaviour, IDamageDealer
     // Runs on every reuse: undo what a previous hit turned off, start a fresh lifetime
     private void OnEnable()
     {
+        hasHit = false;
         GetComponent<Collider2D>().enabled = true;
         GetComponent<SpriteRenderer>().enabled = true;
         TrailRenderer trail = GetComponent<TrailRenderer>();
@@ -37,6 +41,10 @@ public class ShotController : MonoBehaviour, IDamageDealer
     {
         if (collision.gameObject.CompareTag("Enemy") || collision.gameObject.CompareTag("Enemy Shot"))
         {
+            if (hasHit)
+                return;
+            hasHit = true;
+
             IDamageable damageable = collision.GetComponent<IDamageable>();
             if (damageable != null)
                 DamageManager.Instance.Attack(this, damageable);

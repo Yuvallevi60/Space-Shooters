@@ -24,9 +24,15 @@ public class Enemy : MonoBehaviour, IDamageable, IDamageDealer
     [SerializeField] private float DropRate;
     [SerializeField] private LootTable lootTable;
 
+    // Destroy is deferred to the end of the frame, so more hits can arrive in the same physics step
+    private bool isDead;
+
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        if (isDead)
+            return;
+
         if (other.gameObject.CompareTag("Player") || other.gameObject.CompareTag("PlayerShield"))
         {
             IDamageable damageable = other.GetComponent<IDamageable>();
@@ -38,6 +44,9 @@ public class Enemy : MonoBehaviour, IDamageable, IDamageDealer
 
     public void TakeDamage(float damage)
     {
+        if (isDead)
+            return;
+
         if (damage > 0)
         {
             transform.position += new Vector3(0, pushBackDistance, 0); // Push back
@@ -53,6 +62,10 @@ public class Enemy : MonoBehaviour, IDamageable, IDamageDealer
 
     protected void Death(bool isDrop)
     {
+        if (isDead)
+            return;
+        isDead = true;
+
         GameManager.Instance.currentPlayStats.EnemiesKilled++;
         EventManager.Instance.ScoreChanged(scorePoints); // Add score when chicken is killed              
         if (isDrop)

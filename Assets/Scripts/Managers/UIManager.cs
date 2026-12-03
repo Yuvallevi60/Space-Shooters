@@ -6,14 +6,15 @@ using UnityEngine;
 public class UIManager : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI ScoreText;
-    private int score;
-    private int scoreToAdd;
-
     [SerializeField] private TextMeshProUGUI MoneyText;
-    private int money;
-    private int moneyToAdd;
+
+    // How long the HUD counters take to roll to a new value, whatever the gap size
+    [SerializeField] private float catchUpTime = 0.5f;
 
     [SerializeField] private GameObject PauseMenu;
+
+    private readonly RollingCounter scoreCounter = new RollingCounter();
+    private readonly RollingCounter moneyCounter = new RollingCounter();
 
 
     private void OnEnable()
@@ -32,36 +33,67 @@ public class UIManager : MonoBehaviour
 
     public void Update()
     {
-        if (scoreToAdd != 0)
-        {
-            score++;
-            ScoreText.text = score.ToString();
-            scoreToAdd--;
-        }
+        CurrentPlayStats stats = GameManager.Instance.currentPlayStats;
+        if (stats == null)
+            return;
 
-        if (moneyToAdd > 0)
-        {
-            money++;
-            MoneyText.text = money.ToString();
-            moneyToAdd--;
-        }
+        // Unscaled time, so the counters still finish while paused / on Game Over (timeScale 0)
+        float deltaTime = Time.unscaledDeltaTime;
+        scoreCounter.Tick(ScoreText, stats.Score, catchUpTime, deltaTime);
+        moneyCounter.Tick(MoneyText, stats.Coins, catchUpTime, deltaTime);
     }
 
 
     public void AddScore(int points)
     {
-        scoreToAdd += points;
         GameManager.Instance.currentPlayStats.Score += points;
     }
 
     public void AddMoney(int amount)
     {
-        moneyToAdd += amount;
         GameManager.Instance.currentPlayStats.Coins += amount;
     }
 
     public void TogglePauseMenu(bool toggle)
     {
         PauseMenu.SetActive(toggle);
+    }
+
+
+    // A displayed number that rolls toward the real value instead of jumping to it
+    private class RollingCounter
+    {
+        // Keeps a tiny leftover gap (e.g. 4.8 -> 5) from crawling
+        private const float MinSpeed = 1f;
+
+        private float shownValue;
+        private int target;
+        private float speed;
+        private int lastWritten = int.MinValue; // forces the first write
+
+        public void Tick(TextMeshProUGUI text, int newTarget, float catchUpTime, float deltaTime)
+        {
+            // Recompute the speed only when the target moves, so every gap closes in about catchUpTime
+            if (newTarget != target)
+            {
+                target = newTarget;
+                speed = catchUpTime > 0f
+                    ? Mathf.Max(Mathf.Abs(target - shownValue) / catchUpTime, MinSpeed)
+                    : float.PositiveInfinity;
+            }
+
+            // MoveTowards lands exactly on the target, in either direction
+            shownValue = Mathf.MoveTowards(shownValue, target, speed * deltaTime);
+
+            // Truncate toward zero, so we never show a number before reaching it
+            int shown = (int)shownValue;
+
+            // Only build a new string when the visible number changes
+            if (shown != lastWritten)
+            {
+                lastWritten = shown;
+                text.text = shown.ToString();
+            }
+        }
     }
 }

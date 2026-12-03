@@ -40,7 +40,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        if (!GameManager.Instance.isPaused)
+        if (GameManager.Instance.CanPlayerAct)
         {
             MoveByKeyboard();
             MoveByVirtualJoystick();
@@ -55,7 +55,7 @@ public class PlayerController : MonoBehaviour
 
     public void Shoot()
     {
-        if (!GameManager.Instance.isPaused)
+        if (GameManager.Instance.CanPlayerAct)
         {
             Vector2 shotPosition = new(transform.position.x, transform.position.y + 1);
             PooledObject shot = shotPool.Get();

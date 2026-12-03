@@ -18,6 +18,10 @@ public class GameManager : MonoBehaviour
 
     public bool isPlaying;
     public bool isPaused;
+    public bool isGameOver;
+
+    // True while a game is running and not paused or over
+    public bool CanPlayerAct => isPlaying && !isPaused && !isGameOver;
 
     // Awake is called when the script is being loaded
     void Awake()
@@ -54,18 +58,26 @@ public class GameManager : MonoBehaviour
     private void Update()
     {
         if (UnityEngine.Input.GetKeyUp(KeyCode.Escape))
-        {
-            if (isPlaying)
-                EventManager.Instance.ToggleGamePause(!isPaused);
-            else
-                ExitGame();
-        }
+            HandleEscape();
+    }
+
+    private void HandleEscape()
+    {
+        // No pause menu over the Game Over screen
+        if (isGameOver)
+            return;
+
+        if (isPlaying)
+            EventManager.Instance.ToggleGamePause(!isPaused);
+        else
+            ExitGame();
     }
 
     public void StartGame()
     {
         currentPlayStats = new CurrentPlayStats();
         isPlaying = true;
+        isGameOver = false;
         SceneManager.LoadScene(1);
         Time.timeScale = 1; // in case it was pause/game-over
     }
@@ -82,6 +94,11 @@ public class GameManager : MonoBehaviour
     // called when the player lose the game or end it menuly
     public void GameOver()
     {
+        // Count each game only once, even if Game Over is raised again
+        if (isGameOver)
+            return;
+
+        isGameOver = true;
         UpdateGameStats();
         Time.timeScale = 0;
     }
@@ -91,6 +108,7 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1;
         isPlaying = false;
+        isGameOver = false;
         SceneManager.LoadScene(0);
     }
 

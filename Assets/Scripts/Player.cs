@@ -48,7 +48,7 @@ public class Player : MonoBehaviour, IDamageable
         if (damage > 0 && !Shield.activeInHierarchy)
         {   
             UpdateHealth(-damage);
-            if (health <= 0)
+            if (health <= 0 && !GameManager.Instance.isGameOver)
                 EventManager.Instance.GameOver();
         }
     }

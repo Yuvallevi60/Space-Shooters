@@ -35,10 +35,12 @@ public class Enemy : MonoBehaviour, IDamageable, IDamageDealer
 
         if (other.gameObject.CompareTag("Player") || other.gameObject.CompareTag("PlayerShield"))
         {
+            // Die first: if this hit kills the player, GameOver saves the stats right away,
+            // so this enemy's kill and score must already be counted. Destroy is deferred, so Attack still works.
+            Death(false);
             IDamageable damageable = other.GetComponent<IDamageable>();
             if (damageable != null)
                 DamageManager.Instance.Attack(this, damageable);
-            Death(false);
         }
     }
 

@@ -21,14 +21,14 @@ public class UIManager : MonoBehaviour
     {
         EventManager.Instance.OnScoreChanged += AddScore;
         EventManager.Instance.OnMoneyChanged += AddMoney;
-        EventManager.Instance.OnToggleGamePause += TogglePauseMenu;
+        EventManager.Instance.OnGameStateChanged += OnGameStateChanged;
     }
 
     private void OnDisable()
     {
         EventManager.Instance.OnScoreChanged -= AddScore;
         EventManager.Instance.OnMoneyChanged -= AddMoney;
-        EventManager.Instance.OnToggleGamePause -= TogglePauseMenu;
+        EventManager.Instance.OnGameStateChanged -= OnGameStateChanged;
     }
 
     public void Update()
@@ -57,6 +57,15 @@ public class UIManager : MonoBehaviour
     public void TogglePauseMenu(bool toggle)
     {
         PauseMenu.SetActive(toggle);
+    }
+
+    // The pause menu is shown exactly while the game is Paused (resume or End Game hides it)
+    private void OnGameStateChanged(GameState from, GameState to)
+    {
+        if (to == GameState.Paused)
+            TogglePauseMenu(true);
+        else if (from == GameState.Paused)
+            TogglePauseMenu(false);
     }
 
 

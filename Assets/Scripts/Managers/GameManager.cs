@@ -22,22 +22,33 @@ public class GameManager : MonoBehaviour
     // True while a game is running and not paused or over
     public bool CanPlayerAct => State == GameState.Playing;
 
-    // Awake is called when the script is being loaded
+    // Awake is called when the script is being loaded.
+    // ManagersBootstrap creates it before the first scene loads and keeps it across scenes;
+    // SaveManager and EventManager run their Awake first (DefaultExecutionOrder).
     void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
         }
         else
         {
+            // A duplicate must not re-read the saves
             Destroy(gameObject);
+            return;
         }
 
         gameSettings = SaveManager.Instance.LoadGameSettings();
         gameStats = SaveManager.Instance.LoadGameStats();
         playerStats = SaveManager.Instance.LoadPlayerStats();
+
+        // Play pressed in the Editor with PlayScene open: this Awake runs before the scene's objects
+        // wake up, so start the game in place and they see a running game, as after StartGame
+        if (SceneManager.GetActiveScene().buildIndex == 1 && State == GameState.Menu)
+        {
+            SetState(GameState.Playing);
+            currentPlayStats = new CurrentPlayStats();
+        }
     }
 
     private void Update()

@@ -4,17 +4,19 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
+// Before GameManager, whose Awake loads the saves through Instance
+[DefaultExecutionOrder(-100)]
 public class SaveManager : MonoBehaviour
 {
     public static SaveManager Instance { get; private set; }
 
     // Awake is called when the script instance is being loaded
+    // (kept across scenes by ManagersBootstrap, which owns the root object)
     void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
         }
         else
         {

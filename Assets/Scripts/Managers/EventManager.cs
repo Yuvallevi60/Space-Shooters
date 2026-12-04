@@ -3,16 +3,18 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+// Before GameManager, whose Awake may already raise a state change
+[DefaultExecutionOrder(-100)]
 public class EventManager : MonoBehaviour
 {
     public static EventManager Instance;
 
+    // Kept across scenes by ManagersBootstrap, which owns the root object
     private void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
         }
         else 
             Destroy(gameObject);

@@ -24,25 +24,36 @@ public class Enemy : MonoBehaviour, IDamageable, IDamageDealer
     [SerializeField] private float DropRate;
     [SerializeField] private LootTable lootTable;
 
+    // Destroy is deferred to the end of the frame, so more hits can arrive in the same physics step
+    private bool isDead;
+
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        if (isDead)
+            return;
+
         if (other.gameObject.CompareTag("Player") || other.gameObject.CompareTag("PlayerShield"))
         {
+            // Die first: if this hit kills the player, GameOver saves the stats right away,
+            // so this enemy's kill and score must already be counted. Destroy is deferred, so Attack still works.
+            Death(false);
             IDamageable damageable = other.GetComponent<IDamageable>();
             if (damageable != null)
                 DamageManager.Instance.Attack(this, damageable);
-            Death(false);
         }
     }
 
     public void TakeDamage(float damage)
     {
+        if (isDead)
+            return;
+
         if (damage > 0)
         {
             transform.position += new Vector3(0, pushBackDistance, 0); // Push back
-            Instantiate(BloodDropEffect, transform.position, Quaternion.identity); //blood effect
-            GameObject dPopup = Instantiate(damagePopup, transform.position, Quaternion.identity); //Damage Popup
+            PoolManager.Spawn(BloodDropEffect, transform.position, Quaternion.identity); //blood effect
+            GameObject dPopup = PoolManager.Spawn(damagePopup, transform.position, Quaternion.identity); //Damage Popup
             dPopup.GetComponent<DamagePopup>().SetDamageText(damage.ToString());
 
             health -= damage;
@@ -53,11 +64,15 @@ public class Enemy : MonoBehaviour, IDamageable, IDamageDealer
 
     protected void Death(bool isDrop)
     {
+        if (isDead)
+            return;
+        isDead = true;
+
         GameManager.Instance.currentPlayStats.EnemiesKilled++;
         EventManager.Instance.ScoreChanged(scorePoints); // Add score when chicken is killed              
         if (isDrop)
             HandleDrops();
-        Instantiate(ExploasionEffect, transform.position, Quaternion.identity); // ExploasionEffect
+        PoolManager.Spawn(ExploasionEffect, transform.position, Quaternion.identity); // ExploasionEffect
         Destroy(gameObject);
     }
 

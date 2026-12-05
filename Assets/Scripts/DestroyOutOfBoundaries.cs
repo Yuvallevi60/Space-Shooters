@@ -14,12 +14,12 @@ public class DestroyOutOfBoundaries : MonoBehaviour
 
     private void Start()
     {
-        GameObject Boundaries = GameObject.Find("Boundaries");
+        Boundaries boundaries = Boundaries.Instance;
 
-        leftX = Boundaries.transform.Find("Left").gameObject.transform.position.x;
-        topY = Boundaries.transform.Find("Top").gameObject.transform.position.y;
-        rightX = Boundaries.transform.Find("Right").gameObject.transform.position.x;
-        bottomY = Boundaries.transform.Find("Bottom").gameObject.transform.position.y;
+        leftX = boundaries.LeftX;
+        topY = boundaries.TopY;
+        rightX = boundaries.RightX;
+        bottomY = boundaries.BottomY;
     }
 
 
@@ -28,7 +28,7 @@ public class DestroyOutOfBoundaries : MonoBehaviour
     {
         if ((transform.position.y > topY+offset) || (transform.position.y < bottomY-offset) || (transform.position.x > rightX+offset) || (transform.position.x < leftX-offset))
         {
-            Destroy(gameObject);
+            PooledObject.Despawn(gameObject); // Pooled objects go back to their pool, others are destroyed
         }
     }
 }

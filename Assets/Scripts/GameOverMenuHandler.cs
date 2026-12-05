@@ -11,14 +11,21 @@ public class GameOverMenuHandler : MonoBehaviour
 
     private void OnEnable()
     {
-        EventManager.Instance.OnGameOver += OpenMenu;
+        EventManager.Instance.OnGameStateChanged += OnGameStateChanged;
         EventManager.Instance.OnRecordBreak += ToggleNewRecordText;
     }
 
     private void OnDisable()
     {
-        EventManager.Instance.OnGameOver -= OpenMenu;
+        EventManager.Instance.OnGameStateChanged -= OnGameStateChanged;
         EventManager.Instance.OnRecordBreak -= ToggleNewRecordText;
+    }
+
+    // Open only once GameManager accepted the Game Over (stats and New Record are already updated)
+    private void OnGameStateChanged(GameState from, GameState to)
+    {
+        if (to == GameState.GameOver)
+            OpenMenu();
     }
 
     // active or deactive the menu
@@ -30,14 +37,14 @@ public class GameOverMenuHandler : MonoBehaviour
     // restart the game
     public void Restart()
     {
-        EventManager.Instance.StartGame();
+        GameManager.Instance.StartGame();
     }
 
     // return to the main menu
     public void EndGame()
     {
         GameOverMenu.SetActive(false);
-        GameManager.Instance.EndGame();
+        GameManager.Instance.ReturnToMenu();
     }
 
     public void ToggleNewRecordText(bool value)

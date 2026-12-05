@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemyShooting : MonoBehaviour
@@ -14,14 +13,17 @@ public class EnemyShooting : MonoBehaviour
     private float lastShootTime;
     private bool isReadyToShoot;
 
+    // Shared buffer for the camera frustum planes, refilled on each check so
+    // IsVisibleByCamera() does not allocate a new Plane[6] every frame.
+    private static readonly Plane[] frustumPlanes = new Plane[6];
+
 
     // Start is called before the first frame update
     void Start()
     {
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
-        if (player != null)
+        if (Player.Instance != null)
         {
-            playerTransform = player.transform;
+            playerTransform = Player.Instance.transform;
         }
 
         lastShootTime = Time.time;
@@ -50,7 +52,7 @@ public class EnemyShooting : MonoBehaviour
         {           
             Vector2 playerPos = playerTransform.position; 
 
-            GameObject shot = Instantiate(ShotPrefab,transform.position, Quaternion.identity); 
+            GameObject shot = PoolManager.Spawn(ShotPrefab, transform.position, Quaternion.identity);
 
             // Initialize the shot with the target position and speed
             EnemyShotController shotMover = shot.GetComponent<EnemyShotController>();
@@ -61,8 +63,8 @@ public class EnemyShooting : MonoBehaviour
 
     private bool IsVisibleByCamera()
     {
-        var planes = GeometryUtility.CalculateFrustumPlanes(Camera.main);
+        GeometryUtility.CalculateFrustumPlanes(Camera.main, frustumPlanes);
         var point = GetComponent<Collider2D>().bounds;
-        return GeometryUtility.TestPlanesAABB(planes, point);
+        return GeometryUtility.TestPlanesAABB(frustumPlanes, point);
     }
 }

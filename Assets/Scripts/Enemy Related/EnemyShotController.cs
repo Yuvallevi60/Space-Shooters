@@ -13,11 +13,28 @@ public class EnemyShotController : MonoBehaviour, IDamageDealer
 
     public ParticleSystem HitExploasionEffect;
 
+    // Block a second hit in the same physics step (both would despawn and spawn a hit effect)
+    private bool hasHit;
+
+    // Runs on every reuse from the pool: reset the previous life and start a fresh lifetime
+    private void OnEnable()
+    {
+        hasHit = false;
+        GetComponent<TrailRenderer>().Clear(); // Otherwise the trail streaks from the previous position
+        StartCoroutine(DespawnAfter(lifeTime));
+    }
+
+    // Game time, so it pauses with the game
+    private IEnumerator DespawnAfter(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        PooledObject.Despawn(gameObject);
+    }
+
     // Update is called once per frame
     void Update()
     {
         transform.Translate(speed * Time.deltaTime * direction, Space.World);
-        StartCoroutine(nameof(SelfDestruct));
     }
 
     public void Initialize(Vector2 targetPos, float speed)
@@ -37,18 +54,16 @@ public class EnemyShotController : MonoBehaviour, IDamageDealer
     {
         if (collision.gameObject.CompareTag("Player") || collision.gameObject.CompareTag("Shot") || collision.gameObject.CompareTag("PlayerShield"))
         {
+            if (hasHit)
+                return;
+            hasHit = true;
+
             IDamageable damageable = collision.GetComponent<IDamageable>();
             if (damageable != null)
                 DamageManager.Instance.Attack(this, damageable);
 
-            Instantiate(HitExploasionEffect, transform.position, Quaternion.identity);
-            Destroy(gameObject);
+            PoolManager.Spawn(HitExploasionEffect, transform.position, Quaternion.identity);
+            PooledObject.Despawn(gameObject);
         }
-    }
-
-    IEnumerator SelfDestruct()
-    {
-        yield return new WaitForSeconds(lifeTime);
-        Destroy(gameObject);
     }
 }

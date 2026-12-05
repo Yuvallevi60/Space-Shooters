@@ -28,7 +28,7 @@ public class MenuHandler : MonoBehaviour
 
     public void Play()
     {
-        EventManager.Instance.StartGame();
+        GameManager.Instance.StartGame();
     }
 
     public void ShowMenu(int pageValue)

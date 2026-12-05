@@ -1,7 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Net.Http.Headers;
-using System.Security.Cryptography.X509Certificates;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -73,7 +71,7 @@ public class UpgradesMenu : MonoBehaviour
         if (result) 
         {
             GameManager.Instance.gameStats.TotalCoins -= _upgradePrice;
-            GameManager.Instance.gameStats.SpendedCoins += _upgradePrice;
+            GameManager.Instance.gameStats.SpentCoins += _upgradePrice;
             SaveManager.Instance.SaveGameStats(GameManager.Instance.gameStats); // should change it to an event
 
             _coinsAmount.text = GameManager.Instance.gameStats.TotalCoins.ToString();

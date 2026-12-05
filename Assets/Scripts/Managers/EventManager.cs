@@ -3,40 +3,30 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+// Before GameManager, whose Awake may already raise a state change
+[DefaultExecutionOrder(-100)]
 public class EventManager : MonoBehaviour
 {
     public static EventManager Instance;
 
+    // Kept across scenes by ManagersBootstrap, which owns the root object
     private void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
         }
         else 
             Destroy(gameObject);
     }
 
 
-    public event Action OnStartGame;
-    public void StartGame()
+    // Notification only: raised by GameManager after a state change was accepted.
+    // To request a change, call GameManager (StartGame, Pause, Resume, GameOver, ReturnToMenu).
+    public event Action<GameState, GameState> OnGameStateChanged;
+    public void GameStateChanged(GameState from, GameState to)
     {
-        OnStartGame?.Invoke();
-    }
-
-
-    public event Action<bool> OnToggleGamePause;
-    public void ToggleGamePause(bool value)
-    {
-        OnToggleGamePause?.Invoke(value);
-    }
-
-
-    public event Action OnGameOver;
-    public void GameOver()
-    {
-        OnGameOver?.Invoke();
+        OnGameStateChanged?.Invoke(from, to);
     }
 
 

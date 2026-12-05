@@ -7,7 +7,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float SpeedByKeyboard;
     private float SpeedByVirtualStick;
 
-    [SerializeField] private GameObject ShotPrefab;
+    [SerializeField] private GameObject ShotPrefab; // Reused through PoolManager
 
     public VariableJoystick joystick;
 
@@ -20,7 +20,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        if (!GameManager.Instance.isPaused)
+        if (GameManager.Instance.CanPlayerAct)
         {
             MoveByKeyboard();
             MoveByVirtualJoystick();
@@ -35,10 +35,10 @@ public class PlayerController : MonoBehaviour
 
     public void Shoot()
     {
-        if (!GameManager.Instance.isPaused)
+        if (GameManager.Instance.CanPlayerAct)
         {
             Vector2 shotPosition = new(transform.position.x, transform.position.y + 1);
-            Instantiate(ShotPrefab, shotPosition, ShotPrefab.transform.rotation);
+            PoolManager.Spawn(ShotPrefab, shotPosition, ShotPrefab.transform.rotation);
         }
     }
 

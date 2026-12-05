@@ -27,16 +27,16 @@ public class MoveTowardPlayer : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
+        playerTransform = Player.Instance.transform;
 
         // set the Boundaries' position properties
         float offsetX = GetComponent<SpriteRenderer>().bounds.extents.x; // half the object witdth
         float offsetY = GetComponent<SpriteRenderer>().bounds.extents.y; // half the object hight
-        GameObject Boundaries = GameObject.Find("Boundaries");
-        leftX = Boundaries.transform.Find("Left").gameObject.transform.position.x + offsetX;
-        topY = Boundaries.transform.Find("Top").gameObject.transform.position.y - offsetY;
-        rightX = Boundaries.transform.Find("Right").gameObject.transform.position.x - offsetX;
-        bottomY = Boundaries.transform.Find("Bottom").gameObject.transform.position.y + offsetY;
+        Boundaries boundaries = Boundaries.Instance;
+        leftX = boundaries.LeftX + offsetX;
+        topY = boundaries.TopY - offsetY;
+        rightX = boundaries.RightX - offsetX;
+        bottomY = boundaries.BottomY + offsetY;
     }
 
     // Update is called once per frame

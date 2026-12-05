@@ -15,11 +15,11 @@ public class SpawnManager : MonoBehaviour
     void Start()
     {
         // set x range of spawning
-        GameObject Boundaries = GameObject.Find("Boundaries");
-        float rightX = Boundaries.transform.Find("Right").gameObject.transform.position.x;
+        Boundaries boundaries = Boundaries.Instance;
+        float rightX = boundaries.RightX;
         posXRange = rightX - posXOffset;
 
-        float posY = Boundaries.transform.Find("Top").gameObject.transform.position.y;
+        float posY = boundaries.TopY;
         transform.position = new Vector2(transform.position.x, posY + 1f);   
 
         spawnRate = GameManager.Instance.gameSettings.SpawnRate;

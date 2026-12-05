@@ -16,82 +16,164 @@ public class GameManager : MonoBehaviour
     public GameStats gameStats;
     public CurrentPlayStats currentPlayStats;
 
-    public bool isPlaying;
-    public bool isPaused;
+    // Changed only through SetState, so the timeScale and the notification always match the state
+    public GameState State { get; private set; } = GameState.Menu;
 
-    // Awake is called when the script is being loaded
+    // True while a game is running and not paused or over
+    public bool CanPlayerAct => State == GameState.Playing;
+
+    // Awake is called when the script is being loaded.
+    // ManagersBootstrap creates it before the first scene loads and keeps it across scenes;
+    // SaveManager and EventManager run their Awake first (DefaultExecutionOrder).
     void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
         }
         else
         {
+            // A duplicate must not re-read the saves
             Destroy(gameObject);
+            return;
         }
 
         gameSettings = SaveManager.Instance.LoadGameSettings();
         gameStats = SaveManager.Instance.LoadGameStats();
         playerStats = SaveManager.Instance.LoadPlayerStats();
-    }
 
-    private void OnEnable()
-    {
-        EventManager.Instance.OnToggleGamePause += ToggleGamePause;
-        EventManager.Instance.OnGameOver += GameOver;
-        EventManager.Instance.OnStartGame += StartGame;
+        // Play pressed in the Editor with PlayScene open: this Awake runs before the scene's objects
+        // wake up, so start the game in place and they see a running game, as after StartGame
+        if (SceneManager.GetActiveScene().buildIndex == 1 && State == GameState.Menu)
+        {
+            SetState(GameState.Playing);
+            currentPlayStats = new CurrentPlayStats();
+        }
     }
-    private void OnDisable()
-    {
-        EventManager.Instance.OnToggleGamePause -= ToggleGamePause;
-        EventManager.Instance.OnGameOver -= GameOver;
-        EventManager.Instance.OnStartGame -= StartGame;
-    }
-
 
     private void Update()
     {
         if (UnityEngine.Input.GetKeyUp(KeyCode.Escape))
+            HandleEscape();
+    }
+
+    private void HandleEscape()
+    {
+        switch (State)
         {
-            if (isPlaying)
-                EventManager.Instance.ToggleGamePause(!isPaused);
-            else
+            case GameState.Playing:
+                Pause();
+                break;
+            case GameState.Paused:
+                Resume();
+                break;
+            case GameState.Menu:
                 ExitGame();
+                break;
+            // GameOver: no pause menu over the Game Over screen
         }
     }
 
+    // From the main menu (Play) or the Game Over screen (Restart)
     public void StartGame()
     {
+        // Paused -> Playing is a legal edge, but it means Resume, not a new game
+        if (State == GameState.Paused)
+        {
+            LogIllegalTransition(State, GameState.Playing);
+            return;
+        }
+
+        if (!SetState(GameState.Playing))
+            return;
+
         currentPlayStats = new CurrentPlayStats();
-        isPlaying = true;
+        // The state is already Playing, so PlayScene objects see a running game when they enable
         SceneManager.LoadScene(1);
-        Time.timeScale = 1; // in case it was pause/game-over
     }
 
-    // Pause and realese game
-    public void ToggleGamePause(bool value)
+    public void Pause()
     {
-        isPaused = value;
-        Time.timeScale = isPaused ? 0 : 1;
+        SetState(GameState.Paused);
     }
 
+    public void Resume()
+    {
+        // Menu/GameOver -> Playing are legal edges, but they need StartGame's fresh stats and scene load
+        if (State != GameState.Paused)
+        {
+            LogIllegalTransition(State, GameState.Playing);
+            return;
+        }
 
+        SetState(GameState.Playing);
+    }
 
-    // called when the player lose the game or end it menuly
+    // Called when the player dies or ends the game from the pause menu
     public void GameOver()
     {
+        // Several hits in one physics step can kill the player twice: count the game only once, silently
+        if (State == GameState.GameOver)
+            return;
+
+        // Check first, so the stats are not counted for a request that SetState would refuse
+        if (!IsLegalTransition(State, GameState.GameOver))
+        {
+            LogIllegalTransition(State, GameState.GameOver);
+            return;
+        }
+
+        // Stats (and the New Record text) are updated before the Game Over menu reacts to the state change
         UpdateGameStats();
-        Time.timeScale = 0;
+        SetState(GameState.GameOver);
     }
 
-    // called when the plyer is lose the game
-    public void EndGame()
+    // From the Game Over screen back to the main menu
+    public void ReturnToMenu()
     {
-        Time.timeScale = 1;
-        isPlaying = false;
+        if (!SetState(GameState.Menu))
+            return;
+
         SceneManager.LoadScene(0);
+    }
+
+    // The only place the state and Time.timeScale change; returns false (and changes nothing) if illegal
+    private bool SetState(GameState to)
+    {
+        GameState from = State;
+        if (!IsLegalTransition(from, to))
+        {
+            LogIllegalTransition(from, to);
+            return false;
+        }
+
+        State = to;
+        // Paused and Game Over freeze the game; Menu and Playing run normally
+        Time.timeScale = (to == GameState.Paused || to == GameState.GameOver) ? 0 : 1;
+        EventManager.Instance.GameStateChanged(from, to);
+        return true;
+    }
+
+    private static bool IsLegalTransition(GameState from, GameState to)
+    {
+        switch (from)
+        {
+            case GameState.Menu:
+                return to == GameState.Playing; // start
+            case GameState.Playing:
+                return to == GameState.Paused || to == GameState.GameOver; // pause, death
+            case GameState.Paused:
+                return to == GameState.Playing || to == GameState.GameOver; // resume, End Game from the pause menu
+            case GameState.GameOver:
+                return to == GameState.Playing || to == GameState.Menu; // restart, back to the main menu
+            default:
+                return false;
+        }
+    }
+
+    private static void LogIllegalTransition(GameState from, GameState to)
+    {
+        Debug.LogWarning($"GameManager: ignored illegal state change {from} -> {to}");
     }
 
     public void ExitGame()

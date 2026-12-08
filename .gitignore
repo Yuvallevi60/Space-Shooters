@@ -73,3 +73,16 @@ crashlytics-build.properties
 
 # Unity 6 internal package policy file (generated locally, not human-readable)
 ProjectSettings/PackageManager.policy
+
+# super-board factory worktrees (one Unity project copy per card)
+/.claude/worktrees/
+
+# super-board local state (per machine)
+/.claude/super-board/active
+/.claude/super-board/onboard-answers.json
+/.claude/super-board/onboard-staged/
+/.claude/super-board/backup/
+/.claude/super-board/inflight/
+/.claude/super-board/migrations/
+/.claude/super-board/upgrade.json
+/.claude/settings.json.bak-*

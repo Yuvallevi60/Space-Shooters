@@ -1,0 +1,2 @@
+Source: https://github.com/obra/superpowers (MIT), skills/verification-before-completion at commit 22f0b46.
+Copied by hand for the super-board trial.

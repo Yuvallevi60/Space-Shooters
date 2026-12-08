@@ -11,12 +11,12 @@ public static class ManagersBootstrap
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void CreateManagers()
     {
-        // Unity defaults to 30 FPS on mobile; ask for 60. Not set on WebGL (the browser paces frames),
-        // desktop or in the Editor, where isMobilePlatform is false.
-        if (Application.isMobilePlatform)
-        {
-            Application.targetFrameRate = MobileTargetFrameRate;
-        }
+        // Unity defaults to 30 FPS on mobile; ask for 60. Gated on the build target, not
+        // Application.isMobilePlatform, which is also true for WebGL in a mobile browser
+        // (the browser paces frames there). Desktop and the Editor are left alone.
+#if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
+        Application.targetFrameRate = MobileTargetFrameRate;
+#endif
 
         GameObject prefab = Resources.Load<GameObject>(PrefabPath);
         if (prefab == null)

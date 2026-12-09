@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [Serializable]
-public class GameSettings
+public class GameSettings : IRepairableSave
 {
     public JoystickType joystickType;
     public float JoystickSpeed; 
@@ -20,6 +20,18 @@ public class GameSettings
         SpawnRate = 3;
 
         WorldScale = 1;
+    }
+
+    // Resets SpawnRate, WorldScale and JoystickSpeed to their defaults when they are not above 0
+    // (a 0 makes the game unplayable). Written as a negation so NaN counts as invalid.
+    public List<string> Repair()
+    {
+        var repaired = new List<string>();
+        var defaults = new GameSettings();
+        if (!(SpawnRate > 0)) { SpawnRate = defaults.SpawnRate; repaired.Add(nameof(SpawnRate)); }
+        if (!(WorldScale > 0)) { WorldScale = defaults.WorldScale; repaired.Add(nameof(WorldScale)); }
+        if (!(JoystickSpeed > 0)) { JoystickSpeed = defaults.JoystickSpeed; repaired.Add(nameof(JoystickSpeed)); }
+        return repaired;
     }
 
     public override string ToString()

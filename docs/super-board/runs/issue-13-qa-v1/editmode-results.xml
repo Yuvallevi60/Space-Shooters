@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="13" result="Passed" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-09 16:29:02Z" end-time="2026-12-09 16:29:02Z" duration="0.1342384">
+  <test-suite type="TestSuite" id="1000" name="Space Shooters" fullname="Space Shooters" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-09 16:29:02Z" end-time="2026-12-09 16:29:02Z" duration="0.134238" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1017" name="SpaceShooters.Tests.EditMode.dll" fullname="D:/Unity/Projects/Mobile Games/Space Shooters/.claude/worktrees/issue-13-qa/Library/ScriptAssemblies/SpaceShooters.Tests.EditMode.dll" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-09 16:29:02Z" end-time="2026-12-09 16:29:02Z" duration="0.126501" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="18692" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="SaveRepairTests" fullname="SaveRepairTests" classname="SaveRepairTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-09 16:29:02Z" end-time="2026-12-09 16:29:02Z" duration="0.123034" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1011" name="GameSettings_Repair_IsSavedBack_SoTheNextLoadHasNoWarning" fullname="SaveRepairTests.GameSettings_Repair_IsSavedBack_SoTheNextLoadHasNoWarning" methodname="GameSettings_Repair_IsSavedBack_SoTheNextLoadHasNoWarning" classname="SaveRepairTests" runstate="Runnable" seed="967626755" result="Passed" start-time="2026-12-09 16:29:02Z" end-time="2026-12-09 16:29:02Z" duration="0.046693" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[SaveManager: 'gameSettings.json' had a missing or invalid 'SpawnRate'. Reset it to its default.
+]]></output>
+        </test-case>
+        <test-suite type="ParameterizedMethod" id="1007" name="GameSettings_ZeroOrNegativeField_IsResetToDefault" fullname="SaveRepairTests.GameSettings_ZeroOrNegativeField_IsResetToDefault" classname="SaveRepairTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-09 16:29:02Z" end-time="2026-12-09 16:29:02Z" duration="0.023692" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1004" name="GameSettings_ZeroOrNegativeField_IsResetToDefault(&quot;SpawnRate&quot;)" fullname="SaveRepairTests.GameSettings_ZeroOrNegativeField_IsResetToDefault(&quot;SpawnRate&quot;)" methodname="GameSettings_ZeroOrNegativeField_IsResetToDefault" classname="SaveRepairTests" runstate="Runnable" seed="1181549194" result="Passed" start-time="2026-12-09 16:29:02Z" end-time="2026-12-09 16:29:02Z" duration="0.008312" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+            <output><![CDATA[SaveManager: 'gameSettings.json' had a missing or invalid 'SpawnRate'. Reset it to its default.
+]]></output>
+          </test-case>
+          <test-case id="1005" name="GameSettings_ZeroOrNegativeField_IsResetToDefault(&quot;WorldScale&quot;)" fullname="SaveRepairTests.GameSettings_ZeroOrNegativeField_IsResetToDefault(&quot;WorldScale&quot;)" methodname="GameSettings_ZeroOrNegativeField_IsResetToDefault" classname="SaveRepairTests" runstate="Runnable" seed="2066885073" result="Passed" start-time="2026-12-09 16:29:02Z" end-time="2026-12-09 16:29:02Z" duration="0.006613" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+            <output><![CDATA[SaveManager: 'gameSettings.json' had a missing or invalid 'WorldScale'. Reset it to its default.
+]]></output>
+          </test-case>
+          <test-case id="1006" name="GameSettings_ZeroOrNegativeField_IsResetToDefault(&quot;JoystickSpeed&quot;)" fullname="SaveRepairTests.GameSettings_ZeroOrNegativeField_IsResetToDefault(&quot;JoystickSpeed&quot;)" methodname="GameSettings_ZeroOrNegativeField_IsResetToDefault" classname="SaveRepairTests" runstate="Runnable" seed="256793175" result="Passed" start-time="2026-12-09 16:29:02Z" end-time="2026-12-09 16:29:02Z" duration="0.005994" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+            <output><![CDATA[SaveManager: 'gameSettings.json' had a missing or invalid 'JoystickSpeed'. Reset it to its default.
+]]></output>
+          </test-case>
+        </test-suite>
+        <test-case id="1002" name="PlayerStats_MissingStat_IsAddedWithDefaultAndOthersKeepSavedValues" fullname="SaveRepairTests.PlayerStats_MissingStat_IsAddedWithDefaultAndOthersKeepSavedValues" methodname="PlayerStats_MissingStat_IsAddedWithDefaultAndOthersKeepSavedValues" classname="SaveRepairTests" runstate="Runnable" seed="1601469224" result="Passed" start-time="2026-12-09 16:29:02Z" end-time="2026-12-09 16:29:02Z" duration="0.008543" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[SaveManager: 'playerStats.json' had a missing or invalid 'Defense'. Reset it to its default.
+]]></output>
+        </test-case>
+        <test-case id="1010" name="PlayerStats_ValueAtMinOrMax_IsKeptAndNotRewritten" fullname="SaveRepairTests.PlayerStats_ValueAtMinOrMax_IsKeptAndNotRewritten" methodname="PlayerStats_ValueAtMinOrMax_IsKeptAndNotRewritten" classname="SaveRepairTests" runstate="Runnable" seed="1224404524" result="Passed" start-time="2026-12-09 16:29:02Z" end-time="2026-12-09 16:29:02Z" duration="0.006586" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1003" name="PlayerStats_ValueOutsideRange_IsResetToDefault" fullname="SaveRepairTests.PlayerStats_ValueOutsideRange_IsResetToDefault" methodname="PlayerStats_ValueOutsideRange_IsResetToDefault" classname="SaveRepairTests" runstate="Runnable" seed="1662409346" result="Passed" start-time="2026-12-09 16:29:02Z" end-time="2026-12-09 16:29:02Z" duration="0.007610" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[SaveManager: 'playerStats.json' had a missing or invalid 'MaxHealth'. Reset it to its default.
+]]></output>
+        </test-case>
+        <test-case id="1008" name="Repair_IsSavedBack_SoTheNextLoadHasNoWarning" fullname="SaveRepairTests.Repair_IsSavedBack_SoTheNextLoadHasNoWarning" methodname="Repair_IsSavedBack_SoTheNextLoadHasNoWarning" classname="SaveRepairTests" runstate="Runnable" seed="445470376" result="Passed" start-time="2026-12-09 16:29:02Z" end-time="2026-12-09 16:29:02Z" duration="0.006756" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[SaveManager: 'playerStats.json' had a missing or invalid 'HealRate'. Reset it to its default.
+]]></output>
+        </test-case>
+        <test-case id="1009" name="ValidSaves_LogNothingAndAreNotRewritten" fullname="SaveRepairTests.ValidSaves_LogNothingAndAreNotRewritten" methodname="ValidSaves_LogNothingAndAreNotRewritten" classname="SaveRepairTests" runstate="Runnable" seed="804790576" result="Passed" start-time="2026-12-09 16:29:02Z" end-time="2026-12-09 16:29:02Z" duration="0.004597" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1012" name="UpgradableStatTests" fullname="UpgradableStatTests" classname="UpgradableStatTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-09 16:29:02Z" end-time="2026-12-09 16:29:02Z" duration="0.002285" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1013" name="NewStat_StartsAtMinValue" fullname="UpgradableStatTests.NewStat_StartsAtMinValue" methodname="NewStat_StartsAtMinValue" classname="UpgradableStatTests" runstate="Runnable" seed="2114868869" result="Passed" start-time="2026-12-09 16:29:02Z" end-time="2026-12-09 16:29:02Z" duration="0.000198" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1014" name="Upgrade_AddsIncrementAndReturnsTrue" fullname="UpgradableStatTests.Upgrade_AddsIncrementAndReturnsTrue" methodname="Upgrade_AddsIncrementAndReturnsTrue" classname="UpgradableStatTests" runstate="Runnable" seed="1335333925" result="Passed" start-time="2026-12-09 16:29:02Z" end-time="2026-12-09 16:29:02Z" duration="0.000488" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1016" name="Upgrade_AtMaxValue_ReturnsFalseAndKeepsValue" fullname="UpgradableStatTests.Upgrade_AtMaxValue_ReturnsFalseAndKeepsValue" methodname="Upgrade_AtMaxValue_ReturnsFalseAndKeepsValue" classname="UpgradableStatTests" runstate="Runnable" seed="1096012500" result="Passed" start-time="2026-12-09 16:29:02Z" end-time="2026-12-09 16:29:02Z" duration="0.000286" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1015" name="Upgrade_ClampsAtMaxValue" fullname="UpgradableStatTests.Upgrade_ClampsAtMaxValue" methodname="Upgrade_ClampsAtMaxValue" classname="UpgradableStatTests" runstate="Runnable" seed="952062762" result="Passed" start-time="2026-12-09 16:29:02Z" end-time="2026-12-09 16:29:02Z" duration="0.000118" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/Yuval/AppData/LocalLow/My Games/Space Shooters\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

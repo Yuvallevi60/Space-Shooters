@@ -5,7 +5,7 @@ using System.Linq;
 using UnityEngine;
 
 [Serializable]
-public class PlayerStats
+public class PlayerStats : IRepairableSave
 {
     public List<UpgradableStat> upgradableStats;
 
@@ -43,6 +43,36 @@ public class PlayerStats
             new ("MaxHealth", 10, 20),
             new ("HealRate", 1, 5)
         };
+    }
+
+    // Adds missing upgradable stats and resets any whose Value is outside its range,
+    // using the defaults from InitializeUpgradableStats. Other saved values are kept.
+    public List<string> Repair()
+    {
+        var repaired = new List<string>();
+        upgradableStats ??= new List<UpgradableStat>();
+
+        foreach (UpgradableStat defaultStat in new PlayerStats().upgradableStats)
+        {
+            int index = upgradableStats.FindIndex(s => s != null && s.Name == defaultStat.Name);
+            if (index < 0)
+            {
+                upgradableStats.Add(defaultStat);
+                repaired.Add(defaultStat.Name);
+            }
+            else
+            {
+                UpgradableStat stat = upgradableStats[index];
+                // Written as a negation so NaN counts as invalid. Min/Max never change in play,
+                // so the whole stat goes back to its default and stays valid on the next load.
+                if (!(stat.Value >= stat.MinValue && stat.Value <= stat.MaxValue))
+                {
+                    upgradableStats[index] = defaultStat;
+                    repaired.Add(defaultStat.Name);
+                }
+            }
+        }
+        return repaired;
     }
 
     public UpgradableStat GetStat(string name)

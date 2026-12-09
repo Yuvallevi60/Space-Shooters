@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="13" result="Failed(Child)" total="13" passed="10" failed="3" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-09 16:29:32Z" end-time="2026-12-09 16:29:32Z" duration="0.1492252">
+  <test-suite type="TestSuite" id="1000" name="Space Shooters" fullname="Space Shooters" runstate="Runnable" testcasecount="13" result="Failed" site="Child" start-time="2026-12-09 16:29:32Z" end-time="2026-12-09 16:29:32Z" duration="0.149225" total="13" passed="10" failed="3" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1017" name="SpaceShooters.Tests.EditMode.dll" fullname="D:/Unity/Projects/Mobile Games/Space Shooters/.claude/worktrees/issue-13-qa/Library/ScriptAssemblies/SpaceShooters.Tests.EditMode.dll" runstate="Runnable" testcasecount="13" result="Failed" site="Child" start-time="2026-12-09 16:29:32Z" end-time="2026-12-09 16:29:32Z" duration="0.141203" total="13" passed="10" failed="3" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="17608" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1001" name="SaveRepairTests" fullname="SaveRepairTests" classname="SaveRepairTests" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-12-09 16:29:32Z" end-time="2026-12-09 16:29:32Z" duration="0.137083" total="9" passed="6" failed="3" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1011" name="GameSettings_Repair_IsSavedBack_SoTheNextLoadHasNoWarning" fullname="SaveRepairTests.GameSettings_Repair_IsSavedBack_SoTheNextLoadHasNoWarning" methodname="GameSettings_Repair_IsSavedBack_SoTheNextLoadHasNoWarning" classname="SaveRepairTests" runstate="Runnable" seed="2025513727" result="Passed" start-time="2026-12-09 16:29:32Z" end-time="2026-12-09 16:29:32Z" duration="0.044430" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[SaveManager: 'gameSettings.json' had a missing or invalid 'SpawnRate'. Reset it to its default.
+]]></output>
+        </test-case>
+        <test-suite type="ParameterizedMethod" id="1007" name="GameSettings_ZeroOrNegativeField_IsResetToDefault" fullname="SaveRepairTests.GameSettings_ZeroOrNegativeField_IsResetToDefault" classname="SaveRepairTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-09 16:29:32Z" end-time="2026-12-09 16:29:32Z" duration="0.022699" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1004" name="GameSettings_ZeroOrNegativeField_IsResetToDefault(&quot;SpawnRate&quot;)" fullname="SaveRepairTests.GameSettings_ZeroOrNegativeField_IsResetToDefault(&quot;SpawnRate&quot;)" methodname="GameSettings_ZeroOrNegativeField_IsResetToDefault" classname="SaveRepairTests" runstate="Runnable" seed="1147834730" result="Passed" start-time="2026-12-09 16:29:32Z" end-time="2026-12-09 16:29:32Z" duration="0.006815" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+            <output><![CDATA[SaveManager: 'gameSettings.json' had a missing or invalid 'SpawnRate'. Reset it to its default.
+]]></output>
+          </test-case>
+          <test-case id="1005" name="GameSettings_ZeroOrNegativeField_IsResetToDefault(&quot;WorldScale&quot;)" fullname="SaveRepairTests.GameSettings_ZeroOrNegativeField_IsResetToDefault(&quot;WorldScale&quot;)" methodname="GameSettings_ZeroOrNegativeField_IsResetToDefault" classname="SaveRepairTests" runstate="Runnable" seed="1793005172" result="Passed" start-time="2026-12-09 16:29:32Z" end-time="2026-12-09 16:29:32Z" duration="0.006896" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+            <output><![CDATA[SaveManager: 'gameSettings.json' had a missing or invalid 'WorldScale'. Reset it to its default.
+]]></output>
+          </test-case>
+          <test-case id="1006" name="GameSettings_ZeroOrNegativeField_IsResetToDefault(&quot;JoystickSpeed&quot;)" fullname="SaveRepairTests.GameSettings_ZeroOrNegativeField_IsResetToDefault(&quot;JoystickSpeed&quot;)" methodname="GameSettings_ZeroOrNegativeField_IsResetToDefault" classname="SaveRepairTests" runstate="Runnable" seed="1177205160" result="Passed" start-time="2026-12-09 16:29:32Z" end-time="2026-12-09 16:29:32Z" duration="0.006246" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+            <output><![CDATA[SaveManager: 'gameSettings.json' had a missing or invalid 'JoystickSpeed'. Reset it to its default.
+]]></output>
+          </test-case>
+        </test-suite>
+        <test-case id="1002" name="PlayerStats_MissingStat_IsAddedWithDefaultAndOthersKeepSavedValues" fullname="SaveRepairTests.PlayerStats_MissingStat_IsAddedWithDefaultAndOthersKeepSavedValues" methodname="PlayerStats_MissingStat_IsAddedWithDefaultAndOthersKeepSavedValues" classname="SaveRepairTests" runstate="Runnable" seed="1129378094" result="Failed" label="Error" start-time="2026-12-09 16:29:32Z" end-time="2026-12-09 16:29:32Z" duration="0.014360" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[System.ArgumentException : Stat with name Defense not found.]]></message>
+            <stack-trace><![CDATA[  at PlayerStats.GetStatValue (System.String name) [0x0002f] in D:\Unity\Projects\Mobile Games\Space Shooters\.claude\worktrees\issue-13-qa\Assets\Scripts\Stats\PlayerStats.cs:93 
+  at SaveRepairTests.PlayerStats_MissingStat_IsAddedWithDefaultAndOthersKeepSavedValues () [0x00068] in D:\Unity\Projects\Mobile Games\Space Shooters\.claude\worktrees\issue-13-qa\Assets\Tests\EditMode\SaveRepairTests.cs:45 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <b2ed3aa968d84284a17b07ec9195055c>:0 ]]></stack-trace>
+          </failure>
+          <output><![CDATA[SaveManager: 'playerStats.json' had a missing or invalid 'Defense'. Reset it to its default.
+]]></output>
+        </test-case>
+        <test-case id="1010" name="PlayerStats_ValueAtMinOrMax_IsKeptAndNotRewritten" fullname="SaveRepairTests.PlayerStats_ValueAtMinOrMax_IsKeptAndNotRewritten" methodname="PlayerStats_ValueAtMinOrMax_IsKeptAndNotRewritten" classname="SaveRepairTests" runstate="Runnable" seed="956748460" result="Failed" start-time="2026-12-09 16:29:32Z" end-time="2026-12-09 16:29:32Z" duration="0.011303" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[Unhandled log message: '[Warning] SaveManager: 'playerStats.json' had a missing or invalid 'Strength'. Reset it to its default.'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+            <stack-trace><![CDATA[SaveManager:LoadFile<PlayerStats> (string) (at Assets/Scripts/Managers/SaveManager.cs:96)
+SaveRepairTests:PlayerStats_ValueAtMinOrMax_IsKeptAndNotRewritten () (at Assets/Tests/EditMode/SaveRepairTests.cs:130)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[SaveManager: 'playerStats.json' had a missing or invalid 'Strength'. Reset it to its default.
+SaveManager: 'playerStats.json' had a missing or invalid 'MaxHealth'. Reset it to its default.
+]]></output>
+        </test-case>
+        <test-case id="1003" name="PlayerStats_ValueOutsideRange_IsResetToDefault" fullname="SaveRepairTests.PlayerStats_ValueOutsideRange_IsResetToDefault" methodname="PlayerStats_ValueOutsideRange_IsResetToDefault" classname="SaveRepairTests" runstate="Runnable" seed="1411638058" result="Passed" start-time="2026-12-09 16:29:32Z" end-time="2026-12-09 16:29:32Z" duration="0.006911" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[SaveManager: 'playerStats.json' had a missing or invalid 'MaxHealth'. Reset it to its default.
+]]></output>
+        </test-case>
+        <test-case id="1008" name="Repair_IsSavedBack_SoTheNextLoadHasNoWarning" fullname="SaveRepairTests.Repair_IsSavedBack_SoTheNextLoadHasNoWarning" methodname="Repair_IsSavedBack_SoTheNextLoadHasNoWarning" classname="SaveRepairTests" runstate="Runnable" seed="1289882250" result="Failed" start-time="2026-12-09 16:29:32Z" end-time="2026-12-09 16:29:32Z" duration="0.011641" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[Unhandled log message: '[Warning] SaveManager: 'playerStats.json' had a missing or invalid 'HealRate'. Reset it to its default.'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+            <stack-trace><![CDATA[SaveManager:LoadFile<PlayerStats> (string) (at Assets/Scripts/Managers/SaveManager.cs:96)
+SaveRepairTests:Repair_IsSavedBack_SoTheNextLoadHasNoWarning () (at Assets/Tests/EditMode/SaveRepairTests.cs:96)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[SaveManager: 'playerStats.json' had a missing or invalid 'HealRate'. Reset it to its default.
+SaveManager: 'playerStats.json' had a missing or invalid 'HealRate'. Reset it to its default.
+]]></output>
+        </test-case>
+        <test-case id="1009" name="ValidSaves_LogNothingAndAreNotRewritten" fullname="SaveRepairTests.ValidSaves_LogNothingAndAreNotRewritten" methodname="ValidSaves_LogNothingAndAreNotRewritten" classname="SaveRepairTests" runstate="Runnable" seed="1772397954" result="Passed" start-time="2026-12-09 16:29:32Z" end-time="2026-12-09 16:29:32Z" duration="0.006855" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1012" name="UpgradableStatTests" fullname="UpgradableStatTests" classname="UpgradableStatTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-09 16:29:32Z" end-time="2026-12-09 16:29:32Z" duration="0.002758" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1013" name="NewStat_StartsAtMinValue" fullname="UpgradableStatTests.NewStat_StartsAtMinValue" methodname="NewStat_StartsAtMinValue" classname="UpgradableStatTests" runstate="Runnable" seed="1535374539" result="Passed" start-time="2026-12-09 16:29:32Z" end-time="2026-12-09 16:29:32Z" duration="0.000305" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1014" name="Upgrade_AddsIncrementAndReturnsTrue" fullname="UpgradableStatTests.Upgrade_AddsIncrementAndReturnsTrue" methodname="Upgrade_AddsIncrementAndReturnsTrue" classname="UpgradableStatTests" runstate="Runnable" seed="1741038678" result="Passed" start-time="2026-12-09 16:29:32Z" end-time="2026-12-09 16:29:32Z" duration="0.000506" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1016" name="Upgrade_AtMaxValue_ReturnsFalseAndKeepsValue" fullname="UpgradableStatTests.Upgrade_AtMaxValue_ReturnsFalseAndKeepsValue" methodname="Upgrade_AtMaxValue_ReturnsFalseAndKeepsValue" classname="UpgradableStatTests" runstate="Runnable" seed="870003642" result="Passed" start-time="2026-12-09 16:29:32Z" end-time="2026-12-09 16:29:32Z" duration="0.000286" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1015" name="Upgrade_ClampsAtMaxValue" fullname="UpgradableStatTests.Upgrade_ClampsAtMaxValue" methodname="Upgrade_ClampsAtMaxValue" classname="UpgradableStatTests" runstate="Runnable" seed="1034614469" result="Passed" start-time="2026-12-09 16:29:32Z" end-time="2026-12-09 16:29:32Z" duration="0.000119" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/Yuval/AppData/LocalLow/My Games/Space Shooters\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

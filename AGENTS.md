@@ -42,3 +42,13 @@ Board: Backlog · Ready · Building · QA · Review · Blocked · Done. Labels r
 - NEVER link screenshots. Embed a raw URL pinned to a sha.
 - DON'T repeat file lists in status comments. DON'T write "Not verified" or "Next" in a PR body.
 <!-- super-board:end -->
+
+## System findings
+
+A problem in the factory itself (super-board, its hooks and skills, the Unity adapter), not in the game, is a system finding.
+
+- Search the open issues in `Yuvallevi60/game-studio-system` first. If one matches, add a comment with the new evidence.
+- Otherwise open an issue there with `gh issue create -R Yuvallevi60/game-studio-system`, labeled `finding` (something broke, was missing or misbehaved) or `idea` (an improvement not caused by a failure).
+- The body has five parts: What happened, Where, Evidence, Local workaround, Suggestion.
+- A local patch to a super-board file is committed in this repo and linked from its finding issue: an upgrade overwrites it.
+- At the end of a run, check the manifest and the comments, and make sure every system problem has an issue.

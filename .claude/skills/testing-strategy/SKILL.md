@@ -21,10 +21,22 @@ Written for this project (Unity 6.3, 2D mobile). It replaces web-oriented testin
 
 ## Where tests go
 
-- Unity Test Framework (`com.unity.test-framework`) is installed. The project has **no tests and no assembly definitions** yet.
-- Test assemblies use `.asmdef` files and cannot reference the default `Assembly-CSharp`. Testing game code therefore needs a game `.asmdef` first.
-- **Adding the first game `.asmdef` restructures the whole project.** Do not do it inside a feature or bug card: stop and raise it as a decision for the owner.
-- Once allowed: `Assets/Tests/EditMode/` and `Assets/Tests/PlayMode/`, one `.asmdef` each, referencing the game assembly.
+- Unity Test Framework (`com.unity.test-framework`) is installed.
+- Game code compiles into the `SpaceShooters` assembly (`Assets/Scripts/SpaceShooters.asmdef`). Test assemblies reference it by name; they cannot reference the default `Assembly-CSharp`.
+- EditMode tests: `Assets/Tests/EditMode/`, assembly `SpaceShooters.Tests.EditMode`. Add new EditMode test files there.
+- PlayMode tests: no assembly yet. A card that needs one may add `Assets/Tests/PlayMode/` with its own `.asmdef` referencing `SpaceShooters`, `UnityEngine.TestRunner` and `UnityEditor.TestRunner`, plus `nunit.framework.dll` (copy the EditMode asmdef, without the Editor-only platform).
+- New game code that uses another package or assembly must add that reference to `SpaceShooters.asmdef`.
+
+### Running EditMode tests from the CLI
+
+```bash
+"D:/Unity/Hub/Editor/6000.3.29f1/Editor/Unity.exe" -batchmode -nographics \
+  -projectPath "<project, Windows path>" \
+  -runTests -testPlatform EditMode \
+  -testResults "<path>/editmode-results.xml" -logFile "<path>/editmode.log"
+```
+
+- No `-quit` with `-runTests`. Exit 0 = all passed, 2 = some tests failed; other codes = the run itself failed (read the log's error lines).
 
 ## What to test
 

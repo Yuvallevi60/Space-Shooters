@@ -5,7 +5,7 @@ A 2D mobile space shooter in Unity and C#. The player flies a ship, shoots waves
 
 ## Stack
 - Unity 6.3 LTS (6000.3.29f1), C#.
-- Unity Test Framework is installed, but there are no tests and no assembly definitions yet (see the `testing-strategy` skill).
+- Unity Test Framework is installed; EditMode tests live in `Assets/Tests/EditMode/` (see the `testing-strategy` skill).
 - Third-party: Joystick Pack and Clean Vector Icons (Unity Asset Store), TextMesh Pro.
 
 ## Layout
@@ -14,11 +14,17 @@ A 2D mobile space shooter in Unity and C#. The player flies a ship, shoots waves
 - `Assets/Prefabs/`, `Assets/Resources/` (Managers prefab created before the first scene), `Assets/Scriptable Objects/` (drops loot table).
 - Saves: stats and upgrades as JSON files on the device.
 
+## Assemblies
+- `SpaceShooters` (`Assets/Scripts/SpaceShooters.asmdef`): all game code. References `Unity.TextMeshPro`, `UnityEngine.UI`, `JoystickPack`.
+- `JoystickPack` (`Assets/Joystick Pack/Scripts/JoystickPack.asmdef`): the Joystick Pack runtime scripts (`Base/`, `Joysticks/`).
+- `JoystickPack.Editor` (`Assets/Joystick Pack/Scripts/Editor/JoystickPack.Editor.asmdef`): Joystick Pack inspectors, Editor only.
+- `SpaceShooters.Tests.EditMode` (`Assets/Tests/EditMode/`): EditMode tests, references `SpaceShooters`. Put new EditMode tests here.
+- PlayMode tests: no assembly yet. A card that needs one adds `Assets/Tests/PlayMode/` with its own `.asmdef` referencing `SpaceShooters`.
+
 ## How to check a change
 - Compile: `bash .claude/bin/unity-verify.sh` (Unity batchmode; allow 10+ minutes in a fresh worktree).
 - Game feel, balance, visuals and on-device behavior are the owner's call: give evidence, not a verdict.
 
 ## Out of scope for the board
-- Adding the first game `.asmdef` (owner decision).
 - Renaming save-file keys without a migration.
 - Adding or removing Asset Store packages.

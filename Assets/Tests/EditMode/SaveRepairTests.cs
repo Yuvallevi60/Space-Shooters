@@ -115,4 +115,38 @@ public class SaveRepairTests
         Assert.AreEqual(stamp, File.GetLastWriteTimeUtc(statsPath));
         Assert.AreEqual(stamp, File.GetLastWriteTimeUtc(settingsPath));
     }
+
+    // QA: a stat upgraded to its max (or left at its min) is valid progress and must survive a load.
+    [Test]
+    public void PlayerStats_ValueAtMinOrMax_IsKeptAndNotRewritten()
+    {
+        var saved = new PlayerStats();
+        Stat(saved, "Strength").Value = 5;
+        Stat(saved, "MaxHealth").Value = 20;
+        string path = WriteSave("playerStats.json", saved);
+        var stamp = new DateTime(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        File.SetLastWriteTimeUtc(path, stamp);
+
+        PlayerStats loaded = SaveManager.LoadFile<PlayerStats>(path);
+
+        LogAssert.NoUnexpectedReceived();
+        Assert.AreEqual(5f, loaded.GetStatValue("Strength"));
+        Assert.AreEqual(20f, loaded.GetStatValue("MaxHealth"));
+        Assert.AreEqual(1f, loaded.GetStatValue("Defense"));
+        Assert.AreEqual(stamp, File.GetLastWriteTimeUtc(path));
+    }
+
+    // QA: AC4 for the settings file too - a repaired gameSettings.json is saved back.
+    [Test]
+    public void GameSettings_Repair_IsSavedBack_SoTheNextLoadHasNoWarning()
+    {
+        string path = WriteSave("gameSettings.json", new GameSettings { SpawnRate = 0 });
+        LogAssert.Expect(LogType.Warning, new Regex("gameSettings.json.*SpawnRate"));
+        SaveManager.LoadFile<GameSettings>(path);
+
+        GameSettings reloaded = SaveManager.LoadFile<GameSettings>(path);
+
+        LogAssert.NoUnexpectedReceived();
+        Assert.AreEqual(3f, reloaded.SpawnRate);
+    }
 }

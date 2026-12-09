@@ -1,0 +1,18 @@
+# super-board pre-flight
+
+Checked 2026-12-08 by `super-board lint` for the active-pipeline cards: #4.
+
+## 🔑 Credentials the loop will need
+- [✓] None. The game is offline: no API keys, logins or env values.
+
+## 🛠 Tools the loop will need
+- [✓] gh CLI authenticated, with project scope (verified)
+- [✓] Unity 6000.3.29f1 at `D:/Unity/Hub/Editor/6000.3.29f1/Editor/Unity.exe` (verified; used by `.claude/bin/unity-verify.sh`)
+- [✓] git 2.47, Python 3.12 (`python3`), Node 22, jq 1.8 (verified)
+
+## 🌐 Environment
+- [✓] No target URL: the board works on the repo only (`target.type: repo`)
+- [✓] No `.env` needed
+
+## Not checkable by the loop
+- Android frame rate on a real device (#4): the owner checks it on a phone after merge.

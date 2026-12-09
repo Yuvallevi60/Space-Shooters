@@ -34,10 +34,14 @@ public class SaveManager : MonoBehaviour
     public void SaveGameSettings(GameSettings gameSettings) => Save(gameSettings, "gameSettings.json");
     public GameSettings LoadGameSettings() => Load<GameSettings>("gameSettings.json");
 
-    private void Save<T>(T data, string fileName)
+    private void Save<T>(T data, string fileName) => SaveFile(data, Path.Combine(Application.persistentDataPath, fileName));
+
+    private T Load<T>(string fileName) where T : new() => LoadFile<T>(Path.Combine(Application.persistentDataPath, fileName));
+
+    // Static and path-based so EditMode tests can use a temp folder instead of the real saves.
+    public static void SaveFile<T>(T data, string path)
     {
         string json = JsonUtility.ToJson(data);
-        string path = Path.Combine(Application.persistentDataPath, fileName);
         string tempPath = path + ".tmp";
 
         // Write to a temp file first so a crash mid-write never truncates the real save.
@@ -64,24 +68,39 @@ public class SaveManager : MonoBehaviour
         }
     }
 
-    private T Load<T>(string fileName) where T : new()
+    public static T LoadFile<T>(string path) where T : new()
     {
-        string path = Path.Combine(Application.persistentDataPath, fileName);
+        string fileName = Path.GetFileName(path);
         if (File.Exists(path))
         {
             string reason;
+            T data = default;
             try
             {
-                T data = JsonUtility.FromJson<T>(File.ReadAllText(path));
-                if (data != null)
-                {
-                    return data;
-                }
+                data = JsonUtility.FromJson<T>(File.ReadAllText(path));
                 reason = "file is empty";
             }
             catch (Exception e)
             {
                 reason = e.Message;
+            }
+
+            if (data != null)
+            {
+                // A file that parses can still miss fields or hold bad values (old or edited save).
+                if (data is IRepairableSave save)
+                {
+                    List<string> repaired = save.Repair();
+                    foreach (string field in repaired)
+                    {
+                        Debug.LogWarning($"SaveManager: '{fileName}' had a missing or invalid '{field}'. Reset it to its default.");
+                    }
+                    if (repaired.Count > 0)
+                    {
+                        SaveFile(data, path);
+                    }
+                }
+                return data;
             }
 
             // Keep the bad file aside for inspection instead of crashing the game, then start fresh.
@@ -97,7 +116,14 @@ public class SaveManager : MonoBehaviour
         }
 
         T defaults = new T();
-        Save(defaults, fileName);
+        SaveFile(defaults, path);
         return defaults;
     }
+}
+
+// A save type that can fix its own missing or invalid values after loading.
+public interface IRepairableSave
+{
+    // Fixes the data in place and returns the names of the fields it reset (empty when valid).
+    List<string> Repair();
 }

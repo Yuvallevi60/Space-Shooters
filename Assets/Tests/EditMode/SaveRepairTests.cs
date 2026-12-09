@@ -1,0 +1,118 @@
+using System;
+using System.IO;
+using System.Text.RegularExpressions;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+public class SaveRepairTests
+{
+    private string dir;
+
+    [SetUp]
+    public void SetUp()
+    {
+        dir = Path.Combine(Path.GetTempPath(), "SaveRepairTests_" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        Directory.Delete(dir, true);
+    }
+
+    private string WriteSave(string fileName, object data)
+    {
+        string path = Path.Combine(dir, fileName);
+        File.WriteAllText(path, JsonUtility.ToJson(data));
+        return path;
+    }
+
+    private static UpgradableStat Stat(PlayerStats stats, string name) => stats.upgradableStats.Find(s => s.Name == name);
+
+    [Test]
+    public void PlayerStats_MissingStat_IsAddedWithDefaultAndOthersKeepSavedValues()
+    {
+        var saved = new PlayerStats();
+        Stat(saved, "Strength").Value = 3;
+        saved.upgradableStats.RemoveAll(s => s.Name == "Defense");
+        string path = WriteSave("playerStats.json", saved);
+        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*Defense"));
+
+        PlayerStats loaded = SaveManager.LoadFile<PlayerStats>(path);
+
+        Assert.AreEqual(1f, loaded.GetStatValue("Defense"));
+        Assert.AreEqual(1f, Stat(loaded, "Defense").MinValue);
+        Assert.AreEqual(5f, Stat(loaded, "Defense").MaxValue);
+        Assert.AreEqual(3f, loaded.GetStatValue("Strength"));
+        Assert.AreEqual(10f, loaded.GetStatValue("MaxHealth"));
+        Assert.AreEqual(1f, loaded.GetStatValue("HealRate"));
+    }
+
+    [Test]
+    public void PlayerStats_ValueOutsideRange_IsResetToDefault()
+    {
+        var saved = new PlayerStats();
+        Stat(saved, "MaxHealth").Value = 99;
+        Stat(saved, "Strength").Value = 4;
+        string path = WriteSave("playerStats.json", saved);
+        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*MaxHealth"));
+
+        PlayerStats loaded = SaveManager.LoadFile<PlayerStats>(path);
+
+        Assert.AreEqual(10f, loaded.GetStatValue("MaxHealth"));
+        Assert.AreEqual(4f, loaded.GetStatValue("Strength"));
+    }
+
+    [TestCase("SpawnRate")]
+    [TestCase("WorldScale")]
+    [TestCase("JoystickSpeed")]
+    public void GameSettings_ZeroOrNegativeField_IsResetToDefault(string field)
+    {
+        var saved = new GameSettings { SpawnRate = 5, WorldScale = 2, JoystickSpeed = 6 };
+        if (field == "SpawnRate") saved.SpawnRate = 0;
+        if (field == "WorldScale") saved.WorldScale = -1;
+        if (field == "JoystickSpeed") saved.JoystickSpeed = 0;
+        string path = WriteSave("gameSettings.json", saved);
+        LogAssert.Expect(LogType.Warning, new Regex("gameSettings.json.*" + field));
+
+        GameSettings loaded = SaveManager.LoadFile<GameSettings>(path);
+
+        Assert.AreEqual(field == "SpawnRate" ? 3f : 5f, loaded.SpawnRate);
+        Assert.AreEqual(field == "WorldScale" ? 1f : 2f, loaded.WorldScale);
+        Assert.AreEqual(field == "JoystickSpeed" ? 8f : 6f, loaded.JoystickSpeed);
+    }
+
+    [Test]
+    public void Repair_IsSavedBack_SoTheNextLoadHasNoWarning()
+    {
+        var saved = new PlayerStats();
+        saved.upgradableStats.RemoveAll(s => s.Name == "HealRate");
+        string path = WriteSave("playerStats.json", saved);
+        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*HealRate"));
+        SaveManager.LoadFile<PlayerStats>(path);
+
+        PlayerStats reloaded = SaveManager.LoadFile<PlayerStats>(path);
+
+        LogAssert.NoUnexpectedReceived();
+        Assert.AreEqual(1f, reloaded.GetStatValue("HealRate"));
+    }
+
+    [Test]
+    public void ValidSaves_LogNothingAndAreNotRewritten()
+    {
+        string statsPath = WriteSave("playerStats.json", new PlayerStats());
+        string settingsPath = WriteSave("gameSettings.json", new GameSettings());
+        var stamp = new DateTime(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        File.SetLastWriteTimeUtc(statsPath, stamp);
+        File.SetLastWriteTimeUtc(settingsPath, stamp);
+
+        SaveManager.LoadFile<PlayerStats>(statsPath);
+        SaveManager.LoadFile<GameSettings>(settingsPath);
+
+        LogAssert.NoUnexpectedReceived();
+        Assert.AreEqual(stamp, File.GetLastWriteTimeUtc(statsPath));
+        Assert.AreEqual(stamp, File.GetLastWriteTimeUtc(settingsPath));
+    }
+}

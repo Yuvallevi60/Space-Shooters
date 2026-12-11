@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- super-board:begin v3.3.0 (managed; edits inside are overwritten on upgrade) -->
+<!-- super-board:begin v0.1.0 (managed; edits inside are overwritten on upgrade) -->
 ## Super Board
 
 Board: Backlog · Ready · Building · QA · Review · Blocked · Done. Labels route: `qa` skips Building · `bug`, `feature`, none → built first.
@@ -14,9 +14,6 @@ Board: Backlog · Ready · Building · QA · Review · Blocked · Done. Labels r
 | Build one ticket | `/super-build` | NEVER build outside the card's worktree |
 | QA a branch, or a live URL alone | `/super-qa` · `/super-qa <url>` | NEVER mark QA pass without evidence |
 | Review a PR, merge | `/super-review` | NEVER `gh pr merge` direct — merge gate only |
-| Turn Sentry, PostHog, PR problems into tickets | `/super-collect` | DON'T skip the verifier; it hands off to `/to-spec` |
-| UI polish | `/ui-refine-loop` (human runs it) | board NEVER runs it |
-| Diagram / explainer page | `/visual` | |
 | Commit, pull, push this branch | `/git-sync` | NEVER force push or rebase shared history |
 
 | Rule | Value |
@@ -26,11 +23,11 @@ Board: Backlog · Ready · Building · QA · Review · Blocked · Done. Labels r
 | Merge | auto for normal changes · money, auth, destructive schema (DROP/TRUNCATE/RENAME) → human · PR > 400 changed lines → human |
 | Migrations | additive → robot migrates allowed DBs only · live DB ALWAYS → 🙋 needs you |
 | Blocked card | block-template comment · last line `blocked-by:` · 🙋 = needs you |
-| Secrets | NEVER read `.env`; key names via `.claude/bin/super-board-env-check.sh` |
+| Secrets | NEVER read `.env`; key names via `super-board-env-check.sh` |
 
 ## Writing (super-board)
 
-| Thing | Format → `.claude/skills/super-board/references/writing-standard.md` |
+| Thing | Format → `skills/super-board/references/writing-standard.md` in the factory plugin (`super-board-root.sh` prints its folder) |
 |---|---|
 | Commit, PR title | `<emoji> [type] scope: subject` + short bullets · ✨ feat 🐛 fix 🔧 chore ♻️ refactor 🧪 test 📝 docs |
 | PR body | blocks: status · Problem · Solution · AC + proof · history · Before\|After · Risk — `super-board-pr-body.sh` |

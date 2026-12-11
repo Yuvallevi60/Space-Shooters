@@ -1,2 +1,0 @@
-Source: https://github.com/mattpocock/skills (MIT), skills/engineering/implement at commit 9169c92.
-Copied by hand for the super-board trial; only the five skills the factory requires.

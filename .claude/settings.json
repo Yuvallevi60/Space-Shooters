@@ -1,64 +1,4 @@
 {
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-worktree-path.py"
-          },
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-delete-outside.py"
-          },
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-protected-push.py"
-          }
-        ]
-      },
-      {
-        "matcher": "Bash|Read|Grep",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-secrets.py"
-          }
-        ]
-      },
-      {
-        "matcher": "Edit|MultiEdit|Write|NotebookEdit|Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-key-literals.py"
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Edit|MultiEdit|Write|NotebookEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-key-literals.py"
-          }
-        ]
-      }
-    ],
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" && python3 .claude/hooks/cleanup-wt.py --auto --fetch 2>/dev/null || true"
-          }
-        ]
-      }
-    ]
-  },
   "permissions": {
     "allow": [
       "Bash(gh issue view:*)",
@@ -74,7 +14,6 @@
       "Bash(gh project item-list:*)",
       "Bash(gh api:*)",
       "Bash(git worktree:*)",
-      "Bash(.claude/bin/super-board-card.sh:*)",
       "Bash(git checkout:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
@@ -83,26 +22,40 @@
       "Bash(git fetch:*)",
       "Bash(git blame:*)",
       "Bash(mkdir:*)",
-      "Bash(pgrep:*)",
       "Bash(node --check:*)",
-      "Bash(bash .claude/bin/super-board-wave-plan.sh:*)",
-      "Bash(bash .claude/bin/super-board-preflight.sh:*)",
-      "Bash(python3 .claude/bin/super-board-github-read.py:*)",
-      "Bash(.claude/bin/super-board-github-read.py:*)",
-      "Bash(python3 .claude/bin/super-board-verification-ready.py:*)",
-      "Bash(python3 .claude/bin/super-board-skills-ready.py:*)",
-      "Bash(bash .claude/bin/super-board-usage.sh:*)",
-      "Bash(bash .claude/bin/super-board-throttle.sh:*)",
-      "Bash(bash .claude/bin/super-board-codex-lane.sh:*)",
-      "Bash(bash .claude/bin/super-board-codex-wave.sh:*)",
-      "Bash(bash .claude/bin/super-board-host.sh:*)",
-      "Bash(bash .claude/bin/super-board-pr-body.sh:*)",
       "Bash(gh pr edit:*)",
-      "Bash(bash .claude/bin/super-board-stop.sh:*)",
-      "Bash(bash .claude/bin/super-board-merge-gate.sh:*)",
       "Bash(gh pr merge:*)",
-      "Bash(bash .claude/bin/super-board-env-check.sh:*)",
-      "Bash(bash .claude/bin/unity-verify.sh:*)"
+      "Bash(bash .claude/bin/unity-verify.sh:*)",
+      "Bash(super-board-card.sh:*)",
+      "Bash(super-board-procs.sh:*)",
+      "Bash(super-board-wave-plan.sh:*)",
+      "Bash(super-board-preflight.sh:*)",
+      "Bash(super-board-github-read.py:*)",
+      "Bash(super-board-verification-ready.py:*)",
+      "Bash(super-board-skills-ready.py:*)",
+      "Bash(super-board-usage.sh:*)",
+      "Bash(super-board-throttle.sh:*)",
+      "Bash(super-board-root.sh:*)",
+      "Bash(super-board-pr-body.sh:*)",
+      "Bash(super-board-stop.sh:*)",
+      "Bash(super-board-gh-guard.sh:*)",
+      "Bash(source super-board-gh-guard.sh:*)",
+      "Bash(super-qa-file-bug.sh:*)",
+      "Bash(super-review-file-refactor.sh:*)",
+      "Bash(super-board-merge-gate.sh:*)",
+      "Bash(super-board-env-check.sh:*)"
     ]
+  },
+  "enabledPlugins": {
+    "super-board@game-studio": true
+  },
+  "extraKnownMarketplaces": {
+    "game-studio": {
+      "source": {
+        "source": "github",
+        "repo": "Yuvallevi60/game-studio-system"
+      },
+      "autoUpdate": true
+    }
   }
 }

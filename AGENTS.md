@@ -1,20 +1,20 @@
 # AGENTS.md
 
-<!-- super-board:begin v0.1.0 (managed; edits inside are overwritten on upgrade) -->
+<!-- super-board:begin v0.1.1 (managed; edits inside are overwritten on upgrade) -->
 ## Super Board
 
 Board: Backlog · Ready · Building · QA · Review · Blocked · Done. Labels route: `qa` skips Building · `bug`, `feature`, none → built first.
 
 | When | Use | NEVER |
 |---|---|---|
-| Set up / repair the board | `/super-board onboard` | DON'T hand-edit config mid-run |
-| Check tickets before a run | `/super-board lint` | NEVER run with AC-less tickets |
-| Drain the board | `/super-board run` | NEVER build, test or merge from the orchestrator |
-| Board state / halt | `/super-board status` · `/super-board stop` | |
-| Build one ticket | `/super-build` | NEVER build outside the card's worktree |
-| QA a branch, or a live URL alone | `/super-qa` · `/super-qa <url>` | NEVER mark QA pass without evidence |
-| Review a PR, merge | `/super-review` | NEVER `gh pr merge` direct — merge gate only |
-| Commit, pull, push this branch | `/git-sync` | NEVER force push or rebase shared history |
+| Set up / repair the board | `/super-board:super-board onboard` | DON'T hand-edit config mid-run |
+| Check tickets before a run | `/super-board:super-board lint` | NEVER run with AC-less tickets |
+| Drain the board | `/super-board:super-board run` | NEVER build, test or merge from the orchestrator |
+| Board state / halt | `/super-board:super-board status` · `/super-board:super-board stop` | |
+| Build one ticket | `/super-board:super-build` | NEVER build outside the card's worktree |
+| QA a branch, or a live URL alone | `/super-board:super-qa` · `/super-board:super-qa <url>` | NEVER mark QA pass without evidence |
+| Review a PR, merge | `/super-board:super-review` | NEVER `gh pr merge` direct — merge gate only |
+| Commit, pull, push this branch | `/super-board:git-sync` | NEVER force push or rebase shared history |
 
 | Rule | Value |
 |---|---|

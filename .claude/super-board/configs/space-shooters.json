@@ -163,5 +163,6 @@
     "channel": "session",
     "chat_id": null,
     "bot_identity": "Yuvallevi60"
-  }
+  },
+  "protect_main": true
 }

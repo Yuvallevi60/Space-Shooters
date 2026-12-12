@@ -141,7 +141,7 @@
     "human_steps": []
   },
   "verify_commands": [
-    "bash .claude/bin/unity-verify.sh"
+    "super-board-unity-verify.py"
   ],
   "max_workers": 1,
   "collect": {

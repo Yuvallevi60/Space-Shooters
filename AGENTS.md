@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- super-board:begin v0.1.1 (managed; edits inside are overwritten on upgrade) -->
+<!-- super-board:begin v0.5.0 (managed; edits inside are overwritten on upgrade) -->
 ## Super Board
 
 Board: Backlog · Ready · Building · QA · Review · Blocked · Done. Labels route: `qa` skips Building · `bug`, `feature`, none → built first.
@@ -11,7 +11,7 @@ Board: Backlog · Ready · Building · QA · Review · Blocked · Done. Labels r
 | Check tickets before a run | `/super-board:super-board lint` | NEVER run with AC-less tickets |
 | Drain the board | `/super-board:super-board run` | NEVER build, test or merge from the orchestrator |
 | Board state / halt | `/super-board:super-board status` · `/super-board:super-board stop` | |
-| Build one ticket | `/super-board:super-build` | NEVER build outside the card's worktree |
+| Build one ticket | `/super-board:super-build` | Work in the main checkout; NEVER create a worktree (ADR 0009) |
 | QA a branch, or a live URL alone | `/super-board:super-qa` · `/super-board:super-qa <url>` | NEVER mark QA pass without evidence |
 | Review a PR, merge | `/super-board:super-review` | NEVER `gh pr merge` direct — merge gate only |
 | Commit, pull, push this branch | `/super-board:git-sync` | NEVER force push or rebase shared history |
@@ -19,7 +19,7 @@ Board: Backlog · Ready · Building · QA · Review · Blocked · Done. Labels r
 | Rule | Value |
 |---|---|
 | Config | `.claude/super-board/configs/<slug>.json` |
-| Isolation | 1 card · 1 worktree · 1 branch |
+| Isolation | 1 card at a time · main checkout · 1 branch per card |
 | Merge | auto for normal changes · money, auth, destructive schema (DROP/TRUNCATE/RENAME) → human · PR > 400 changed lines → human |
 | Migrations | additive → robot migrates allowed DBs only · live DB ALWAYS → 🙋 needs you |
 | Blocked card | block-template comment · last line `blocked-by:` · 🙋 = needs you |

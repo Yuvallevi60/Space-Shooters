@@ -1,6 +1,6 @@
 # super-board pre-flight
 
-Checked by `super-board lint` for the active-pipeline cards: #4 (2026-12-08), #13 (2026-12-09), #26 (2026-12-12), #18 (2026-12-13).
+Checked by `super-board lint` for the active-pipeline cards: #4 (2026-12-08), #13 (2026-12-09), #26 (2026-12-12), #18 (2026-12-13), #38 (2026-12-13).
 
 ## 🔑 Credentials the loop will need
 - [✓] None. The game is offline: no API keys, logins or env values.
@@ -16,3 +16,4 @@ Checked by `super-board lint` for the active-pipeline cards: #4 (2026-12-08), #1
 
 ## Not checkable by the loop
 - Android frame rate on a real device (#4): the owner checks it on a phone after merge.
+- The Restart race in a running game (#38): proven by EditMode tests only; the PlayMode test is #39.

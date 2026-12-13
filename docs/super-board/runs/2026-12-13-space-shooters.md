@@ -32,3 +32,7 @@
 ### Owner
 
 - Manual fixes: none recorded. Before you merge, add a line here for anything you fixed by hand during the run; each one counts as an intervention.
+
+### Events
+
+- 15:16 · push: ✅ Board run ended: 1 merged, 0 blocked. Records PR https://github.com/Yuvallevi60/Space-Shooters/pull/36 → Mobile push not sent (Remote Control inactive)

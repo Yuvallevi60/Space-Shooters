@@ -95,6 +95,11 @@ public class GameManager : MonoBehaviour
         loadScene(1);
     }
 
+    // Called when a scene has loaded; public so EditMode tests can stand in for the load
+    public void SceneLoaded(int buildIndex)
+    {
+    }
+
     public void Pause()
     {
         SetState(GameState.Paused);

@@ -1,0 +1,40 @@
+{
+  "issue": 26,
+  "red": [
+    {
+      "commit": "944af57218e1a044183b7afabe3e0ee9723064b5",
+      "recordedAt": "2026-12-13T08:07:30+00:00",
+      "factory": "0.8.1",
+      "tests": [
+        {
+          "fullName": "SaveFailureTests.FailedStatsSave_IsWrittenByTheNextSuccessfulSave",
+          "message": "System.UnauthorizedAccessException : Access to the path '~\\AppData\\Local\\Temp\\SaveFailureTests_b65a1ab5487749ef895214d34454952f\\gameStats.json.tmp' is denied."
+        },
+        {
+          "fullName": "SaveFailureTests.GameOver_WhenStatsSaveFails_EndsTheGameAndCountsItOnce(Paused)",
+          "message": "System.UnauthorizedAccessException : Access to the path '~\\AppData\\Local\\Temp\\SaveFailureTests_7866fc913a8f466c9745a1ae13c4bdf6\\gameStats.json.tmp' is denied."
+        },
+        {
+          "fullName": "SaveFailureTests.GameOver_WhenStatsSaveFails_EndsTheGameAndCountsItOnce(Playing)",
+          "message": "System.UnauthorizedAccessException : Access to the path '~\\AppData\\Local\\Temp\\SaveFailureTests_f5cba75e93354a56b44c1e041f9f0e96\\gameStats.json.tmp' is denied."
+        },
+        {
+          "fullName": "SaveFailureTests.LoadFile_MissingFileAndWriteFails_ReturnsDefaults",
+          "message": "Expected: No Exception to be thrown\r\n  But was:  <System.UnauthorizedAccessException: Access to the path '~\\AppData\\Local\\Temp\\SaveFailureTests_9fe79a568e5e45bfae3f9957c75a1c93\\gameSettings.json.tmp' is denied.\r\n  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.Boolean anonymous, System.IO.FileOptions options) [0x000e0] in <b2ed3aa968d84284a17b07ec9195055c>:0 \r\n  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.IO.FileOptions options) [0x00000] in <b2ed3aa968d84284a17b07ec9195055c>:0 \r\n  at (wrapper remoting-invoke-with-check) System.IO.FileStream..ctor(string,System.IO.FileMode,System.IO.FileAccess,System.IO.FileShare,int,System.IO.FileOptions)\r\n  at System.IO.StreamWriter..ctor (System.String path, System.Boolean append, System.Text.Encoding encoding, Syste"
+        },
+        {
+          "fullName": "SaveFailureTests.LoadFile_RepairedFileAndWriteFails_ReturnsRepairedData",
+          "message": "Expected: No Exception to be thrown\r\n  But was:  <System.UnauthorizedAccessException: Access to the path '~\\AppData\\Local\\Temp\\SaveFailureTests_280f35c98de54ccc8ca8e6d4c105c366\\playerStats.json.tmp' is denied.\r\n  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.Boolean anonymous, System.IO.FileOptions options) [0x000e0] in <b2ed3aa968d84284a17b07ec9195055c>:0 \r\n  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.IO.FileOptions options) [0x00000] in <b2ed3aa968d84284a17b07ec9195055c>:0 \r\n  at (wrapper remoting-invoke-with-check) System.IO.FileStream..ctor(string,System.IO.FileMode,System.IO.FileAccess,System.IO.FileShare,int,System.IO.FileOptions)\r\n  at System.IO.StreamWriter..ctor (System.String path, System.Boolean append, System.Text.Encoding encoding, System"
+        },
+        {
+          "fullName": "SaveFailureTests.SaveFile_WhenTempFileCannotBeWritten_LogsOneErrorAndKeepsTheOldSave",
+          "message": "Expected: No Exception to be thrown\r\n  But was:  <System.UnauthorizedAccessException: Access to the path '~\\AppData\\Local\\Temp\\SaveFailureTests_dc0517500c1b42ef8ab8e3b4e8d08746\\gameStats.json.tmp' is denied.\r\n  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.Boolean anonymous, System.IO.FileOptions options) [0x000e0] in <b2ed3aa968d84284a17b07ec9195055c>:0 \r\n  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.IO.FileOptions options) [0x00000] in <b2ed3aa968d84284a17b07ec9195055c>:0 \r\n  at (wrapper remoting-invoke-with-check) System.IO.FileStream..ctor(string,System.IO.FileMode,System.IO.FileAccess,System.IO.FileShare,int,System.IO.FileOptions)\r\n  at System.IO.StreamWriter..ctor (System.String path, System.Boolean append, System.Text.Encoding encoding, System.I"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/EditMode/SaveFailureTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

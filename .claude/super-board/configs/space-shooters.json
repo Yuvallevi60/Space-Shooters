@@ -68,7 +68,15 @@
       "**/*.pb.go",
       "**/*_pb2.py",
       "**/__snapshots__/**",
-      "**/*.snap"
+      "**/*.snap",
+      "docs/super-board/runs/**",
+      "**/*.meta",
+      "**/*.unity",
+      "**/*.prefab",
+      "**/*.asset",
+      "**/*.mat",
+      "**/*.anim",
+      "**/*.controller"
     ],
     "always_human": {
       "money": {
@@ -141,7 +149,7 @@
     "human_steps": []
   },
   "verify_commands": [
-    "bash .claude/bin/unity-verify.sh"
+    "super-board-unity-verify.py"
   ],
   "max_workers": 1,
   "collect": {

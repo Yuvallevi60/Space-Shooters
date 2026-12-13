@@ -74,7 +74,7 @@ crashlytics-build.properties
 # Unity 6 internal package policy file (generated locally, not human-readable)
 ProjectSettings/PackageManager.policy
 
-# super-board factory worktrees (one Unity project copy per card)
+# Claude Code worktrees (the factory itself works in the main checkout)
 /.claude/worktrees/
 
 # super-board local state (per machine)
@@ -84,6 +84,8 @@ ProjectSettings/PackageManager.policy
 /.claude/super-board/backup/
 /.claude/super-board/inflight/
 /.claude/super-board/migrations/
+/.claude/super-board/github-halt*.json
+/.claude/super-board/runs/
 /.claude/super-board/upgrade.json
 /.claude/settings.json.bak-*
 /.claude/settings.local.json

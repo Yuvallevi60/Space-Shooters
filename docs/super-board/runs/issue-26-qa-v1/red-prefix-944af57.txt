@@ -1,0 +1,4 @@
+unity-verify: compile=ok
+unity-verify: tests=failed
+  Failed to execute command 'test': Command execution failed: error: Tests Failed: 6 of 6 tests failed: SaveFailureTests.FailedStatsSave_IsWrittenByTheNextSuccessfulSave, SaveFailureTests.GameOver_WhenStatsSaveFails_EndsTheGameAndCountsItOnce(Playing), SaveFailureTests.GameOver_WhenStatsSaveFails_EndsTheGameAndCountsItOnce(Paused), SaveFailureTests.LoadFile_MissingFileAndWriteFails_ReturnsDefaults, SaveFailureTests.LoadFile_RepairedFileAndWriteFails_ReturnsRepairedData, SaveFailureTests.SaveFile_WhenTempFileCannotBeWritten_LogsOneErrorAndKeepsTheOldSave
+unity-verify: FAIL exit=1 EditMode tests failed seconds=28 restarted=no

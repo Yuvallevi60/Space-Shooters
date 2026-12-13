@@ -11,13 +11,14 @@ Written for this project (Unity 6.3, 2D mobile). It replaces web-oriented testin
 
 | Check | Command | Proves |
 | --- | --- | --- |
-| Compile | `bash .claude/bin/unity-verify.sh` | C# scripts compile. Nothing about behavior. |
-| EditMode tests | Unity batchmode with `-runTests -testPlatform EditMode -testResults <file.xml>` (no `-quit`) | Pure logic, without entering Play Mode. |
-| PlayMode tests | same, with `-testPlatform PlayMode` | Behavior over frames: scenes, physics, coroutines. |
+| Compile | `super-board-unity-verify.py --tests none` | C# scripts compile. Nothing about behavior. |
+| Compile + EditMode tests | `super-board-unity-verify.py` | Pure logic, without entering Play Mode. |
+| PlayMode tests | `unity command test run --mode playmode --async-tests true`, then poll `unity command test status` | Behavior over frames: scenes, physics, coroutines. |
 
-- Allow at least 10 minutes for any Unity command: a worktree without `Library` does a full import first.
-- Read results from the command's exit code and the result XML or the printed error lines, never from the full Unity log.
-- Unity locks a project folder per process. Run batchmode in the card's worktree, never in the owner's main checkout.
+- The checks run in the main checkout, through the Unity Editor that is open on it. There are no card worktrees.
+- Allow at least 10 minutes for any Unity command: if no Editor is open, the script starts one first.
+- Read results from the command's exit code and the printed error lines, never from the full Unity log.
+- Unity locks a project folder per process. Never run batchmode beside an open Editor.
 
 ## Where tests go
 
@@ -30,13 +31,11 @@ Written for this project (Unity 6.3, 2D mobile). It replaces web-oriented testin
 ### Running EditMode tests from the CLI
 
 ```bash
-"D:/Unity/Hub/Editor/6000.3.29f1/Editor/Unity.exe" -batchmode -nographics \
-  -projectPath "<project, Windows path>" \
-  -runTests -testPlatform EditMode \
-  -testResults "<path>/editmode-results.xml" -logFile "<path>/editmode.log"
+super-board-unity-verify.py                       # compile, then all EditMode tests
+super-board-unity-verify.py --filter MyTestName   # compile, then the matching tests
 ```
 
-- No `-quit` with `-runTests`. Exit 0 = all passed, 2 = some tests failed; other codes = the run itself failed (read the log's error lines).
+- Run it from the project root. Exit 0 = compiled and all passed, 1 = compiler errors or failed tests; other codes = the run itself failed (see `--help`).
 
 ## What to test
 

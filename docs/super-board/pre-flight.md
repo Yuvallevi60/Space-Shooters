@@ -1,13 +1,13 @@
 # super-board pre-flight
 
-Checked by `super-board lint` for the active-pipeline cards: #4 (2026-12-08), #13 (2026-12-09).
+Checked by `super-board lint` for the active-pipeline cards: #4 (2026-12-08), #13 (2026-12-09), #26 (2026-12-12).
 
 ## 🔑 Credentials the loop will need
 - [✓] None. The game is offline: no API keys, logins or env values.
 
 ## 🛠 Tools the loop will need
 - [✓] gh CLI authenticated, with project scope (verified)
-- [✓] Unity 6000.3.29f1 at `D:/Unity/Hub/Editor/6000.3.29f1/Editor/Unity.exe` (verified; used by `.claude/bin/unity-verify.sh`)
+- [✓] Unity 6000.3.29f1 at `D:/Unity/Hub/Editor/6000.3.29f1/Editor/Unity.exe` (verified; `super-board-unity-verify.py` drives the Editor open on the main checkout)
 - [✓] git 2.47, Python 3.12 (`python3`), Node 22, jq 1.8 (verified)
 
 ## 🌐 Environment

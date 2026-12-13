@@ -22,7 +22,7 @@ A 2D mobile space shooter in Unity and C#. The player flies a ship, shoots waves
 - PlayMode tests: no assembly yet. A card that needs one adds `Assets/Tests/PlayMode/` with its own `.asmdef` referencing `SpaceShooters`.
 
 ## How to check a change
-- Compile: `bash .claude/bin/unity-verify.sh` (Unity batchmode; allow 10+ minutes in a fresh worktree).
+- Compile and EditMode tests: `super-board-unity-verify.py` (in the main checkout, through the open Unity Editor; allow 10+ minutes if it has to start one).
 - Game feel, balance, visuals and on-device behavior are the owner's call: give evidence, not a verdict.
 
 ## Out of scope for the board

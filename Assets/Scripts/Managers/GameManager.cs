@@ -22,6 +22,14 @@ public class GameManager : MonoBehaviour
     // True while a game is running and not paused or over
     public bool CanPlayerAct => State == GameState.Playing;
 
+    // Every scene load goes through here; EditMode tests replace it, since SceneManager.LoadScene cannot run there
+    public Action<int> loadScene = SceneManager.LoadScene;
+
+    private const int PlaySceneIndex = 1;
+
+    // True from StartGame until PlayScene has loaded; the old scene stays frozen meanwhile
+    private bool loadingPlayScene;
+
     // Awake is called when the script is being loaded.
     // ManagersBootstrap creates it before the first scene loads and keeps it across scenes;
     // SaveManager and EventManager run their Awake first (DefaultExecutionOrder).
@@ -49,6 +57,19 @@ public class GameManager : MonoBehaviour
             SetState(GameState.Playing);
             currentPlayStats = new CurrentPlayStats();
         }
+
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        SceneLoaded(scene.buildIndex);
     }
 
     private void Update()
@@ -77,19 +98,33 @@ public class GameManager : MonoBehaviour
     // From the main menu (Play) or the Game Over screen (Restart)
     public void StartGame()
     {
+        // A second press before PlayScene has loaded
+        if (loadingPlayScene)
+            return;
+
         // Paused -> Playing is a legal edge, but it means Resume, not a new game
-        if (State == GameState.Paused)
+        if (State == GameState.Paused || !IsLegalTransition(State, GameState.Playing))
         {
             LogIllegalTransition(State, GameState.Playing);
             return;
         }
 
-        if (!SetState(GameState.Playing))
+        // The state stays Menu or GameOver until the load: the old scene, still running this frame,
+        // stays frozen and cannot end, count or score a game (#38)
+        loadingPlayScene = true;
+        loadScene(PlaySceneIndex);
+    }
+
+    // Called when a scene has loaded; public so EditMode tests can stand in for the load.
+    // Runs after the new scene's Awake and OnEnable and before its Start.
+    public void SceneLoaded(int buildIndex)
+    {
+        if (!loadingPlayScene || buildIndex != PlaySceneIndex)
             return;
 
+        loadingPlayScene = false;
         currentPlayStats = new CurrentPlayStats();
-        // The state is already Playing, so PlayScene objects see a running game when they enable
-        SceneManager.LoadScene(1);
+        SetState(GameState.Playing);
     }
 
     public void Pause()
@@ -131,10 +166,14 @@ public class GameManager : MonoBehaviour
     // From the Game Over screen back to the main menu
     public void ReturnToMenu()
     {
+        // Restart was already pressed; PlayScene is on its way
+        if (loadingPlayScene)
+            return;
+
         if (!SetState(GameState.Menu))
             return;
 
-        SceneManager.LoadScene(0);
+        loadScene(0);
     }
 
     // The only place the state and Time.timeScale change; returns false (and changes nothing) if illegal

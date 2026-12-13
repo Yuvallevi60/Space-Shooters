@@ -1,0 +1,4 @@
+unity-verify: compile=ok
+unity-verify: tests=ok (29/29 passed)
+unity-verify: ok tests=29/29 seconds=29 editor_pid=12068 restarted=no
+exit=0

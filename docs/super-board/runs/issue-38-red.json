@@ -1,0 +1,26 @@
+{
+  "issue": 38,
+  "red": [
+    {
+      "commit": "e4c6583b616ac4cbbbcfd69b4860a804e6f605a3",
+      "recordedAt": "2026-12-13T15:26:33+00:00",
+      "factory": "0.10.1",
+      "tests": [
+        {
+          "fullName": "RestartTests.Restart_BeforeTheLoad_TheOldGameStaysOverAndCannotEndAgain",
+          "message": "Expected: GameOver\r\n  But was:  Playing"
+        },
+        {
+          "fullName": "RestartTests.Restart_ScoreAndCoinsBeforeTheLoad_AreNotInTheNewGame",
+          "message": "Expected: 0\r\n  But was:  5"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/EditMode/RestartTests.cs"
+      ],
+      "otherFiles": [
+        "Assets/Scripts/Managers/GameManager.cs"
+      ]
+    }
+  ]
+}

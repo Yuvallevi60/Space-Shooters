@@ -45,8 +45,9 @@ public class PlayerStats : IRepairableSave
         };
     }
 
-    // Adds missing upgradable stats and resets any whose Value is outside its range,
-    // using the defaults from InitializeUpgradableStats. Other saved values are kept.
+    // Adds missing upgradable stats. MinValue and MaxValue always come from the defaults in
+    // InitializeUpgradableStats; a saved Value inside the default range is kept, any other Value
+    // (NaN included) goes back to the default. Returns the names of the stats it changed.
     public List<string> Repair()
     {
         var repaired = new List<string>();
@@ -63,11 +64,15 @@ public class PlayerStats : IRepairableSave
             else
             {
                 UpgradableStat stat = upgradableStats[index];
-                // Written as a negation so NaN counts as invalid. Min/Max never change in play,
-                // so the whole stat goes back to its default and stays valid on the next load.
-                if (!(stat.Value >= stat.MinValue && stat.Value <= stat.MaxValue))
+                bool rangeChanged = stat.MinValue != defaultStat.MinValue || stat.MaxValue != defaultStat.MaxValue;
+                // Written as a negation so NaN counts as invalid.
+                bool valueValid = stat.Value >= defaultStat.MinValue && stat.Value <= defaultStat.MaxValue;
+                if (rangeChanged || !valueValid)
                 {
-                    upgradableStats[index] = defaultStat;
+                    stat.MinValue = defaultStat.MinValue;
+                    stat.MaxValue = defaultStat.MaxValue;
+                    if (!valueValid)
+                        stat.Value = defaultStat.Value;
                     repaired.Add(defaultStat.Name);
                 }
             }

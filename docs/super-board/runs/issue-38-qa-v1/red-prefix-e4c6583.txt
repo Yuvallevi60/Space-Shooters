@@ -1,0 +1,5 @@
+unity-verify: compile=ok
+unity-verify: tests=failed
+  Failed to execute command 'test': Command execution failed: error: Tests Failed: 2 of 6 tests failed: RestartTests.Restart_BeforeTheLoad_TheOldGameStaysOverAndCannotEndAgain, RestartTests.Restart_ScoreAndCoinsBeforeTheLoad_AreNotInTheNewGame
+unity-verify: FAIL exit=1 EditMode tests failed seconds=28 restarted=no
+exit=1

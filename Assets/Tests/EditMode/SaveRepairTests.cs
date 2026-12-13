@@ -151,13 +151,14 @@ public class SaveRepairTests
     }
 
     // #18: a stat saved without MinValue/MaxValue loads as 0/0/0. Min and Max always come from the defaults.
+    // JsonUtility reuses the default list entries only when the saved list has the same length,
+    // so the bug shows with a shorter list.
     [Test]
     public void PlayerStats_StatWithNoMinOrMax_GetsDefaultRangeAndDefaultValue()
     {
-        string path = WriteRaw("playerStats.json",
-            "{\"upgradableStats\":[{\"Name\":\"Strength\"},{\"Name\":\"Defense\"},{\"Name\":\"MaxHealth\"},{\"Name\":\"HealRate\"}]}");
-        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*Defense"));
+        string path = WriteRaw("playerStats.json", "{\"upgradableStats\":[{\"Name\":\"Defense\"}]}");
         LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*Strength"));
+        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*Defense"));
         LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*MaxHealth"));
         LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*HealRate"));
 
@@ -166,16 +167,14 @@ public class SaveRepairTests
         Assert.AreEqual(1f, loaded.GetStatValue("Defense"));
         Assert.AreEqual(1f, Stat(loaded, "Defense").MinValue);
         Assert.AreEqual(5f, Stat(loaded, "Defense").MaxValue);
-        Assert.AreEqual(10f, loaded.GetStatValue("MaxHealth"));
-        Assert.AreEqual(20f, Stat(loaded, "MaxHealth").MaxValue);
     }
 
     [Test]
     public void PlayerStats_StatWithNoMinOrMax_KeepsValueInsideDefaultRange()
     {
         string path = WriteRaw("playerStats.json", "{\"upgradableStats\":[{\"Name\":\"Defense\",\"Value\":3}]}");
-        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*Defense"));
         LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*Strength"));
+        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*Defense"));
         LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*MaxHealth"));
         LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*HealRate"));
 

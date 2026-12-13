@@ -149,4 +149,77 @@ public class SaveRepairTests
         LogAssert.NoUnexpectedReceived();
         Assert.AreEqual(3f, reloaded.SpawnRate);
     }
+
+    // #18: a stat saved without MinValue/MaxValue loads as 0/0/0. Min and Max always come from the defaults.
+    [Test]
+    public void PlayerStats_StatWithNoMinOrMax_GetsDefaultRangeAndDefaultValue()
+    {
+        string path = WriteRaw("playerStats.json",
+            "{\"upgradableStats\":[{\"Name\":\"Strength\"},{\"Name\":\"Defense\"},{\"Name\":\"MaxHealth\"},{\"Name\":\"HealRate\"}]}");
+        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*Defense"));
+        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*Strength"));
+        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*MaxHealth"));
+        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*HealRate"));
+
+        PlayerStats loaded = SaveManager.LoadFile<PlayerStats>(path);
+
+        Assert.AreEqual(1f, loaded.GetStatValue("Defense"));
+        Assert.AreEqual(1f, Stat(loaded, "Defense").MinValue);
+        Assert.AreEqual(5f, Stat(loaded, "Defense").MaxValue);
+        Assert.AreEqual(10f, loaded.GetStatValue("MaxHealth"));
+        Assert.AreEqual(20f, Stat(loaded, "MaxHealth").MaxValue);
+    }
+
+    [Test]
+    public void PlayerStats_StatWithNoMinOrMax_KeepsValueInsideDefaultRange()
+    {
+        string path = WriteRaw("playerStats.json", "{\"upgradableStats\":[{\"Name\":\"Defense\",\"Value\":3}]}");
+        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*Defense"));
+        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*Strength"));
+        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*MaxHealth"));
+        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*HealRate"));
+
+        PlayerStats loaded = SaveManager.LoadFile<PlayerStats>(path);
+
+        Assert.AreEqual(3f, loaded.GetStatValue("Defense"));
+        Assert.AreEqual(1f, Stat(loaded, "Defense").MinValue);
+        Assert.AreEqual(5f, Stat(loaded, "Defense").MaxValue);
+    }
+
+    [Test]
+    public void PlayerStats_RangeFromSave_IsReplacedByDefaultRange_AndSavedBack()
+    {
+        var saved = new PlayerStats();
+        Stat(saved, "Defense").MinValue = 0;
+        Stat(saved, "Defense").MaxValue = 100;
+        Stat(saved, "Defense").Value = 50;
+        string path = WriteSave("playerStats.json", saved);
+        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*Defense"));
+
+        PlayerStats loaded = SaveManager.LoadFile<PlayerStats>(path);
+
+        Assert.AreEqual(1f, loaded.GetStatValue("Defense"));
+        Assert.AreEqual(5f, Stat(loaded, "Defense").MaxValue);
+        SaveManager.LoadFile<PlayerStats>(path);
+        LogAssert.NoUnexpectedReceived();
+    }
+
+    [Test]
+    public void PlayerStats_NaNValue_IsResetToDefault()
+    {
+        var stats = new PlayerStats();
+        Stat(stats, "Strength").Value = float.NaN;
+
+        var repaired = stats.Repair();
+
+        CollectionAssert.AreEqual(new[] { "Strength" }, repaired);
+        Assert.AreEqual(1f, stats.GetStatValue("Strength"));
+    }
+
+    private string WriteRaw(string fileName, string json)
+    {
+        string path = Path.Combine(dir, fileName);
+        File.WriteAllText(path, json);
+        return path;
+    }
 }

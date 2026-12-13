@@ -24,6 +24,15 @@ public class SaveManager : MonoBehaviour
         }
     }
 
+    // Where the save files live. Tests point it at a temp folder so they never touch the
+    // real saves; null (the default) means Application.persistentDataPath.
+    private static string saveFolder;
+    public static string SaveFolder
+    {
+        get => saveFolder ?? Application.persistentDataPath;
+        set => saveFolder = value;
+    }
+
     // File names are kept exactly as before so existing saves keep loading.
     public void SaveGameStats(GameStats gameStats) => Save(gameStats, "gameStats.json");
     public GameStats LoadGameStats() => Load<GameStats>("gameStats.json");
@@ -34,9 +43,9 @@ public class SaveManager : MonoBehaviour
     public void SaveGameSettings(GameSettings gameSettings) => Save(gameSettings, "gameSettings.json");
     public GameSettings LoadGameSettings() => Load<GameSettings>("gameSettings.json");
 
-    private void Save<T>(T data, string fileName) => SaveFile(data, Path.Combine(Application.persistentDataPath, fileName));
+    private void Save<T>(T data, string fileName) => SaveFile(data, Path.Combine(SaveFolder, fileName));
 
-    private T Load<T>(string fileName) where T : new() => LoadFile<T>(Path.Combine(Application.persistentDataPath, fileName));
+    private T Load<T>(string fileName) where T : new() => LoadFile<T>(Path.Combine(SaveFolder, fileName));
 
     // Static and path-based so EditMode tests can use a temp folder instead of the real saves.
     public static void SaveFile<T>(T data, string path)

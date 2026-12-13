@@ -172,5 +172,7 @@
     "chat_id": null,
     "bot_identity": "Yuvallevi60"
   },
-  "protect_main": true
+  "protect_main": true,
+  "remote_control": true,
+  "auto_merge_records": true
 }

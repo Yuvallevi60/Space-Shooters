@@ -48,7 +48,21 @@ public class SaveManager : MonoBehaviour
     private T Load<T>(string fileName) where T : new() => LoadFile<T>(Path.Combine(SaveFolder, fileName));
 
     // Static and path-based so EditMode tests can use a temp folder instead of the real saves.
+    // A failed save never interrupts the game: it logs one error, the caller keeps the data in
+    // memory, and the next successful save writes it.
     public static void SaveFile<T>(T data, string path)
+    {
+        try
+        {
+            WriteFile(data, path);
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"SaveManager: could not save '{Path.GetFileName(path)}' ({e.Message}). The data is kept in memory until the next save.");
+        }
+    }
+
+    private static void WriteFile<T>(T data, string path)
     {
         string json = JsonUtility.ToJson(data);
         string tempPath = path + ".tmp";

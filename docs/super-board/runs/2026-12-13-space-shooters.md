@@ -3,3 +3,32 @@
 | #26 | build:advanced → qa:advanced → review:halted | halted | Review | review lane has no Agent tool for the 2 truth-check sub-agents; nothing merged, claim kept, PR #28 draft |
 🛑 halted — review lane halted (workflow lane agent has no Agent tool; super-review needs truth-check sub-agents) · #26 in Review, claimed, PR #28 draft · Resume: /super-board run space-shooters after the owner decides on the factory fix
 | #26 | review:advanced | advanced | Done | PR #28 merged via gate as 0ee1952 on staging (verify 19/19, red-evidence ok, truth 88/100); 3 non-blocking Nits |
+
+## Run 14:54
+
+| Card | Lanes | Final | Column | Detail |
+|---|---|---|---|---|
+| #18 | build:advanced → qa:advanced → review:advanced | advanced | Done | PR #35 merged as cb1c2ea; verify 23/23; 2 QA nits open (R1, R2) |
+
+### Events
+
+- none
+
+### Stops
+
+- none
+
+### Factory problems
+
+- super-board-pr-body.sh doubles the sb:status markers when the body file already has them: PR #35 edit at 13:06:01Z, flagged by the Reviewer; game-studio-system#87
+
+### Not checked
+
+- Play Mode start with a damaged save (moved to #34, still in Backlog)
+- The issue repro shape (Defense replaced inside the full 4-entry list) has no test; review finding R1 says that shape never hit the bug
+- NaN through SaveManager.LoadFile (warning + save-back) is untested; R2 tests Repair() directly
+- NaN MinValue/MaxValue in a saved stat has no test of its own
+
+### Owner
+
+- Manual fixes: none recorded. Before you merge, add a line here for anything you fixed by hand during the run; each one counts as an intervention.

@@ -1,6 +1,6 @@
 # super-board pre-flight
 
-Checked by `super-board lint` for the active-pipeline cards: #4 (2026-12-08), #13 (2026-12-09), #26 (2026-12-12).
+Checked by `super-board lint` for the active-pipeline cards: #4 (2026-12-08), #13 (2026-12-09), #26 (2026-12-12), #18 (2026-12-13).
 
 ## 🔑 Credentials the loop will need
 - [✓] None. The game is offline: no API keys, logins or env values.

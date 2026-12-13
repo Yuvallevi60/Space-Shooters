@@ -1,0 +1,28 @@
+{
+  "issue": 42,
+  "red": [
+    {
+      "commit": "1e3f0e6d021b5f19960799c07b586641685b5254",
+      "recordedAt": "2026-12-13T17:14:09+00:00",
+      "factory": "0.10.1",
+      "tests": [
+        {
+          "fullName": "SettingsMenuTests.ChangeSpawnRate_WritesOneSave_RoundedToATenth",
+          "message": "Expected: 1\r\n  But was:  2"
+        },
+        {
+          "fullName": "SettingsMenuTests.Open_WritesNoSave_AndTheControlsShowTheSavedValues",
+          "message": "Expected: 0\r\n  But was:  4"
+        },
+        {
+          "fullName": "SettingsMenuTests.Reset_WritesOneSave_AndTheControlsShowTheDefaults",
+          "message": "Expected: 1\r\n  But was:  5"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/EditMode/SettingsMenuTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

@@ -25,6 +25,9 @@ public class GameManager : MonoBehaviour
     // Every scene load goes through here; EditMode tests replace it, since SceneManager.LoadScene cannot run there
     public Action<int> loadScene = SceneManager.LoadScene;
 
+    // Every settings save goes through here; EditMode tests replace it to count saves without the file system
+    public Action<GameSettings> saveGameSettings = settings => SaveManager.Instance.SaveGameSettings(settings);
+
     private const int PlaySceneIndex = 1;
 
     // True from StartGame until PlayScene has loaded; the old scene stays frozen meanwhile
@@ -247,7 +250,7 @@ public class GameManager : MonoBehaviour
 
     public void UpdateGameSettings()
     {
-        SaveManager.Instance.SaveGameSettings(gameSettings);
+        saveGameSettings(gameSettings);
     }
 
     // return the game settings to defualt

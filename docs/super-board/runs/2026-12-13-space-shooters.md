@@ -36,3 +36,30 @@
 ### Events
 
 - 15:16 · push: ✅ Board run ended: 1 merged, 0 blocked. Records PR https://github.com/Yuvallevi60/Space-Shooters/pull/36 → Mobile push not sent (Remote Control inactive)
+
+## Run 17:19
+
+| Card | Lanes | Final | Column | Detail |
+|---|---|---|---|---|
+| #38 | build → qa → review | advanced | Done | PR #40 merged as 6a76be0 on staging; verify 29/29; truth 88/100; nits only |
+
+### Events
+
+- 17:44 · push: ✅ Board run ended: 1 merged, 0 blocked. Records PR to merge: https://github.com/Yuvallevi60/Space-Shooters/pull/41 → Mobile push requested.
+
+### Stops
+
+- none
+
+### Factory problems
+
+- pr-security-review ran inline in the QA lane: a lane agent cannot spawn its sub-tasks, so no false-positive filter (QA result of wf_e85c536e-fd5) — game-studio-system#92
+
+### Not checked
+
+- Play Mode: the real load-frame race of #38 is not tested in the game; it is #39
+- QA test gaps on #38 not written: ReturnToMenu during the load, sceneLoaded with no StartGame, SceneLoaded(0) while loading
+
+### Owner
+
+- Manual fixes: none recorded. Before you merge, add a line here for anything you fixed by hand during the run; each one counts as an intervention.

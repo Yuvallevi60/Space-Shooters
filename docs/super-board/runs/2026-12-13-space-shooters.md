@@ -63,3 +63,30 @@
 ### Owner
 
 - Manual fixes: none recorded. Before you merge, add a line here for anything you fixed by hand during the run; each one counts as an intervention.
+
+## Run 19:05
+
+| Card | Lanes | Final | Column | Detail |
+|---|---|---|---|---|
+| #42 | build:advanced · qa:advanced · review:advanced | advanced | Done | PR #44 merged as 5df2fc2 on staging; verify 35/35; nit R1 non-blocking |
+
+### Events
+
+- 19:26 · push: ✅ Board run ended: 1 merged, 0 blocked. Records PR to merge: https://github.com/Yuvallevi60/Space-Shooters/pull/45 → Mobile push requested.
+
+### Stops
+
+- none
+
+### Factory problems
+
+- none
+
+### Not checked
+
+- R1 nit on #42 (out-of-range saved values not written back on open) left open, not filed
+- Settings fix not played in the Editor; evidence is EditMode tests only
+
+### Owner
+
+- Manual fixes: none recorded. Before you merge, add a line here for anything you fixed by hand during the run; each one counts as an intervention.

@@ -22,6 +22,9 @@ public class GameManager : MonoBehaviour
     // True while a game is running and not paused or over
     public bool CanPlayerAct => State == GameState.Playing;
 
+    // Every scene load goes through here; EditMode tests replace it, since SceneManager.LoadScene cannot run there
+    public Action<int> loadScene = SceneManager.LoadScene;
+
     // Awake is called when the script is being loaded.
     // ManagersBootstrap creates it before the first scene loads and keeps it across scenes;
     // SaveManager and EventManager run their Awake first (DefaultExecutionOrder).
@@ -89,7 +92,7 @@ public class GameManager : MonoBehaviour
 
         currentPlayStats = new CurrentPlayStats();
         // The state is already Playing, so PlayScene objects see a running game when they enable
-        SceneManager.LoadScene(1);
+        loadScene(1);
     }
 
     public void Pause()
@@ -134,7 +137,7 @@ public class GameManager : MonoBehaviour
         if (!SetState(GameState.Menu))
             return;
 
-        SceneManager.LoadScene(0);
+        loadScene(0);
     }
 
     // The only place the state and Time.timeScale change; returns false (and changes nothing) if illegal

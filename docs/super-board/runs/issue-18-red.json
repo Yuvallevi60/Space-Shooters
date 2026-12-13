@@ -1,0 +1,51 @@
+{
+  "issue": 18,
+  "red": [
+    {
+      "commit": "eb0604714970259276b345216eb0e139e091e4ed",
+      "recordedAt": "2026-12-13T12:59:42+00:00",
+      "factory": "0.10.0",
+      "tests": [
+        {
+          "fullName": "SaveRepairTests.PlayerStats_RangeFromSave_IsReplacedByDefaultRange_AndSavedBack",
+          "message": "Expected: 1.0f\r\n  But was:  50.0f"
+        },
+        {
+          "fullName": "SaveRepairTests.PlayerStats_StatWithNoMinOrMax_GetsDefaultRangeAndDefaultValue",
+          "message": "Expected log did not appear: [Warning] Regex: playerStats.json.*Defense"
+        },
+        {
+          "fullName": "SaveRepairTests.PlayerStats_StatWithNoMinOrMax_KeepsValueInsideDefaultRange",
+          "message": "Expected: 3.0f\r\n  But was:  1.0f"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/EditMode/SaveRepairTests.cs"
+      ],
+      "otherFiles": []
+    },
+    {
+      "commit": "e285f357ccaa79a5dfb534b8c2d4a976c7fdb021",
+      "recordedAt": "2026-12-13T13:04:11+00:00",
+      "factory": "0.10.0",
+      "tests": [
+        {
+          "fullName": "SaveRepairTests.PlayerStats_RangeFromSave_IsReplacedByDefaultRange_AndSavedBack",
+          "message": "Expected: 1.0f\r\n  But was:  50.0f"
+        },
+        {
+          "fullName": "SaveRepairTests.PlayerStats_StatWithNoMinOrMax_GetsDefaultRangeAndDefaultValue",
+          "message": "Expected: 1.0f\r\n  But was:  0.0f"
+        },
+        {
+          "fullName": "SaveRepairTests.PlayerStats_StatWithNoMinOrMax_KeepsValueInsideDefaultRange",
+          "message": "Expected: 3.0f\r\n  But was:  1.0f"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/EditMode/SaveRepairTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

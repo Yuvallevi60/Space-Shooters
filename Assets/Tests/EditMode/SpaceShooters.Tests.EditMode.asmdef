@@ -3,6 +3,9 @@
     "rootNamespace": "",
     "references": [
         "SpaceShooters",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro",
+        "JoystickPack",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

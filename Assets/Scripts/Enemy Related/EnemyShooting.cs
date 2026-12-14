@@ -12,11 +12,17 @@ public class EnemyShooting : MonoBehaviour
     private Transform playerTransform;
     private float lastShootTime;
     private bool isReadyToShoot;
+    private Collider2D col;
 
     // Shared buffer for the camera frustum planes, refilled on each check so
     // IsVisibleByCamera() does not allocate a new Plane[6] every frame.
     private static readonly Plane[] frustumPlanes = new Plane[6];
 
+
+    private void Awake()
+    {
+        col = GetComponent<Collider2D>();
+    }
 
     // Start is called before the first frame update
     void Start()
@@ -64,7 +70,7 @@ public class EnemyShooting : MonoBehaviour
     private bool IsVisibleByCamera()
     {
         GeometryUtility.CalculateFrustumPlanes(Camera.main, frustumPlanes);
-        var point = GetComponent<Collider2D>().bounds;
+        var point = col.bounds;
         return GeometryUtility.TestPlanesAABB(frustumPlanes, point);
     }
 }

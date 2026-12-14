@@ -13,6 +13,16 @@ public class ShotController : MonoBehaviour, IDamageDealer
 
     // One shot hits one target, even if it overlaps several in the same physics step
     private bool hasHit;
+    private Collider2D col;
+    private SpriteRenderer sprite;
+    private TrailRenderer trail;
+
+    private void Awake()
+    {
+        col = GetComponent<Collider2D>();
+        sprite = GetComponent<SpriteRenderer>();
+        trail = GetComponent<TrailRenderer>();
+    }
 
     void Start()
     {
@@ -24,9 +34,8 @@ public class ShotController : MonoBehaviour, IDamageDealer
     private void OnEnable()
     {
         hasHit = false;
-        GetComponent<Collider2D>().enabled = true;
-        GetComponent<SpriteRenderer>().enabled = true;
-        TrailRenderer trail = GetComponent<TrailRenderer>();
+        col.enabled = true;
+        sprite.enabled = true;
         trail.enabled = true;
         trail.Clear(); // Otherwise the trail streaks from the previous position
         StartCoroutine(DespawnAfter(lifeTime));
@@ -50,9 +59,9 @@ public class ShotController : MonoBehaviour, IDamageDealer
                 DamageManager.Instance.Attack(this, damageable);
 
             // delied destory of the coin for the sound to be played
-            GetComponent<Collider2D>().enabled = false;
-            GetComponent<SpriteRenderer>().enabled = false;
-            GetComponent<TrailRenderer>().enabled = false;
+            col.enabled = false;
+            sprite.enabled = false;
+            trail.enabled = false;
             StopAllCoroutines(); // Cancel the lifetime timer
             StartCoroutine(DespawnAfter(destroyDelay));
         }

@@ -19,88 +19,78 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private Slider worldScaleSlider;
     [SerializeField] private TextMeshProUGUI _worldScale;
 
-    private bool _enabledChanges = false; // enable changes on the Main.GameSettings, other wise its valus will be changed by the sliders at the start.
-
-
     private void Start()
     {      
-        joystickSpeedSlider.minValue = 5;
-        joystickSpeedSlider.maxValue = 20;
-
-        spawnRateSlider.minValue = 0.1f;
-        spawnRateSlider.maxValue = 5;
-
-        worldScaleSlider.minValue = 1;
-        worldScaleSlider.maxValue = 3;
-
-        _enabledChanges = true;
+        SetRangeWithoutNotify(joystickSpeedSlider, 5, 20);
+        SetRangeWithoutNotify(spawnRateSlider, 0.1f, 5);
+        SetRangeWithoutNotify(worldScaleSlider, 1, 3);
 
         InitializedFields();
     }
 
+    // A slider clamps its value into a new range and calls its change handler when that moves it,
+    // so widen the range, move the value into the final one without a call, then narrow the range.
+    private static void SetRangeWithoutNotify(Slider slider, float min, float max)
+    {
+        slider.minValue = Mathf.Min(slider.minValue, min);
+        slider.maxValue = Mathf.Max(slider.maxValue, max);
+        slider.SetValueWithoutNotify(Mathf.Clamp(slider.value, min, max));
+        slider.minValue = min;
+        slider.maxValue = max;
+    }
 
+
+    // Shows the saved settings; the controls are set without notify, so nothing is saved
     private void InitializedFields()
     {
-        joystickType.value = GameManager.Instance.gameSettings.joystickType switch
+        joystickType.SetValueWithoutNotify(GameManager.Instance.gameSettings.joystickType switch
         {
             JoystickType.Floating => 0,
             JoystickType.Dynamic => 1,
             _ => 0
-        };
+        });
 
-        joystickSpeedSlider.value = GameManager.Instance.gameSettings.JoystickSpeed;
+        joystickSpeedSlider.SetValueWithoutNotify(GameManager.Instance.gameSettings.JoystickSpeed);
         _joystickSpeed.text = joystickSpeedSlider.value.ToString();
 
-        spawnRateSlider.value = GameManager.Instance.gameSettings.SpawnRate;
+        spawnRateSlider.SetValueWithoutNotify(GameManager.Instance.gameSettings.SpawnRate);
         _spawnRate.text = spawnRateSlider.value.ToString();
 
-        worldScaleSlider.value = GameManager.Instance.gameSettings.WorldScale;
+        worldScaleSlider.SetValueWithoutNotify(GameManager.Instance.gameSettings.WorldScale);
         _worldScale.text = worldScaleSlider.value.ToString();
     }
 
     public void SetJoystickType(int joystickType)
     {
-        if (_enabledChanges)
+        GameManager.Instance.gameSettings.joystickType = joystickType switch
         {
-            GameManager.Instance.gameSettings.joystickType = joystickType switch
-            {
-                0 => JoystickType.Floating,
-                1 => JoystickType.Dynamic,
-                _ => JoystickType.Dynamic
-            };
-            GameManager.Instance.UpdateGameSettings();
-        }
+            0 => JoystickType.Floating,
+            1 => JoystickType.Dynamic,
+            _ => JoystickType.Dynamic
+        };
+        GameManager.Instance.UpdateGameSettings();
     }
 
     public void SetJoystickSpeed(Single joystickSpeed)
     {
-        if (_enabledChanges)
-        {
-            GameManager.Instance.gameSettings.JoystickSpeed = joystickSpeed;
-            _joystickSpeed.text = joystickSpeed.ToString();
-            GameManager.Instance.UpdateGameSettings();
-        }
+        GameManager.Instance.gameSettings.JoystickSpeed = joystickSpeed;
+        _joystickSpeed.text = joystickSpeed.ToString();
+        GameManager.Instance.UpdateGameSettings();
     }
 
     public void SetSpawnRate(Single spawnRate)
     {
-        if (_enabledChanges)
-        {
-            spawnRateSlider.value = (float)Math.Round(spawnRate, 1); // round it to the closest 0.1
-            GameManager.Instance.gameSettings.SpawnRate = spawnRateSlider.value;
-            _spawnRate.text = spawnRateSlider.value.ToString();
-            GameManager.Instance.UpdateGameSettings();
-        }
+        spawnRateSlider.SetValueWithoutNotify((float)Math.Round(spawnRate, 1)); // round it to the closest 0.1, without calling this handler again
+        GameManager.Instance.gameSettings.SpawnRate = spawnRateSlider.value;
+        _spawnRate.text = spawnRateSlider.value.ToString();
+        GameManager.Instance.UpdateGameSettings();
     }
 
     public void SetWorldScale(Single worldScale)
     {
-        if (_enabledChanges)
-        {
-            GameManager.Instance.gameSettings.WorldScale = worldScale;
-            _worldScale.text = worldScale.ToString();
-            GameManager.Instance.UpdateGameSettings();
-        }
+        GameManager.Instance.gameSettings.WorldScale = worldScale;
+        _worldScale.text = worldScale.ToString();
+        GameManager.Instance.UpdateGameSettings();
     }
 
     // called by a UI button to reset all the fildes' values to the default

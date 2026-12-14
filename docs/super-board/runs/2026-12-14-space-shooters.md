@@ -44,6 +44,7 @@
 ### Events
 
 - 12:22 · remote-control: set_remote_control(self, enabled=true) → connecting (first call: auto mode gave no verdict, input rewritten by a hook adding "session"; second call with that input → {"remoteControlState":"connecting"})
+- 12:35 · push: ✅ Board run ended: 1 merged, 0 blocked. Records PR, the run merges it: https://github.com/Yuvallevi60/Space-Shooters/pull/56 → Mobile push requested.
 
 ### Stops
 

@@ -34,3 +34,30 @@
 ### Owner
 
 - Manual fixes: none recorded. The run merged these records itself: tell the session that judges the run of anything you fixed by hand, for the next run's records; each one counts as an intervention.
+
+## Run 12:22
+
+| Card | Lanes | Final | Column | Detail |
+|---|---|---|---|---|
+| #54 | build:advanced → qa:advanced → review:advanced | advanced | Done | PR #55 merged by the gate as 63584b9 on staging; verify 35/35; red-evidence waiver accepted; truth 92/100 |
+
+### Events
+
+- 12:22 · remote-control: set_remote_control(self, enabled=true) → connecting (first call: auto mode gave no verdict, input rewritten by a hook adding "session"; second call with that input → {"remoteControlState":"connecting"})
+
+### Stops
+
+- none
+
+### Factory problems
+
+- none
+
+### Not checked
+
+- Remote Control reached only "connecting" at set time; "on" was not re-checked
+- Android frame rate and PlayMode coverage were out of scope; #54 changes no behavior
+
+### Owner
+
+- Manual fixes: none recorded. The run merged these records itself: tell the session that judges the run of anything you fixed by hand, for the next run's records; each one counts as an intervention.

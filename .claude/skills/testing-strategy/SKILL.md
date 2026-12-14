@@ -12,8 +12,8 @@ Written for this project (Unity 6.3, 2D mobile). It replaces web-oriented testin
 | Check | Command | Proves |
 | --- | --- | --- |
 | Compile | `super-board-unity-verify.py --tests none` | C# scripts compile. Nothing about behavior. |
-| Compile + EditMode tests | `super-board-unity-verify.py` | Pure logic, without entering Play Mode. |
-| PlayMode tests | `unity command test run --mode playmode --async-tests true`, then poll `unity command test status` | Behavior over frames: scenes, physics, coroutines. |
+| Compile + EditMode tests | `super-board-unity-verify.py --tests editor` | Pure logic, without entering Play Mode. |
+| Compile + EditMode + PlayMode tests | `super-board-unity-verify.py` | Also behavior over frames: scenes, physics, coroutines. PlayMode runs async in the open Editor; a project with no PlayMode tests passes with `playmode=none`. |
 
 - The checks run in the main checkout, through the Unity Editor that is open on it. There are no card worktrees.
 - Allow at least 10 minutes for any Unity command: if no Editor is open, the script starts one first.
@@ -28,11 +28,12 @@ Written for this project (Unity 6.3, 2D mobile). It replaces web-oriented testin
 - PlayMode tests: no assembly yet. A card that needs one may add `Assets/Tests/PlayMode/` with its own `.asmdef` referencing `SpaceShooters`, `UnityEngine.TestRunner` and `UnityEditor.TestRunner`, plus `nunit.framework.dll` (copy the EditMode asmdef, without the Editor-only platform).
 - New game code that uses another package or assembly must add that reference to `SpaceShooters.asmdef`.
 
-### Running EditMode tests from the CLI
+### Running tests from the CLI
 
 ```bash
-super-board-unity-verify.py                       # compile, then all EditMode tests
-super-board-unity-verify.py --filter MyTestName   # compile, then the matching tests
+super-board-unity-verify.py                       # compile, then all EditMode and PlayMode tests
+super-board-unity-verify.py --tests editor        # compile, then the EditMode tests only
+super-board-unity-verify.py --filter MyTestName   # compile, then the matching tests in either mode
 ```
 
 - Run it from the project root. Exit 0 = compiled and all passed, 1 = compiler errors or failed tests; other codes = the run itself failed (see `--help`).
@@ -41,6 +42,8 @@ super-board-unity-verify.py --filter MyTestName   # compile, then the matching t
 
 - **EditMode first:** pure logic with clear inputs and outputs (stat math, upgrade costs, save validation, state transitions). Fast and deterministic.
 - **PlayMode only when frames matter:** scene loading, collisions, timing, a state change across a scene load.
+- **A bug whose symptom shows in a scene** (an exception in `Awake`/`Start`, a scene that does not load, a run that does not start) needs a PlayMode test of the issue's repro steps, besides the EditMode tests of the logic.
+- **A PlayMode test never reads or writes the player's real save files.** Set `SaveManager.SaveFolder` to a temporary folder in the test's setup and back to `null` in its teardown.
 - Test behavior through public methods. Do not test private methods or Unity's own behavior.
 - Prefer extracting logic out of `MonoBehaviour` into plain C# classes over complex PlayMode setups.
 

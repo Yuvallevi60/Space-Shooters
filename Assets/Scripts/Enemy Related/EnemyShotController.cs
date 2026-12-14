@@ -15,12 +15,18 @@ public class EnemyShotController : MonoBehaviour, IDamageDealer
 
     // Block a second hit in the same physics step (both would despawn and spawn a hit effect)
     private bool hasHit;
+    private TrailRenderer trail;
+
+    private void Awake()
+    {
+        trail = GetComponent<TrailRenderer>();
+    }
 
     // Runs on every reuse from the pool: reset the previous life and start a fresh lifetime
     private void OnEnable()
     {
         hasHit = false;
-        GetComponent<TrailRenderer>().Clear(); // Otherwise the trail streaks from the previous position
+        trail.Clear(); // Otherwise the trail streaks from the previous position
         StartCoroutine(DespawnAfter(lifeTime));
     }
 

@@ -29,6 +29,7 @@
       "Bash(super-board-checkout.py:*)",
       "Bash(super-board-run-records.py:*)",
       "Bash(super-board-red-evidence.py:*)",
+      "Bash(super-board-unity-capture.py:*)",
       "Bash(super-board-card.sh:*)",
       "Bash(super-board-procs.sh:*)",
       "Bash(super-board-wave-plan.sh:*)",

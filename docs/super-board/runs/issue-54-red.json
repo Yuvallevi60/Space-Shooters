@@ -1,0 +1,7 @@
+{
+  "issue": 54,
+  "waived": {
+    "reason": "no behavior change",
+    "factory": "0.10.3"
+  }
+}

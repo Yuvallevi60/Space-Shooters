@@ -151,6 +151,11 @@
   "verify_commands": [
     "super-board-unity-verify.py"
   ],
+  "unity": {
+    "capture_start": {
+      "PlayScene": "SaveManager.SaveFolder = System.IO.Directory.CreateDirectory(System.IO.Path.Combine(System.IO.Path.GetTempPath(), \"space-shooters-capture\")).FullName; GameManager.Instance.StartGame();"
+    }
+  },
   "max_workers": 1,
   "collect": {
     "sources": [

@@ -1,0 +1,7 @@
+{
+  "issue": 39,
+  "waived": {
+    "reason": "Test-only card: no game behavior changes, so there is no fix to fail before. Shown by temporarily making GameManager.StartGame reset the stats and set the state to Playing before the load, as before #38 (restored, not committed): RestartInPlaySceneTests.Restart_DeadPlayerHitInTheSameFrame_OneCleanGameStarts failed with 'GamesPlayed before the reload Expected: 1 But was: 2'.",
+    "factory": "0.12.2"
+  }
+}

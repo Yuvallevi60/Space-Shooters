@@ -11,7 +11,7 @@ using UnityEngine.TestTools;
 public abstract class PlaySceneTest
 {
     private const int PlaySceneIndex = 1;
-    private const float LoadTimeout = 10f;
+    private const float WaitTimeout = 10f;
 
     private string dir;
 
@@ -26,6 +26,9 @@ public abstract class PlaySceneTest
     [UnityTearDown]
     public IEnumerator LeavePlayScene()
     {
+        // A test that failed right after StartGame leaves a load pending; let it finish first
+        yield return null;
+
         // Leave PlayScene while the saves still go to the temp folder: a game that ends now
         // would otherwise write its Game Over into the real files.
         Scene playScene = SceneManager.GetSceneByBuildIndex(PlaySceneIndex);
@@ -36,6 +39,10 @@ public abstract class PlaySceneTest
             SceneManager.CreateScene("After PlayScene");
             yield return SceneManager.UnloadSceneAsync(playScene);
         }
+
+        // If PlayScene is still there, stop here: the saves stay in the temp folder
+        Assert.IsFalse(SceneManager.GetSceneByBuildIndex(PlaySceneIndex).isLoaded,
+            "PlayScene must be unloaded before SaveFolder goes back to the real saves");
 
         // These managers hold the test's saves, so they must not outlive the temp folder
         RemoveManagers();
@@ -60,13 +67,19 @@ public abstract class PlaySceneTest
     {
         GameManager.Instance.StartGame();
 
-        float deadline = Time.realtimeSinceStartup + LoadTimeout;
-        while (!SceneManager.GetSceneByBuildIndex(PlaySceneIndex).isLoaded)
+        yield return WaitFor(() => SceneManager.GetSceneByBuildIndex(PlaySceneIndex).isLoaded, "PlayScene did not load");
+        yield return null;
+    }
+
+    // Counts real time, so it also works while Game Over or Pause holds Time.timeScale at 0
+    protected static IEnumerator WaitFor(Func<bool> condition, string failure)
+    {
+        float deadline = Time.realtimeSinceStartup + WaitTimeout;
+        while (!condition())
         {
-            Assert.Less(Time.realtimeSinceStartup, deadline, "PlayScene did not load");
+            Assert.Less(Time.realtimeSinceStartup, deadline, failure);
             yield return null;
         }
-        yield return null;
     }
 
     private static void RemoveManagers()

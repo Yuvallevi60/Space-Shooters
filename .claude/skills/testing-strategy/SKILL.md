@@ -43,7 +43,8 @@ super-board-unity-verify.py --filter MyTestName   # compile, then the matching t
 - **EditMode first:** pure logic with clear inputs and outputs (stat math, upgrade costs, save validation, state transitions). Fast and deterministic.
 - **PlayMode only when frames matter:** scene loading, collisions, timing, a state change across a scene load.
 - **A bug whose symptom shows in a scene** (an exception in `Awake`/`Start`, a scene that does not load, a run that does not start) needs a PlayMode test of the issue's repro steps, besides the EditMode tests of the logic.
-- **A PlayMode test never changes the player's real save files.** `ManagersBootstrap` reads them when Play Mode starts, before any test code. `PlaySceneTest` then points `SaveManager.SaveFolder` at a temporary folder, and leaves `PlayScene` before it sets it back to `null`.
+- **A PlayMode test never changes the player's real save files.** `PlaySceneTest` points `SaveManager.SaveFolder` at a temporary folder, and asserts that `PlayScene` is unloaded before it sets it back to `null`.
+- **Entering Play Mode itself can write the real saves**, with or without tests: `ManagersBootstrap` loads them before any test code, and the load writes defaults for a missing or unreadable save (keeping the unreadable one as `.corrupt`) and rewrites one it had to repair. Valid saves are only read, so their hashes stay the same over a PlayMode run.
 - Test behavior through public methods. Do not test private methods or Unity's own behavior.
 - Prefer extracting logic out of `MonoBehaviour` into plain C# classes over complex PlayMode setups.
 

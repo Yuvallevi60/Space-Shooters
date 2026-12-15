@@ -1,0 +1,75 @@
+# QA v1 of #39, tested tree 9e99b87
+
+## 1. super-board-unity-verify.py (no options)
+unity-verify: compile=ok
+unity-verify: tests=ok (38/38 passed)
+unity-verify: restored ProjectSettings/TimeManager.asset: Unity rewrote only its line endings
+unity-verify: playmode=ok (3/3 passed)
+unity-verify: ok tests=38/38 playmode=3/3 seconds=40 editor_pid=8432 restarted=no
+exit=0
+
+## 2. SHA-256 of the real saves around run 1, and after everything below
+== before
+64b6733ef93e2a8df5afdb5a776415c1c6b37b14abb2d0896b870e545e864f95 *gameSettings.json
+d8489dfb3c1bf5facf475cd8676f15e9f4bd5466f2eff12afdbb524564baf661 *gameStats.json
+6d93ca132c1e71751ecedf70a483d39daf87ceb67a53c694beb0791257619a46 *playerStats.json
+== after
+64b6733ef93e2a8df5afdb5a776415c1c6b37b14abb2d0896b870e545e864f95 *gameSettings.json
+d8489dfb3c1bf5facf475cd8676f15e9f4bd5466f2eff12afdbb524564baf661 *gameStats.json
+6d93ca132c1e71751ecedf70a483d39daf87ceb67a53c694beb0791257619a46 *playerStats.json
+== after the mutation runs and the final full run
+64b6733ef93e2a8df5afdb5a776415c1c6b37b14abb2d0896b870e545e864f95 *gameSettings.json
+d8489dfb3c1bf5facf475cd8676f15e9f4bd5466f2eff12afdbb524564baf661 *gameStats.json
+6d93ca132c1e71751ecedf70a483d39daf87ceb67a53c694beb0791257619a46 *playerStats.json
+
+## 3. Temporary mutations, each restored and never committed; every one must fail
+== old-order (Assets/Scripts/Managers/GameManager.cs) --filter RestartInPlaySceneTests
+unity-verify: compile=ok
+  FAILED RestartInPlaySceneTests.Restart_DeadPlayerHitInTheSameFrame_OneCleanGameStarts: GamesPlayed before the reload
+  Expected: 1
+  But was:  2
+unity-verify: playmode=failed (1 failed, 0/1 passed)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=41 restarted=no
+exit=1
+== no-reset (Assets/Scripts/Managers/GameManager.cs) --filter RestartInPlaySceneTests
+unity-verify: compile=ok
+  FAILED RestartInPlaySceneTests.Restart_DeadPlayerHitInTheSameFrame_OneCleanGameStarts: System.NullReferenceException : Object reference not set to an instance of an object
+unity-verify: playmode=failed (1 failed, 0/1 passed)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=36 restarted=no
+exit=1
+== no-scene-guard (Assets/Scripts/Managers/GameManager.cs) --filter RestartTests
+unity-verify: compile=ok
+unity-verify: tests=failed
+  Failed to execute command 'test': Command execution failed: error: Tests Failed: 2 of 9 tests failed: RestartTests.PlaySceneLoaded_WithoutStartGame_ChangesNothing, RestartTests.Restart_AnotherSceneLoadsFirst_TheNewGameStillWaitsForPlayScene
+unity-verify: FAIL exit=1 EditMode tests failed seconds=26 restarted=no
+exit=1
+== no-menu-guard (Assets/Scripts/Managers/GameManager.cs) --filter RestartTests
+unity-verify: compile=ok
+unity-verify: tests=failed
+  Failed to execute command 'test': Command execution failed: error: Tests Failed: 1 of 9 tests failed: RestartTests.Restart_ReturnToMenuBeforeTheLoad_ChangesNothing
+unity-verify: FAIL exit=1 EditMode tests failed seconds=28 restarted=no
+exit=1
+== no-unload (Assets/Tests/PlayMode/PlaySceneTest.cs) --filter RestartInPlaySceneTests
+unity-verify: compile=ok
+unity-verify: restored ProjectSettings/TimeManager.asset: Unity rewrote only its line endings
+  FAILED RestartInPlaySceneTests.Restart_DeadPlayerHitInTheSameFrame_OneCleanGameStarts: TearDown :   PlayScene must be unloaded before SaveFolder goes back to the real saves
+  Expected: False
+  But was:  True
+unity-verify: playmode=failed (1 failed, 0/1 passed)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=41 restarted=no
+exit=1
+== keep-old-stats (SceneLoaded resets only null stats) --filter RestartInPlaySceneTests
+unity-verify: compile=ok
+  FAILED RestartInPlaySceneTests.Restart_DeadPlayerHitInTheSameFrame_OneCleanGameStarts: Expected: 0
+  But was:  5
+unity-verify: playmode=failed (1 failed, 0/1 passed)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=40 restarted=no
+exit=1
+
+## 4. super-board-unity-verify.py again, after the restore
+unity-verify: compile=ok
+unity-verify: tests=ok (38/38 passed)
+unity-verify: restored ProjectSettings/TimeManager.asset: Unity rewrote only its line endings
+unity-verify: playmode=ok (3/3 passed)
+unity-verify: ok tests=38/38 playmode=3/3 seconds=42 editor_pid=8432 restarted=no
+exit=0

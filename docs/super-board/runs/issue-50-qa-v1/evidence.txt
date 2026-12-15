@@ -1,0 +1,175 @@
+# QA v1 of #50, tested tree 8c45eaa
+
+## 1. super-board-unity-verify.py (no options), first run
+unity-verify: compile=ok
+unity-verify: tests=ok (38/38 passed)
+unity-verify: restored ProjectSettings/TimeManager.asset: Unity rewrote only its line endings
+unity-verify: playmode=ok (7/7 passed)
+unity-verify: ok tests=38/38 playmode=7/7 seconds=46 editor_pid=8432 restarted=no
+exit=0
+
+## 2. SHA-256 of the real saves
+== before run 1
+64b6733ef93e2a8df5afdb5a776415c1c6b37b14abb2d0896b870e545e864f95 *./gameSettings.json
+d8489dfb3c1bf5facf475cd8676f15e9f4bd5466f2eff12afdbb524564baf661 *./gameStats.json
+6d93ca132c1e71751ecedf70a483d39daf87ceb67a53c694beb0791257619a46 *./playerStats.json
+== after run 1
+64b6733ef93e2a8df5afdb5a776415c1c6b37b14abb2d0896b870e545e864f95 *./gameSettings.json
+d8489dfb3c1bf5facf475cd8676f15e9f4bd5466f2eff12afdbb524564baf661 *./gameStats.json
+6d93ca132c1e71751ecedf70a483d39daf87ceb67a53c694beb0791257619a46 *./playerStats.json
+== after the mutation runs and the final full run
+64b6733ef93e2a8df5afdb5a776415c1c6b37b14abb2d0896b870e545e864f95 *gameSettings.json
+d8489dfb3c1bf5facf475cd8676f15e9f4bd5466f2eff12afdbb524564baf661 *gameStats.json
+6d93ca132c1e71751ecedf70a483d39daf87ceb67a53c694beb0791257619a46 *playerStats.json
+
+## 3. Temporary mutations, each restored and never committed (--filter PooledShotTests)
+Survivor: without the despawn on hit in EnemyShotController the tests still pass, since the test also accepts a later return (lifetime 5 s, wait limit 10 s).
+The first 'sprite.enabled = false' run lost the Editor connection and proves nothing; its rerun is at the end.
+### ShotController.cs b'hasHit = false;' -> b'' count 1
+exit 1
+unity-verify: compile=ok
+  FAILED PooledShotTests.PlayerShot_AfterHittingAnEnemy_IsHiddenAndWorksAgainWhenReused: The reused shot did not hit
+
+  Expected: less than 19.8516922f
+
+  But was:  19.8545322f
+unity-verify: playmode=failed (1 failed, 3/4 passed)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=54 restarted=no
+
+### ShotController.cs b'col.enabled = true;' -> b'' count 1
+exit 1
+unity-verify: compile=ok
+  FAILED PooledShotTests.PlayerShot_AfterHittingAnEnemy_IsHiddenAndWorksAgainWhenReused: Collider enabled
+
+  Expected: True
+
+  But was:  False
+unity-verify: playmode=failed (1 failed, 3/4 passed)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=45 restarted=no
+
+### ShotController.cs b'sprite.enabled = true;' -> b'' count 1
+exit 1
+unity-verify: compile=ok
+  FAILED PooledShotTests.PlayerShot_AfterHittingAnEnemy_IsHiddenAndWorksAgainWhenReused: Sprite enabled
+
+  Expected: True
+
+  But was:  False
+unity-verify: playmode=failed (1 failed, 3/4 passed)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=43 restarted=no
+
+### ShotController.cs b'trail.enabled = true;' -> b'' count 1
+exit 1
+unity-verify: compile=ok
+  FAILED PooledShotTests.PlayerShot_AfterHittingAnEnemy_IsHiddenAndWorksAgainWhenReused: Trail enabled
+
+  Expected: True
+
+  But was:  False
+unity-verify: playmode=failed (1 failed, 3/4 passed)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=44 restarted=no
+
+### ShotController.cs b'trail.Clear();' -> b'' count 1
+exit 1
+unity-verify: compile=ok
+  FAILED PooledShotTests.PlayerShot_ReusedInMidFlight_HasNoOldTrail: Trail point from the previous life
+
+  Expected: greater than 0.0f
+
+  But was:  -5.0f
+unity-verify: playmode=failed (1 failed, 3/4 passed)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=45 restarted=no
+
+### ShotController.cs b'col.enabled = false;' -> b'' count 1
+exit 1
+unity-verify: compile=ok
+  FAILED PooledShotTests.PlayerShot_AfterHittingAnEnemy_IsHiddenAndWorksAgainWhenReused: Collider enabled
+
+  Expected: False
+
+  But was:  True
+unity-verify: playmode=failed (1 failed, 3/4 passed)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=50 restarted=no
+
+### ShotController.cs b'sprite.enabled = false;' -> b'' count 1
+exit 1
+unity-verify: FAIL exit=1 `unity command script recompile` exited 6: {
+  "success": false,
+  "command": "command",
+  "data": null,
+  "errors": [
+    {
+      "code": "EDITOR_CONNECTION_LOST",
+      "message": "Failed to execute command 'script': the Editor closed the connection without answering, as it does for an evalToken it doesn't accept; the command may not have run. The Editor may have run it anyway, for example when the command started a script reload. Check  seconds=17 restarted=no
+
+### ShotController.cs b'trail.enabled = false;' -> b'' count 1
+exit 1
+unity-verify: compile=ok
+  FAILED PooledShotTests.PlayerShot_AfterHittingAnEnemy_IsHiddenAndWorksAgainWhenReused: Trail enabled
+
+  Expected: False
+
+  But was:  True
+unity-verify: playmode=failed (1 failed, 3/4 passed)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=48 restarted=no
+
+### ShotController.cs b'hasHit = false;' -> b'hasHit = false; if (Time.frameCount > 0 && GameMan' count 1
+exit 1
+unity-verify: compile=ok
+  FAILED PooledShotTests.PlayerShot_AfterHittingAnEnemy_IsHiddenAndWorksAgainWhenReused: Strength in the first life
+
+  Expected: 15.0f
+
+  But was:  45.0f
+unity-verify: playmode=failed (1 failed, 3/4 passed)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=45 restarted=no
+
+### EnemyShotController.cs b'hasHit = false;' -> b'' count 1
+exit 1
+unity-verify: compile=ok
+  FAILED PooledShotTests.EnemyShot_AfterHittingThePlayer_HitsAgainWhenReused: The reused shot did not hit
+
+  Expected: less than 9.0f
+
+  But was:  9.0f
+unity-verify: playmode=failed (1 failed, 3/4 passed)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=50 restarted=no
+
+### EnemyShotController.cs b'trail.Clear();' -> b'' count 1
+exit 1
+unity-verify: compile=ok
+  FAILED PooledShotTests.EnemyShot_ReusedInMidFlight_HasNoOldTrail: Trail point from the previous life
+
+  Expected: greater than 0.0f
+
+  But was:  -5.0f
+unity-verify: playmode=failed (1 failed, 3/4 passed)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=46 restarted=no
+
+### EnemyShotController.cs b'PooledObject.Despawn(gameObject);\r\n        }' -> b'}' count 1
+exit 0
+unity-verify: compile=ok
+unity-verify: playmode=ok (4/4 passed)
+unity-verify: ok tests=unmatched playmode=4/4 seconds=54 editor_pid=8432 restarted=no
+
+### restored
+exit 0
+unity-verify: compile=ok
+unity-verify: playmode=ok (4/4 passed)
+unity-verify: ok tests=unmatched playmode=4/4 seconds=51 editor_pid=8432 restarted=no
+
+== rerun of sprite.enabled = false
+exit 1
+  FAILED PooledShotTests.PlayerShot_AfterHittingAnEnemy_IsHiddenAndWorksAgainWhenReused: Sprite enabled
+  Expected: False
+  But was:  True
+unity-verify: playmode=failed (1 failed, 3/4 passed)
+restored: exit 0, playmode=ok (4/4 passed)
+
+## 4. Final full run on the restored tree
+unity-verify: compile=ok
+unity-verify: tests=ok (38/38 passed)
+unity-verify: restored ProjectSettings/TimeManager.asset: Unity rewrote only its line endings
+unity-verify: playmode=ok (7/7 passed)
+unity-verify: ok tests=38/38 playmode=7/7 seconds=47 editor_pid=8432 restarted=no
+exit=0

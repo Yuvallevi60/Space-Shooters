@@ -1,0 +1,7 @@
+{
+  "issue": 34,
+  "waived": {
+    "reason": "Test-only card: no game behavior changes, so there is no fix to fail before. Shown by turning PlayerStats.Repair off temporarily (restored, not committed): DefenseMissing failed with '[Exception] ArgumentException: Stat with name Defense not found.' and DefenseWithoutValues failed with '[Exception] ArgumentException: Stat with name HealRate not found.' With only the #18 range repair off, DefenseWithoutValues failed with 'Expected: 1.0f But was: 0.0f' on Player.Instance.Defense.",
+    "factory": "0.12.2"
+  }
+}

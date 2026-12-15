@@ -13,7 +13,7 @@ Written for this project (Unity 6.3, 2D mobile). It replaces web-oriented testin
 | --- | --- | --- |
 | Compile | `super-board-unity-verify.py --tests none` | C# scripts compile. Nothing about behavior. |
 | Compile + EditMode tests | `super-board-unity-verify.py --tests editor` | Pure logic, without entering Play Mode. |
-| Compile + EditMode + PlayMode tests | `super-board-unity-verify.py` | Also behavior over frames: scenes, physics, coroutines. PlayMode runs async in the open Editor; a project with no PlayMode tests passes with `playmode=none`. |
+| Compile + EditMode + PlayMode tests | `super-board-unity-verify.py` | Also behavior over frames: scenes, physics, coroutines. PlayMode runs async in the open Editor. `playmode=none` means it found no PlayMode tests, which is wrong here. |
 
 - The checks run in the main checkout, through the Unity Editor that is open on it. There are no card worktrees.
 - Allow at least 10 minutes for any Unity command: if no Editor is open, the script starts one first.
@@ -25,7 +25,7 @@ Written for this project (Unity 6.3, 2D mobile). It replaces web-oriented testin
 - Unity Test Framework (`com.unity.test-framework`) is installed.
 - Game code compiles into the `SpaceShooters` assembly (`Assets/Scripts/SpaceShooters.asmdef`). Test assemblies reference it by name; they cannot reference the default `Assembly-CSharp`.
 - EditMode tests: `Assets/Tests/EditMode/`, assembly `SpaceShooters.Tests.EditMode`. Add new EditMode test files there.
-- PlayMode tests: no assembly yet. A card that needs one may add `Assets/Tests/PlayMode/` with its own `.asmdef` referencing `SpaceShooters`, `UnityEngine.TestRunner` and `UnityEditor.TestRunner`, plus `nunit.framework.dll` (copy the EditMode asmdef, without the Editor-only platform).
+- PlayMode tests: `Assets/Tests/PlayMode/`, assembly `SpaceShooters.Tests.PlayMode`. A test that plays a game in `PlayScene` derives from `PlaySceneTest`: write the saves with `WriteSave`, then call `CreateManagers`, then `yield return StartGame()`.
 - New game code that uses another package or assembly must add that reference to `SpaceShooters.asmdef`.
 
 ### Running tests from the CLI
@@ -43,7 +43,7 @@ super-board-unity-verify.py --filter MyTestName   # compile, then the matching t
 - **EditMode first:** pure logic with clear inputs and outputs (stat math, upgrade costs, save validation, state transitions). Fast and deterministic.
 - **PlayMode only when frames matter:** scene loading, collisions, timing, a state change across a scene load.
 - **A bug whose symptom shows in a scene** (an exception in `Awake`/`Start`, a scene that does not load, a run that does not start) needs a PlayMode test of the issue's repro steps, besides the EditMode tests of the logic.
-- **A PlayMode test never reads or writes the player's real save files.** Set `SaveManager.SaveFolder` to a temporary folder in the test's setup and back to `null` in its teardown.
+- **A PlayMode test never changes the player's real save files.** `ManagersBootstrap` reads them when Play Mode starts, before any test code. `PlaySceneTest` then points `SaveManager.SaveFolder` at a temporary folder, and leaves `PlayScene` before it sets it back to `null`.
 - Test behavior through public methods. Do not test private methods or Unity's own behavior.
 - Prefer extracting logic out of `MonoBehaviour` into plain C# classes over complex PlayMode setups.
 

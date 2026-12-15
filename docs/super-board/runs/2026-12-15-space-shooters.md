@@ -38,6 +38,7 @@
 
 - 15:47 · remote-control: off: the app asks the owner first and could not just now (Claude must be in front on this computer)
 - 17:09 · remote-control: on at the end of the run (checked 17:08)
+- 17:09 · push: ✅ Board run ended: 2 merged, 0 blocked. Records PR, the run merges it: https://github.com/Yuvallevi60/Space-Shooters/pull/68 → Mobile push requested (Remote Control on)
 
 ### Stops
 

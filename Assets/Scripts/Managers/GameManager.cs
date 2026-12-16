@@ -96,7 +96,10 @@ public class GameManager : MonoBehaviour
                 Resume();
                 break;
             case GameState.Menu:
-                ExitGame();
+                // Only the MainMenu scene has a MenuHandler, so look it up on the press
+                MenuHandler menu = FindFirstObjectByType<MenuHandler>();
+                if (menu == null || !menu.CloseInnerPage())
+                    ExitGame();
                 break;
             // GameOver: no pause menu over the Game Over screen
         }

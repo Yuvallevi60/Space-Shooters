@@ -27,3 +27,33 @@
 ### Owner
 
 - Manual fixes: none recorded. The run merged these records itself: tell the session that judges the run of anything you fixed by hand, for the next run's records; each one counts as an intervention.
+
+## Run 19:34
+
+| Card | Lanes | Final | Column | Detail |
+|---|---|---|---|---|
+| #71 | build → qa → review | advanced | Done | PR #77 squash-merged to staging as 5e95ce3 · truth 93/100 · 2 nits open (R1 no mid-game resize test, R2 red file lists 16 of 19 cases) · not checked on a device |
+
+### Events
+
+- 19:34 · remote-control: connecting
+- 20:25 · push: ✅ Board run ended: 1 merged, 0 blocked. Records PR, the run merges it: https://github.com/Yuvallevi60/Space-Shooters/pull/78 → Mobile push requested
+
+### Stops
+
+- none
+
+### Factory problems
+
+- The capture script can play old code after a branch switch: QA of #71 measured the old edges until it recompiled (game-studio-system#123)
+- The Reviewer guessed the branch name and checkout start created an empty branch, exit 0; it noticed and deleted it (game-studio-system#124)
+- The Build lane cannot run code-review's two sub-agents; the Builder reviewed its diff by hand, PR #77 (game-studio-system#117)
+
+### Not checked
+
+- #71 on a real device (Android) and in a WebGL build
+- #71: no test that resizing the window during a game leaves the edges alone (R1)
+
+### Owner
+
+- Manual fixes: none recorded. The run merged these records itself: tell the session that judges the run of anything you fixed by hand, for the next run's records; each one counts as an intervention.

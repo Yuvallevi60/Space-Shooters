@@ -25,6 +25,13 @@ public class Boundaries : MonoBehaviour
         top = transform.Find("Top");
         right = transform.Find("Right");
         bottom = transform.Find("Bottom");
+
+        // The sides follow the screen: at World Scale 1 the play area is as wide as the camera's view.
+        // Read only here, so a window resized during a game counts from the next game.
+        Camera mainCamera = Camera.main;
+        float halfWidth = mainCamera.orthographicSize * mainCamera.aspect;
+        left.localPosition = Vector3.left * halfWidth;
+        right.localPosition = Vector3.right * halfWidth;
     }
 
     private void OnDestroy()

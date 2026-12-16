@@ -1,0 +1,82 @@
+{
+  "issue": 71,
+  "red": [
+    {
+      "commit": "7b68c5160b8beb529d113339b07f33cd3d661b2b",
+      "recordedAt": "2026-12-16T17:42:03+00:00",
+      "factory": "0.12.3",
+      "tests": [
+        {
+          "fullName": "ScreenWidthTests.Boundaries_FollowTheScreenWidth_TimesTheWorldScale(R16x10,1)",
+          "message": "Left\r\n  Expected: -8.0d +/- 0.004999999888241291d\r\n  But was:  -8.8999996185302734d"
+        },
+        {
+          "fullName": "ScreenWidthTests.Boundaries_FollowTheScreenWidth_TimesTheWorldScale(R16x10,2)",
+          "message": "Left\r\n  Expected: -16.0d +/- 0.004999999888241291d\r\n  But was:  -17.799999237060547d"
+        },
+        {
+          "fullName": "ScreenWidthTests.Boundaries_FollowTheScreenWidth_TimesTheWorldScale(R16x10,3)",
+          "message": "Left\r\n  Expected: -24.0d +/- 0.004999999888241291d\r\n  But was:  -26.69999885559082d"
+        },
+        {
+          "fullName": "ScreenWidthTests.Boundaries_FollowTheScreenWidth_TimesTheWorldScale(R16x9,1)",
+          "message": "Left\r\n  Expected: -8.8889999389648438d +/- 0.004999999888241291d\r\n  But was:  -8.8999996185302734d"
+        },
+        {
+          "fullName": "ScreenWidthTests.Boundaries_FollowTheScreenWidth_TimesTheWorldScale(R16x9,2)",
+          "message": "Left\r\n  Expected: -17.777999877929688d +/- 0.004999999888241291d\r\n  But was:  -17.799999237060547d"
+        },
+        {
+          "fullName": "ScreenWidthTests.Boundaries_FollowTheScreenWidth_TimesTheWorldScale(R16x9,3)",
+          "message": "Left\r\n  Expected: -26.666999816894531d +/- 0.004999999888241291d\r\n  But was:  -26.69999885559082d"
+        },
+        {
+          "fullName": "ScreenWidthTests.Boundaries_FollowTheScreenWidth_TimesTheWorldScale(R20x9,1)",
+          "message": "Left\r\n  Expected: -11.111000061035156d +/- 0.004999999888241291d\r\n  But was:  -8.8999996185302734d"
+        },
+        {
+          "fullName": "ScreenWidthTests.Boundaries_FollowTheScreenWidth_TimesTheWorldScale(R20x9,2)",
+          "message": "Left\r\n  Expected: -22.222000122070313d +/- 0.004999999888241291d\r\n  But was:  -17.799999237060547d"
+        },
+        {
+          "fullName": "ScreenWidthTests.Boundaries_FollowTheScreenWidth_TimesTheWorldScale(R20x9,3)",
+          "message": "Left\r\n  Expected: -33.333000183105469d +/- 0.004999999888241291d\r\n  But was:  -26.69999885559082d"
+        },
+        {
+          "fullName": "ScreenWidthTests.Enemies_SpawnUpToTwoUnitsInsideTheScreenEdges(R16x10)",
+          "message": "Expected: 6.0d +/- 0.004999999888241291d\r\n  But was:  6.8999996185302734d"
+        },
+        {
+          "fullName": "ScreenWidthTests.Enemies_SpawnUpToTwoUnitsInsideTheScreenEdges(R16x9)",
+          "message": "Expected: 6.8889999389648438d +/- 0.004999999888241291d\r\n  But was:  6.8999996185302734d"
+        },
+        {
+          "fullName": "ScreenWidthTests.Enemies_SpawnUpToTwoUnitsInsideTheScreenEdges(R20x9)",
+          "message": "Expected: 9.1110000610351563d +/- 0.004999999888241291d\r\n  But was:  6.8999996185302734d"
+        },
+        {
+          "fullName": "ScreenWidthTests.Ship_MovedToEitherSide_StopsAtTheScreenEdge(R16x10)",
+          "message": "Left\r\n  Expected: -8.0d +/- 0.004999999888241291d\r\n  But was:  -8.8999996185302734d"
+        },
+        {
+          "fullName": "ScreenWidthTests.Ship_MovedToEitherSide_StopsAtTheScreenEdge(R16x9)",
+          "message": "Left\r\n  Expected: -8.8889999389648438d +/- 0.004999999888241291d\r\n  But was:  -8.8999996185302734d"
+        },
+        {
+          "fullName": "ScreenWidthTests.Ship_MovedToEitherSide_StopsAtTheScreenEdge(R20x9)",
+          "message": "Left\r\n  Expected: -11.111000061035156d +/- 0.004999999888241291d\r\n  But was:  -8.8999996185302734d"
+        },
+        {
+          "fullName": "ScreenWidthTests.Stars_CoverTheWholePlayArea(R20x9,1)",
+          "message": "Left\r\n  Expected: less than or equal to -11.1059999f\r\n  But was:  -9.00119305f"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/PlayMode/ScreenWidthTests.cs"
+      ],
+      "otherFiles": [
+        "Assets/Scripts/Managers/SpawnManager.cs"
+      ]
+    }
+  ]
+}

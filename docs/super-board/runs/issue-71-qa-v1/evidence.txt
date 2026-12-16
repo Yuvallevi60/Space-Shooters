@@ -1,0 +1,27 @@
+QA v1 · issue 71 · game code at 05f99e5
+
+== super-board-unity-verify.py on 05f99e5: exit 0
+unity-verify: compile=ok
+unity-verify: tests=ok (38/38 passed)
+unity-verify: restored ProjectSettings/TimeManager.asset: Unity rewrote only its line endings
+unity-verify: playmode=ok (45/45 passed)
+unity-verify: ok tests=38/38 playmode=45/45 seconds=55 editor_pid=8020 restarted=no
+
+== super-board-unity-verify.py --filter ScreenWidthTests on 7b68c51 (tests without the fix): exit 1, 19 failed, 12/31 passed
+Failed: Boundaries_FollowTheScreenWidth (9 of 9), Boundaries_OnTheRealScreen, Enemies_SpawnUpToTwoUnits (3 of 3), Ship_MovedToEitherSide (3 of 3), Stars_CoverTheWholePlayArea (20:9 at World Scale 1, 2, 3)
+
+== Measured in Play Mode on 7b68c51 (old code, real Game view sizes)
+ship-right screen=1920x1080 aspect=1.777778 viewHalf=8.888889 left=-8.9 right=8.9 top=5 bottom=-5 stars=100 starMinX=-8.5916 starMaxX=8.084396 starsBeyond8.9=0
+ship-right screen=2400x1080 aspect=2.222222 viewHalf=11.11111 left=-8.9 right=8.9 top=5 bottom=-5 stars=100 starMinX=-8.141499 starMaxX=8.628887 starsBeyond8.9=0
+ship-left screen=1920x1080 aspect=1.777778 viewHalf=8.888889 left=-8.9 right=8.9 top=5 bottom=-5 stars=100 starMinX=-8.607207 starMaxX=8.224195 starsBeyond8.9=0
+ship-left screen=2400x1080 aspect=2.222222 viewHalf=11.11111 left=-8.9 right=8.9 top=5 bottom=-5 stars=100 starMinX=-8.493964 starMaxX=7.854115 starsBeyond8.9=0
+world-scale-2 screen=1920x1080 left=-17.8 right=17.8 top=10 bottom=-10 viewMin=0.02222061,0 viewMax=17.8,10 ship=(17.80, 10.00, 0.01)
+world-scale-2 screen=2400x1080 left=-17.8 right=17.8 top=10 bottom=-10 viewMin=-4.422224,0 viewMax=17.8,10 ship=(17.80, 10.00, 0.01)
+
+== Measured in Play Mode on 05f99e5, in the games of the after captures
+ship-right screen=1920x1080 aspect=1.777778 viewHalf=8.888889 left=-8.888889 right=8.888889 top=5 bottom=-5 stars=100 starMinX=-8.710048 starMaxX=8.319909 starsBeyond8.9=0
+ship-right screen=2400x1080 aspect=2.222222 viewHalf=11.11111 left=-11.11111 right=11.11111 top=5 bottom=-5 stars=100 starMinX=-10.70231 starMaxX=9.942376 starsBeyond8.9=11
+ship-left screen=1920x1080 aspect=1.777778 viewHalf=8.888889 left=-8.888889 right=8.888889 top=5 bottom=-5 stars=100 starMinX=-7.802814 starMaxX=8.501307 starsBeyond8.9=0
+ship-left screen=2400x1080 aspect=2.222222 viewHalf=11.11111 left=-11.11111 right=11.11111 top=5 bottom=-5 stars=100 starMinX=-10.80067 starMaxX=10.02435 starsBeyond8.9=8
+world-scale-2 screen=1920x1080 left=-17.77778 right=17.77778 top=10 bottom=-10 viewMin=0,0 viewMax=17.77778,10 ship=(17.78, 10.00, 0.01)
+world-scale-2 screen=2400x1080 left=-22.22222 right=22.22222 top=10 bottom=-10 viewMin=0,0 viewMax=22.22222,10 ship=(22.22, 10.00, 0.01)

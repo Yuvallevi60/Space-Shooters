@@ -68,6 +68,7 @@
 
 - 20:52 · remote-control: off: the app could not ask the owner (Claude not in front on this computer)
 - 21:09 · remote-control: on: connected after the wave was launched
+- 21:10 · push: ✅ Board run ended: 1 merged, 0 blocked. Records PR, the run merges it: https://github.com/Yuvallevi60/Space-Shooters/pull/80 → Mobile push requested.
 
 ### Stops
 

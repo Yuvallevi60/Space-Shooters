@@ -57,3 +57,32 @@
 ### Owner
 
 - Manual fixes: none recorded. The run merged these records itself: tell the session that judges the run of anything you fixed by hand, for the next run's records; each one counts as an intervention.
+
+## Run 20:52
+
+| Card | Lanes | Final | Column | Detail |
+|---|---|---|---|---|
+| #72 | build:advanced → qa:advanced → review:advanced | advanced | Done | PR #79 merged as b1a1651; truth 95/100; one open nit (R1) |
+
+### Events
+
+- 20:52 · remote-control: off: the app could not ask the owner (Claude not in front on this computer)
+- 21:09 · remote-control: on: connected after the wave was launched
+- 21:10 · push: ✅ Board run ended: 1 merged, 0 blocked. Records PR, the run merges it: https://github.com/Yuvallevi60/Space-Shooters/pull/80 → Mobile push requested.
+
+### Stops
+
+- none
+
+### Factory problems
+
+- super-board-pr-body.sh --time prints GMT although the config timezone is Asia/Jerusalem (printed 19:09 GMT at 21:09 local): game-studio-system#47, evidence added
+
+### Not checked
+
+- #72: the coins label after a purchase is not asserted by a test (Low, QA report)
+- #72: the test slider does not set whole numbers like the scene slider (R1, nit, PR #79)
+
+### Owner
+
+- Manual fixes: none recorded. The run merged these records itself: tell the session that judges the run of anything you fixed by hand, for the next run's records; each one counts as an intervention.

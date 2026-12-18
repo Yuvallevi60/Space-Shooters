@@ -1,0 +1,7 @@
+{
+  "issue": 50,
+  "waived": {
+    "reason": "Tests only, no game behavior changes. Each reset was removed from OnEnable in turn and the PooledShotTests run, then restored. ShotController: without hasHit = false, col.enabled = true, sprite.enabled = true or trail.enabled = true, PlayerShot_AfterHittingAnEnemy_IsHiddenAndWorksAgainWhenReused fails; without trail.Clear(), PlayerShot_ReusedInMidFlight_HasNoOldTrail fails. EnemyShotController: without hasHit = false, EnemyShot_AfterHittingThePlayer_HitsAgainWhenReused fails; without trail.Clear(), EnemyShot_ReusedInMidFlight_HasNoOldTrail fails. No removal passed.",
+    "factory": "0.12.2"
+  }
+}

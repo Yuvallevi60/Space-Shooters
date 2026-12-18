@@ -1,0 +1,48 @@
+{
+  "16x9": {
+    "entries": [],
+    "cursor": 752,
+    "session": "181bd20cb34844d9957e94e71ce04714",
+    "returned": 0,
+    "dropped": false,
+    "reset": false,
+    "counts": {
+      "error": 0,
+      "warn": 0,
+      "log": 0
+    },
+    "groundTruth": {
+      "sampledUtc": "2026-12-16T18:07:00.3242519Z",
+      "ageMs": 43,
+      "compilationFailed": false,
+      "compiling": false,
+      "consoleErrors": 0,
+      "consoleWarnings": 0,
+      "consoleLogs": 0,
+      "seeded": true
+    }
+  },
+  "20x9": {
+    "entries": [],
+    "cursor": 752,
+    "session": "181bd20cb34844d9957e94e71ce04714",
+    "returned": 0,
+    "dropped": false,
+    "reset": false,
+    "counts": {
+      "error": 0,
+      "warn": 0,
+      "log": 0
+    },
+    "groundTruth": {
+      "sampledUtc": "2026-12-16T18:07:37.974271Z",
+      "ageMs": 14,
+      "compilationFailed": false,
+      "compiling": false,
+      "consoleErrors": 0,
+      "consoleWarnings": 0,
+      "consoleLogs": 0,
+      "seeded": true
+    }
+  }
+}

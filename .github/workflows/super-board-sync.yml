@@ -1,0 +1,81 @@
+# super-board: merge main back into staging after every push to main (#28).
+# Written by `super-board onboard` (super-board-setup.py sync-action); change it there, not here.
+# A clean merge is pushed to staging at once. On a conflict, or when staging refuses a direct
+# push, the job opens a pull request from a sync branch for the owner to finish instead.
+name: super-board sync staging
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: super-board-sync-staging
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE: main
+      TARGET: staging
+      SYNC_BRANCH: super-board/sync-main-into-staging
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: staging
+          fetch-depth: 0
+
+      - name: Merge main into staging
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --no-tags origin "$SOURCE"
+
+          if git merge-base --is-ancestor "origin/$SOURCE" HEAD; then
+            echo "$TARGET already has every commit of $SOURCE."
+            exit 0
+          fi
+
+          # Two tries: a card can merge into $TARGET between the fetch and the push.
+          reason=""
+          for try in 1 2; do
+            if [ "$try" = 2 ]; then
+              git fetch --no-tags origin "$TARGET" "$SOURCE"
+              git reset -q --hard "origin/$TARGET"
+            fi
+            if ! git merge --no-edit "origin/$SOURCE"; then
+              git merge --abort
+              reason="the merge has conflicts"
+              break
+            fi
+            if git push origin "HEAD:$TARGET"; then
+              echo "Merged $SOURCE into $TARGET."
+              exit 0
+            fi
+            reason="$TARGET refused a direct push"
+          done
+
+          # A sync branch that already carries the owner's own commits (a conflict being
+          # resolved) is left as it is: this push is not a fast-forward and fails.
+          git push origin "origin/$SOURCE:refs/heads/$SYNC_BRANCH" \
+            || echo "Kept $SYNC_BRANCH as it is: it has commits of its own."
+
+          open=$(gh pr list --head "$SYNC_BRANCH" --base "$TARGET" --state open --json url --jq '.[0].url // ""')
+          if [ -n "$open" ]; then
+            echo "A sync pull request is already open: $open"
+            exit 0
+          fi
+
+          body="Opened by the super-board sync job: $reason, so $SOURCE could not be merged into $TARGET on its own. Merge this pull request with \"Create a merge commit\" (resolve the conflicts first, when there are any) to bring $TARGET up to date. Do not squash or rebase it: $TARGET would still miss the commits of $SOURCE, and the next push would open this pull request again."
+          if ! gh pr create --base "$TARGET" --head "$SYNC_BRANCH" --title "Sync $TARGET with $SOURCE" --body "$body"; then
+            echo "::error::Could not open the sync pull request ($reason). Open it by hand: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$TARGET...$SYNC_BRANCH. To let this job open it next time, allow GitHub Actions to create pull requests in the repository's Actions settings."
+            exit 1
+          fi

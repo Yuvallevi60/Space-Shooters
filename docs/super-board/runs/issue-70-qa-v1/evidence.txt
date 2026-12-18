@@ -1,0 +1,55 @@
+# QA v1 of #70, tested tree 43e8c62
+
+## 1. super-board-unity-verify.py (no options), after the mutations were restored
+unity-verify: compile=ok
+unity-verify: tests=ok (38/38 passed)
+unity-verify: restored ProjectSettings/TimeManager.asset: Unity rewrote only its line endings
+unity-verify: playmode=ok (14/14 passed)
+unity-verify: ok tests=38/38 playmode=14/14 seconds=45 editor_pid=8020 restarted=no
+exit=0
+
+## 2. super-board-red-evidence.py check --issue 70
+ok: 5 tests failed on abf48b1 and pass now (exit 0)
+
+## 3. SHA-256 of the real saves
+== before the captures
+64b6733ef93e2a8df5afdb5a776415c1c6b37b14abb2d0896b870e545e864f95 *gameSettings.json
+d8489dfb3c1bf5facf475cd8676f15e9f4bd5466f2eff12afdbb524564baf661 *gameStats.json
+6d93ca132c1e71751ecedf70a483d39daf87ceb67a53c694beb0791257619a46 *playerStats.json
+== after the captures, the mutations and the final run
+64b6733ef93e2a8df5afdb5a776415c1c6b37b14abb2d0896b870e545e864f95 *gameSettings.json
+d8489dfb3c1bf5facf475cd8676f15e9f4bd5466f2eff12afdbb524564baf661 *gameStats.json
+6d93ca132c1e71751ecedf70a483d39daf87ceb67a53c694beb0791257619a46 *playerStats.json
+
+## 4. Temporary mutations of GameManager.HandleEscape, each restored and never committed (--filter BackButtonTests)
+### pause-removed
+unity-verify: compile=ok
+  FAILED BackButtonTests.Back_InAGame_PausesThenResumesAndIsIgnoredOnGameOver: Expected: Paused
+  But was:  Playing
+unity-verify: playmode=failed (1 failed, 6/7 passed)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=39 restarted=no
+exit=1
+### resume-removed
+unity-verify: compile=ok
+  FAILED BackButtonTests.Back_InAGame_PausesThenResumesAndIsIgnoredOnGameOver: Expected: Playing
+  But was:  Paused
+unity-verify: playmode=failed (1 failed, 6/7 passed)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=40 restarted=no
+exit=1
+### quits-twice
+unity-verify: compile=ok
+  FAILED BackButtonTests.Back_OnTheMainMenu_QuitsOnce: Expected: 1
+  But was:  2
+  FAILED BackButtonTests.Back_OnTheMainMenuAfterBackFromAPage_QuitsOnce: Quits after the Back on the main menu
+  Expected: 1
+  But was:  2
+unity-verify: playmode=failed (2 failed, 5/7 passed)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=40 restarted=no
+exit=1
+### game-over-quits
+unity-verify: compile=ok
+  FAILED BackButtonTests.Back_InAGame_PausesThenResumesAndIsIgnoredOnGameOver: Expected: 0
+  But was:  1
+unity-verify: playmode=failed (1 failed, 6/7 passed)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=40 restarted=no
+exit=1

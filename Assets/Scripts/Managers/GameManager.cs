@@ -28,6 +28,9 @@ public class GameManager : MonoBehaviour
     // Every settings save goes through here; EditMode tests replace it to count saves without the file system
     public Action<GameSettings> saveGameSettings = settings => SaveManager.Instance.SaveGameSettings(settings);
 
+    // Every quit goes through here; tests replace it to count quits without leaving Play Mode
+    public Action quitGame = Quit;
+
     private const int PlaySceneIndex = 1;
 
     // True from StartGame until PlayScene has loaded; the old scene stays frozen meanwhile
@@ -81,7 +84,8 @@ public class GameManager : MonoBehaviour
             HandleEscape();
     }
 
-    private void HandleEscape()
+    // Escape, which is also the Android Back button; public so tests can call it, since they cannot press a key
+    public void HandleEscape()
     {
         switch (State)
         {
@@ -92,7 +96,10 @@ public class GameManager : MonoBehaviour
                 Resume();
                 break;
             case GameState.Menu:
-                ExitGame();
+                // Only the MainMenu scene has a MenuHandler, so look it up on the press
+                MenuHandler menu = FindFirstObjectByType<MenuHandler>();
+                if (menu == null || !menu.CloseInnerPage())
+                    ExitGame();
                 break;
             // GameOver: no pause menu over the Game Over screen
         }
@@ -219,6 +226,11 @@ public class GameManager : MonoBehaviour
     }
 
     public void ExitGame()
+    {
+        quitGame();
+    }
+
+    private static void Quit()
     {
 #if UNITY_EDITOR
         EditorApplication.ExitPlaymode();

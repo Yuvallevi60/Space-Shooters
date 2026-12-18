@@ -9,6 +9,9 @@ public class SpawnManager : MonoBehaviour
     [SerializeField] private float posXOffset = 2f;
     [SerializeField] private float posXRange;
 
+    // Enemies appear between -SpawnRangeX and SpawnRangeX
+    public float SpawnRangeX => posXRange;
+
 
 
     // Start is called before the first frame update

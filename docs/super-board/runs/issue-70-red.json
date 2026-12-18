@@ -1,0 +1,38 @@
+{
+  "issue": 70,
+  "red": [
+    {
+      "commit": "abf48b167d204a9a71f7fcc1a7ee63f4cb82ace1",
+      "recordedAt": "2026-12-16T15:20:20+00:00",
+      "factory": "0.12.2",
+      "tests": [
+        {
+          "fullName": "BackButtonTests.Back_OnSettings_ShowsTheMainMenuAndDoesNotQuit",
+          "message": "Back on an inner page quit the game\r\n  Expected: 0\r\n  But was:  1"
+        },
+        {
+          "fullName": "BackButtonTests.Back_OnStats_ShowsTheMainMenuAndDoesNotQuit",
+          "message": "Back on an inner page quit the game\r\n  Expected: 0\r\n  But was:  1"
+        },
+        {
+          "fullName": "BackButtonTests.Back_OnTheMainMenuAfterBackFromAPage_QuitsOnce",
+          "message": "Quits after the Back that closes the page\r\n  Expected: 0\r\n  But was:  1"
+        },
+        {
+          "fullName": "BackButtonTests.Back_OnUpgrades_ShowsTheMainMenuAndDoesNotQuit",
+          "message": "Back on an inner page quit the game\r\n  Expected: 0\r\n  But was:  1"
+        },
+        {
+          "fullName": "BackButtonTests.Back_WithTheJoystickTypeListOpen_LeavesNoListAndTheMainMenuResponds",
+          "message": "The list is still on screen\r\n  Expected: null\r\n  But was:  <Dropdown List (UnityEngine.GameObject)>"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/PlayMode/BackButtonTests.cs"
+      ],
+      "otherFiles": [
+        "Assets/Scripts/Managers/GameManager.cs"
+      ]
+    }
+  ]
+}

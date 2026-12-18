@@ -1,0 +1,32 @@
+# Full verify on daf44b7: super-board-unity-verify.py
+unity-verify: compile=ok
+unity-verify: tests=ok (35/35 passed)
+unity-verify: restored ProjectSettings/TimeManager.asset: Unity rewrote only its line endings
+unity-verify: playmode=ok (2/2 passed)
+unity-verify: ok tests=35/35 playmode=2/2 seconds=39 editor_pid=8432 restarted=no
+exit 0
+
+# PlayMode results (TestResults.xml)
+Passed DamagedSaveTests.StartGame_WithDamagedPlayerStats_ANewGameIsRunning(DefenseMissing)
+Passed DamagedSaveTests.StartGame_WithDamagedPlayerStats_ANewGameIsRunning(DefenseWithoutValues)
+
+# SHA-256 of the real saves before the runs
+6d93ca132c1e71751ecedf70a483d39daf87ceb67a53c694beb0791257619a46 *playerStats.json
+d8489dfb3c1bf5facf475cd8676f15e9f4bd5466f2eff12afdbb524564baf661 *gameStats.json
+64b6733ef93e2a8df5afdb5a776415c1c6b37b14abb2d0896b870e545e864f95 *gameSettings.json
+# ... and after them
+6d93ca132c1e71751ecedf70a483d39daf87ceb67a53c694beb0791257619a46 *playerStats.json
+d8489dfb3c1bf5facf475cd8676f15e9f4bd5466f2eff12afdbb524564baf661 *gameStats.json
+64b6733ef93e2a8df5afdb5a776415c1c6b37b14abb2d0896b870e545e864f95 *gameSettings.json
+
+# PlayerStats.Repair turned off (temporary, restored): super-board-unity-verify.py --filter DamagedSaveTests
+unity-verify: compile=ok
+  FAILED DamagedSaveTests.StartGame_WithDamagedPlayerStats_ANewGameIsRunning(DefenseMissing): Unhandled log message: '[Exception] ArgumentException: Stat with name Defense not found.'. Use UnityEngine.TestTools.LogAssert.Expect
+  FAILED DamagedSaveTests.StartGame_WithDamagedPlayerStats_ANewGameIsRunning(DefenseWithoutValues): Unhandled log message: '[Exception] ArgumentException: Stat with name HealRate not found.'. Use UnityEngine.TestTools.LogAssert.Expect
+unity-verify: playmode=failed (2 failed, 0/2 passed)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=36 restarted=no
+exit 1
+
+# Teardown probe (temporary test, removed): GameOver called from sceneUnloaded of PlayScene; the real saves kept their hashes
+PlayScene unloaded; SaveFolder=<temp>\PlaySceneTest_7b0025b6274d4ba88983e57653549e87
+late GameOver wrote {"GamesPlayed":1,"RecordScore":0,"TotalCoins":0.0,"SpentCoins":0.0,"TotalEnemiesKilled":0}

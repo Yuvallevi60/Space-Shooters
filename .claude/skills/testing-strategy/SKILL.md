@@ -12,8 +12,8 @@ Written for this project (Unity 6.3, 2D mobile). It replaces web-oriented testin
 | Check | Command | Proves |
 | --- | --- | --- |
 | Compile | `super-board-unity-verify.py --tests none` | C# scripts compile. Nothing about behavior. |
-| Compile + EditMode tests | `super-board-unity-verify.py` | Pure logic, without entering Play Mode. |
-| PlayMode tests | `unity command test run --mode playmode --async-tests true`, then poll `unity command test status` | Behavior over frames: scenes, physics, coroutines. |
+| Compile + EditMode tests | `super-board-unity-verify.py --tests editor` | Pure logic, without entering Play Mode. |
+| Compile + EditMode + PlayMode tests | `super-board-unity-verify.py` | Also behavior over frames: scenes, physics, coroutines. PlayMode runs async in the open Editor. `playmode=none` means it found no PlayMode tests, which is wrong here. |
 
 - The checks run in the main checkout, through the Unity Editor that is open on it. There are no card worktrees.
 - Allow at least 10 minutes for any Unity command: if no Editor is open, the script starts one first.
@@ -25,14 +25,15 @@ Written for this project (Unity 6.3, 2D mobile). It replaces web-oriented testin
 - Unity Test Framework (`com.unity.test-framework`) is installed.
 - Game code compiles into the `SpaceShooters` assembly (`Assets/Scripts/SpaceShooters.asmdef`). Test assemblies reference it by name; they cannot reference the default `Assembly-CSharp`.
 - EditMode tests: `Assets/Tests/EditMode/`, assembly `SpaceShooters.Tests.EditMode`. Add new EditMode test files there.
-- PlayMode tests: no assembly yet. A card that needs one may add `Assets/Tests/PlayMode/` with its own `.asmdef` referencing `SpaceShooters`, `UnityEngine.TestRunner` and `UnityEditor.TestRunner`, plus `nunit.framework.dll` (copy the EditMode asmdef, without the Editor-only platform).
+- PlayMode tests: `Assets/Tests/PlayMode/`, assembly `SpaceShooters.Tests.PlayMode`. A test that plays a game in `PlayScene` derives from `PlaySceneTest`: write the saves with `WriteSave`, then call `CreateManagers`, then `yield return StartGame()`.
 - New game code that uses another package or assembly must add that reference to `SpaceShooters.asmdef`.
 
-### Running EditMode tests from the CLI
+### Running tests from the CLI
 
 ```bash
-super-board-unity-verify.py                       # compile, then all EditMode tests
-super-board-unity-verify.py --filter MyTestName   # compile, then the matching tests
+super-board-unity-verify.py                       # compile, then all EditMode and PlayMode tests
+super-board-unity-verify.py --tests editor        # compile, then the EditMode tests only
+super-board-unity-verify.py --filter MyTestName   # compile, then the matching tests in either mode
 ```
 
 - Run it from the project root. Exit 0 = compiled and all passed, 1 = compiler errors or failed tests; other codes = the run itself failed (see `--help`).
@@ -41,6 +42,9 @@ super-board-unity-verify.py --filter MyTestName   # compile, then the matching t
 
 - **EditMode first:** pure logic with clear inputs and outputs (stat math, upgrade costs, save validation, state transitions). Fast and deterministic.
 - **PlayMode only when frames matter:** scene loading, collisions, timing, a state change across a scene load.
+- **A bug whose symptom shows in a scene** (an exception in `Awake`/`Start`, a scene that does not load, a run that does not start) needs a PlayMode test of the issue's repro steps, besides the EditMode tests of the logic.
+- **A PlayMode test never changes the player's real save files.** `PlaySceneTest` points `SaveManager.SaveFolder` at a temporary folder, and asserts that `PlayScene` is unloaded before it sets it back to `null`.
+- **Entering Play Mode itself can write the real saves**, with or without tests: `ManagersBootstrap` loads them before any test code, and the load writes defaults for a missing or unreadable save (keeping the unreadable one as `.corrupt`) and rewrites one it had to repair. Valid saves are only read, so their hashes stay the same over a PlayMode run.
 - Test behavior through public methods. Do not test private methods or Unity's own behavior.
 - Prefer extracting logic out of `MonoBehaviour` into plain C# classes over complex PlayMode setups.
 

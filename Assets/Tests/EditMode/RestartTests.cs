@@ -147,6 +147,55 @@ public class RestartTests
         Assert.AreEqual(new List<int> { 1 }, loads);
     }
 
+    [Test]
+    public void Restart_ReturnToMenuBeforeTheLoad_ChangesNothing()
+    {
+        EndGame();
+
+        gameManager.StartGame();
+        gameManager.ReturnToMenu();
+
+        AssertOldGameStillOver();
+        Assert.AreEqual(new List<int> { 1 }, loads);
+    }
+
+    // sceneLoaded also fires for a PlayScene that StartGame did not ask for (Play pressed in the Editor)
+    [Test]
+    public void PlaySceneLoaded_WithoutStartGame_ChangesNothing()
+    {
+        EndGame();
+
+        gameManager.SceneLoaded(1);
+
+        AssertOldGameStillOver();
+        Assert.IsEmpty(loads);
+    }
+
+    [Test]
+    public void Restart_AnotherSceneLoadsFirst_TheNewGameStillWaitsForPlayScene()
+    {
+        EndGame();
+
+        gameManager.StartGame();
+        gameManager.SceneLoaded(0);
+
+        AssertOldGameStillOver();
+
+        gameManager.SceneLoaded(1);
+
+        AssertNewGameRunning();
+    }
+
+    // The score, coins and kills are the ones SetUp gave the old game
+    private void AssertOldGameStillOver()
+    {
+        Assert.AreEqual(GameState.GameOver, gameManager.State);
+        Assert.AreEqual(0f, Time.timeScale);
+        Assert.AreEqual(10, gameManager.currentPlayStats.Score);
+        Assert.AreEqual(7, gameManager.currentPlayStats.Coins);
+        Assert.AreEqual(3, gameManager.currentPlayStats.EnemiesKilled);
+    }
+
     private void AssertNewGameRunning()
     {
         Assert.AreEqual(new List<int> { 1 }, loads);

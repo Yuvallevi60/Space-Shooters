@@ -39,4 +39,14 @@ public class MenuHandler : MonoBehaviour
         settingsPage.SetActive(newState == MenuState.Settings);
         upgradesPage.SetActive(newState == MenuState.Upgrades);
     }
+
+    // Back on Stats, Settings or Upgrades; returns false (and changes nothing) on the main menu
+    public bool CloseInnerPage()
+    {
+        if (mainMenu.activeSelf)
+            return false;
+
+        ShowMenu((int)MenuState.Main);
+        return true;
+    }
 }

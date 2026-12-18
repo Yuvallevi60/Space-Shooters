@@ -56,7 +56,7 @@ public class UpgradesMenu : MonoBehaviour
             if (TryUpgrade(upgradeStat.Name)) // return true if the stat upgraded
             {
                 value.text = upgradeStat.Value.ToString();
-                sliderTransform.value++;
+                sliderTransform.value = upgradeStat.Value;
             }
         });
     }

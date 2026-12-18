@@ -1,0 +1,20 @@
+{
+  "issue": 72,
+  "red": [
+    {
+      "commit": "f71ec69ebcc7649bfa0fe2c74e876ae6d8e4f961",
+      "recordedAt": "2026-12-16T18:56:22+00:00",
+      "factory": "0.12.3",
+      "tests": [
+        {
+          "fullName": "UpgradesMenuTests.Buy_ShowsTheStatsRealValueInTheLabelAndTheSlider",
+          "message": "Expected: 3.0d +/- 9.9999997473787516E-06d\r\n  But was:  2.0d"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/EditMode/UpgradesMenuTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

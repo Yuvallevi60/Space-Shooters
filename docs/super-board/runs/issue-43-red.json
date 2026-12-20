@@ -1,0 +1,76 @@
+{
+  "issue": 43,
+  "red": [
+    {
+      "commit": "384a37362f6b14a5c76e655c156aa9447cedae72",
+      "recordedAt": "2026-12-20T13:43:55+00:00",
+      "factory": "0.13.4",
+      "tests": [
+        {
+          "fullName": "SettingsSliderSaveTests.BackDuringADrag_WritesOnce_AndSavingWorksAfterReopening(JoystickSpeed)",
+          "message": "Saves during the next drag\r\n  Expected: 1\r\n  But was:  3"
+        },
+        {
+          "fullName": "SettingsSliderSaveTests.BackDuringADrag_WritesOnce_AndSavingWorksAfterReopening(SpawnRate)",
+          "message": "Saves during the next drag\r\n  Expected: 1\r\n  But was:  3"
+        },
+        {
+          "fullName": "SettingsSliderSaveTests.BackDuringADrag_WritesOnce_AndSavingWorksAfterReopening(WorldScale)",
+          "message": "Saves during the next drag\r\n  Expected: 1\r\n  But was:  3"
+        },
+        {
+          "fullName": "SettingsSliderSaveTests.ClickOnTheTrack_WritesOnceOnRelease(JoystickSpeed)",
+          "message": "Saves before the release\r\n  Expected: 0\r\n  But was:  1"
+        },
+        {
+          "fullName": "SettingsSliderSaveTests.ClickOnTheTrack_WritesOnceOnRelease(SpawnRate)",
+          "message": "Saves before the release\r\n  Expected: 0\r\n  But was:  1"
+        },
+        {
+          "fullName": "SettingsSliderSaveTests.ClickOnTheTrack_WritesOnceOnRelease(WorldScale)",
+          "message": "Saves before the release\r\n  Expected: 0\r\n  But was:  1"
+        },
+        {
+          "fullName": "SettingsSliderSaveTests.DragBackToTheStartValue_WritesNothing(JoystickSpeed)",
+          "message": "Expected: 0\r\n  But was:  2"
+        },
+        {
+          "fullName": "SettingsSliderSaveTests.DragBackToTheStartValue_WritesNothing(SpawnRate)",
+          "message": "Expected: 0\r\n  But was:  2"
+        },
+        {
+          "fullName": "SettingsSliderSaveTests.DragBackToTheStartValue_WritesNothing(WorldScale)",
+          "message": "Expected: 0\r\n  But was:  2"
+        },
+        {
+          "fullName": "SettingsSliderSaveTests.DragThatGoesOnAfterReopening_WritesOnceOnRelease(JoystickSpeed)",
+          "message": "Saves during the drag\r\n  Expected: 0\r\n  But was:  2"
+        },
+        {
+          "fullName": "SettingsSliderSaveTests.DragThatGoesOnAfterReopening_WritesOnceOnRelease(SpawnRate)",
+          "message": "Saves during the drag\r\n  Expected: 0\r\n  But was:  2"
+        },
+        {
+          "fullName": "SettingsSliderSaveTests.DragThatGoesOnAfterReopening_WritesOnceOnRelease(WorldScale)",
+          "message": "Saves during the drag\r\n  Expected: 0\r\n  But was:  2"
+        },
+        {
+          "fullName": "SettingsSliderSaveTests.Drag_WritesOnceOnRelease_AndTheLabelFollowsIt(JoystickSpeed)",
+          "message": "Saves during the drag, at 8\r\n  Expected: 0\r\n  But was:  1"
+        },
+        {
+          "fullName": "SettingsSliderSaveTests.Drag_WritesOnceOnRelease_AndTheLabelFollowsIt(SpawnRate)",
+          "message": "Saves during the drag, at 1.1\r\n  Expected: 0\r\n  But was:  1"
+        },
+        {
+          "fullName": "SettingsSliderSaveTests.Drag_WritesOnceOnRelease_AndTheLabelFollowsIt(WorldScale)",
+          "message": "Saves during the drag, at 1\r\n  Expected: 0\r\n  But was:  1"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/PlayMode/SettingsSliderSaveTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

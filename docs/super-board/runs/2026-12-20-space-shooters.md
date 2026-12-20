@@ -66,3 +66,12 @@
 ### Owner
 
 - Manual fixes: none recorded. Before you merge, add a line here for anything you fixed by hand during the run; each one counts as an intervention.
+
+
+### Added after the run
+
+
+- **Worked in 0.13.4:** every capture printed the commit it played, with no uncommitted changes, and it was the right one (Yuvallevi60/game-studio-system#123). Every lane worked on the card's real branch (Yuvallevi60/game-studio-system#124). The tokens in lanes.csv add up to costs.csv exactly for both cards.
+- **Filed factory problems:** the read that halted the run is Yuvallevi60/game-studio-system#139, the stale wave summary is Yuvallevi60/game-studio-system#140, the lanes.csv seconds are Yuvallevi60/game-studio-system#141, the usage reading without a reset time is Yuvallevi60/game-studio-system#142.
+- **The cost of #43 is not typical:** its 5% of the weekly plan includes both truth checks twice, because of the halt, and checks the run session made on #75 while #43 was running (lane orchestrator).
+- **Share of the 5-hour window (Pro plan):** #75 28% (45 to 73), #43 until the halt 18% (73 to 91), #43 review and merge 16% (0 to 16). Account-wide readings before and after each wave, so they include the run session. A medium card took about a third of the window.

@@ -4,6 +4,7 @@
     "references": [
         "SpaceShooters",
         "UnityEngine.UI",
+        "Unity.TextMeshPro",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 
@@ -11,8 +10,6 @@ using UnityEngine.UI;
 // A test cannot press a key with the old Input Manager, so it calls HandleEscape.
 public class BackButtonTests : PlaySceneTest
 {
-    private const int MainMenuIndex = 0;
-
     private int quits;
 
     [UnityTest]
@@ -106,10 +103,7 @@ public class BackButtonTests : PlaySceneTest
     {
         CreateManagers();
         CountQuits();
-        SceneManager.LoadScene(MainMenuIndex);
-        yield return WaitFor(() => SceneManager.GetSceneByBuildIndex(MainMenuIndex).isLoaded, "MainMenu did not load");
-        // Every Start in the scene has run after this
-        yield return null;
+        yield return LoadMainMenu();
     }
 
     private void CountQuits()

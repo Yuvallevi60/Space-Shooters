@@ -19,15 +19,11 @@ public class UIManager : MonoBehaviour
 
     private void OnEnable()
     {
-        EventManager.Instance.OnScoreChanged += AddScore;
-        EventManager.Instance.OnMoneyChanged += AddMoney;
         EventManager.Instance.OnGameStateChanged += OnGameStateChanged;
     }
 
     private void OnDisable()
     {
-        EventManager.Instance.OnScoreChanged -= AddScore;
-        EventManager.Instance.OnMoneyChanged -= AddMoney;
         EventManager.Instance.OnGameStateChanged -= OnGameStateChanged;
     }
 
@@ -43,16 +39,6 @@ public class UIManager : MonoBehaviour
         moneyCounter.Tick(MoneyText, stats.Coins, catchUpTime, deltaTime);
     }
 
-
-    public void AddScore(int points)
-    {
-        GameManager.Instance.currentPlayStats.Score += points;
-    }
-
-    public void AddMoney(int amount)
-    {
-        GameManager.Instance.currentPlayStats.Coins += amount;
-    }
 
     public void TogglePauseMenu(bool toggle)
     {

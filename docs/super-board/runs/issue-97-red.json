@@ -1,0 +1,20 @@
+{
+  "issue": 97,
+  "red": [
+    {
+      "commit": "060b2656e44dd0432040d853be08d249c6926ec0",
+      "recordedAt": "2026-12-21T19:44:04+00:00",
+      "factory": "0.16.0",
+      "tests": [
+        {
+          "fullName": "ScoreKeeperTests.ScoreAndMoney_WithHudDisabled_AreStillCountedOnce",
+          "message": "Score\r\n  Expected: 5\r\n  But was:  0"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/PlayMode/ScoreKeeperTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

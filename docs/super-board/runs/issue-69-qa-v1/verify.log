@@ -1,0 +1,3 @@
+unity-verify: compile=ok
+unity-verify: playmode=ok (4/4 passed)
+unity-verify: ok tests=unmatched playmode=4/4 seconds=41 editor_pid=6720 restarted=no

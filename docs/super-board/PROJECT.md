@@ -18,8 +18,8 @@ A 2D mobile space shooter in Unity and C#. The player flies a ship, shoots waves
 - `SpaceShooters` (`Assets/Scripts/SpaceShooters.asmdef`): all game code. References `Unity.TextMeshPro`, `UnityEngine.UI`, `JoystickPack`.
 - `JoystickPack` (`Assets/Joystick Pack/Scripts/JoystickPack.asmdef`): the Joystick Pack runtime scripts (`Base/`, `Joysticks/`).
 - `JoystickPack.Editor` (`Assets/Joystick Pack/Scripts/Editor/JoystickPack.Editor.asmdef`): Joystick Pack inspectors, Editor only.
-- `SpaceShooters.Tests.EditMode` (`Assets/Tests/EditMode/`): EditMode tests, references `SpaceShooters`. Put new EditMode tests here.
-- `SpaceShooters.Tests.PlayMode` (`Assets/Tests/PlayMode/`): PlayMode tests, references `SpaceShooters`. A test that plays a game in `PlayScene` derives from `PlaySceneTest`.
+- `SpaceShooters.Tests.EditMode` (`Assets/Tests/EditMode/`): EditMode tests, Editor only. References `SpaceShooters`, `UnityEngine.UI`, `Unity.TextMeshPro`, `JoystickPack`, `UnityEngine.TestRunner`, `UnityEditor.TestRunner`. Put new EditMode tests here.
+- `SpaceShooters.Tests.PlayMode` (`Assets/Tests/PlayMode/`): PlayMode tests, all platforms. References `SpaceShooters`, `UnityEngine.UI`, `Unity.TextMeshPro`, `UnityEngine.TestRunner`, `UnityEditor.TestRunner`. A test file that needs `UnityEditor` is wrapped in `#if UNITY_EDITOR`. A test that plays a game in `PlayScene` derives from `PlaySceneTest`.
 
 ## How to check a change
 - Compile, EditMode and PlayMode tests: `super-board-unity-verify.py` (in the main checkout, through the open Unity Editor; allow 10+ minutes if it has to start one).

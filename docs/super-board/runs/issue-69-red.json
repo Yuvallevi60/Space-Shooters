@@ -1,0 +1,22 @@
+{
+  "issue": 69,
+  "red": [
+    {
+      "commit": "e37d63d2363e10a3cb1701c8229de23016f0b297",
+      "recordedAt": "2026-12-21T12:56:23+00:00",
+      "factory": "0.14.0",
+      "tests": [
+        {
+          "fullName": "PooledShotTests.EnemyShot_AfterHittingThePlayer_HitsAgainWhenReused",
+          "message": "The shot did not return to the pool at the hit\r\n  Expected: less than 8.4318018f\r\n  But was:  8.43541241f"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/PlayMode/PooledShotTests.cs"
+      ],
+      "otherFiles": [
+        "Assets/Scripts/Enemy Related/EnemyShotController.cs"
+      ]
+    }
+  ]
+}

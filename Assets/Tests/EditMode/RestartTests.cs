@@ -93,7 +93,7 @@ public class RestartTests
         EndGame();
 
         gameManager.StartGame();
-        // What UIManager.AddScore / AddMoney do for an enemy or a coin in the old scene
+        // What ScoreKeeper does for an enemy or a coin in the old scene
         gameManager.currentPlayStats.Score += 5;
         gameManager.currentPlayStats.Coins += 3;
         gameManager.currentPlayStats.EnemiesKilled++;

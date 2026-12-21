@@ -11,6 +11,11 @@ public class GameSettings : IRepairableSave
     public float SpawnRate;
     public float WorldScale;
 
+    // The Settings slider ranges. A loaded value outside them is clamped by Repair.
+    public const float JoystickSpeedMin = 5, JoystickSpeedMax = 20;
+    public const float SpawnRateMin = 0.1f, SpawnRateMax = 5;
+    public const float WorldScaleMin = 1, WorldScaleMax = 3;
+
     public GameSettings()
     {
         joystickType = JoystickType.Dynamic;

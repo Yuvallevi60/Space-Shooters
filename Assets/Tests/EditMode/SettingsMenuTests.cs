@@ -201,4 +201,39 @@ public class SettingsMenuTests
         Assert.AreEqual(3, saves[0].WorldScale);
         Assert.AreEqual("3", worldScaleLabel.text);
     }
+
+    // #46: a clamped and rounded loaded file shows the same values in Settings as the game uses.
+    [Test]
+    public void Open_AfterALoadedFileIsRepaired_TheControlsShowTheValuesTheGameUses()
+    {
+        gameManager.gameSettings = new GameSettings
+        {
+            joystickType = JoystickType.Floating,
+            JoystickSpeed = 25,
+            SpawnRate = 2.37f,
+            WorldScale = 5
+        };
+        gameManager.gameSettings.Repair();
+
+        Open();
+
+        Assert.AreEqual(0, saves.Count);
+        AssertControlsShow(JoystickType.Floating, 20, 2.4f, 3);
+        Assert.AreEqual(joystickSpeed.value, gameManager.gameSettings.JoystickSpeed);
+        Assert.AreEqual(spawnRate.value, gameManager.gameSettings.SpawnRate);
+        Assert.AreEqual(worldScale.value, gameManager.gameSettings.WorldScale);
+    }
+
+    [Test]
+    public void Open_SliderRangesComeFromGameSettings()
+    {
+        Open();
+
+        Assert.AreEqual(GameSettings.JoystickSpeedMin, joystickSpeed.minValue);
+        Assert.AreEqual(GameSettings.JoystickSpeedMax, joystickSpeed.maxValue);
+        Assert.AreEqual(GameSettings.SpawnRateMin, spawnRate.minValue);
+        Assert.AreEqual(GameSettings.SpawnRateMax, spawnRate.maxValue);
+        Assert.AreEqual(GameSettings.WorldScaleMin, worldScale.minValue);
+        Assert.AreEqual(GameSettings.WorldScaleMax, worldScale.maxValue);
+    }
 }

@@ -216,6 +216,131 @@ public class SaveRepairTests
         Assert.AreEqual(1f, stats.GetStatValue("Strength"));
     }
 
+    // #46: a saved setting outside its Settings slider range is clamped on load, like PlayerStats.
+    [Category("settings")][Category("saves")]
+    [TestCase("JoystickSpeed", 25f, 20f)]
+    [TestCase("JoystickSpeed", 2f, 5f)]
+    [TestCase("SpawnRate", 9f, 5f)]
+    [TestCase("SpawnRate", 0.04f, 0.1f)]
+    [TestCase("WorldScale", 5f, 3f)]
+    [TestCase("WorldScale", 0.5f, 1f)]
+    public void GameSettings_ValueOutsideSettingsRange_IsClampedWithOneWarning(string field, float saved, float expected)
+    {
+        var settings = new GameSettings { JoystickSpeed = 12, SpawnRate = 2.5f, WorldScale = 2 };
+        SetSetting(settings, field, saved);
+        string path = WriteSave("gameSettings.json", settings);
+        LogAssert.Expect(LogType.Warning, new Regex("gameSettings.json.*" + field));
+
+        GameSettings loaded = SaveManager.LoadFile<GameSettings>(path);
+
+        LogAssert.NoUnexpectedReceived();
+        var want = new GameSettings { JoystickSpeed = 12, SpawnRate = 2.5f, WorldScale = 2 };
+        SetSetting(want, field, expected);
+        Assert.AreEqual(want.JoystickSpeed, loaded.JoystickSpeed, 1e-5f);
+        Assert.AreEqual(want.SpawnRate, loaded.SpawnRate, 1e-5f);
+        Assert.AreEqual(want.WorldScale, loaded.WorldScale, 1e-5f);
+    }
+
+    [Test]
+    [Category("settings")][Category("saves")]
+    public void GameSettings_SpawnRateNotOnATenth_IsRoundedWithOneWarning()
+    {
+        string path = WriteSave("gameSettings.json", new GameSettings { SpawnRate = 2.37f });
+        LogAssert.Expect(LogType.Warning, new Regex("gameSettings.json.*SpawnRate"));
+
+        GameSettings loaded = SaveManager.LoadFile<GameSettings>(path);
+
+        LogAssert.NoUnexpectedReceived();
+        Assert.AreEqual(2.4f, loaded.SpawnRate);
+    }
+
+    [Category("settings")][Category("saves")]
+    [TestCase("JoystickSpeed", 20f)]
+    [TestCase("SpawnRate", 5f)]
+    [TestCase("WorldScale", 3f)]
+    public void GameSettings_PositiveInfinity_IsClampedToTheMaximum(string field, float max)
+    {
+        var settings = new GameSettings();
+        SetSetting(settings, field, float.PositiveInfinity);
+
+        var repaired = settings.Repair();
+
+        CollectionAssert.AreEqual(new[] { field }, repaired);
+        Assert.AreEqual(max, GetSetting(settings, field));
+    }
+
+    [Category("settings")][Category("saves")]
+    [TestCase("JoystickSpeed", 8f)]
+    [TestCase("SpawnRate", 3f)]
+    [TestCase("WorldScale", 1f)]
+    public void GameSettings_NaN_IsResetToDefault(string field, float defaultValue)
+    {
+        var settings = new GameSettings();
+        SetSetting(settings, field, float.NaN);
+
+        var repaired = settings.Repair();
+
+        CollectionAssert.AreEqual(new[] { field }, repaired);
+        Assert.AreEqual(defaultValue, GetSetting(settings, field));
+    }
+
+    [Test]
+    [Category("settings")][Category("saves")]
+    public void GameSettings_ClampedFile_IsWrittenOnce_AndTheNextLoadLogsAndWritesNothing()
+    {
+        string path = WriteSave("gameSettings.json", new GameSettings { WorldScale = 5, SpawnRate = 2.37f });
+        var stamp = new DateTime(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        File.SetLastWriteTimeUtc(path, stamp);
+        LogAssert.Expect(LogType.Warning, new Regex("gameSettings.json.*SpawnRate"));
+        LogAssert.Expect(LogType.Warning, new Regex("gameSettings.json.*WorldScale"));
+
+        SaveManager.LoadFile<GameSettings>(path);
+
+        LogAssert.NoUnexpectedReceived();
+        Assert.AreNotEqual(stamp, File.GetLastWriteTimeUtc(path));
+        GameSettings onDisk = JsonUtility.FromJson<GameSettings>(File.ReadAllText(path));
+        Assert.AreEqual(3f, onDisk.WorldScale);
+        Assert.AreEqual(2.4f, onDisk.SpawnRate);
+
+        File.SetLastWriteTimeUtc(path, stamp);
+        SaveManager.LoadFile<GameSettings>(path);
+
+        LogAssert.NoUnexpectedReceived();
+        Assert.AreEqual(stamp, File.GetLastWriteTimeUtc(path));
+    }
+
+    [Category("settings")][Category("saves")]
+    [TestCase(5f, 0.1f, 1f)]
+    [TestCase(20f, 5f, 3f)]
+    public void GameSettings_ValuesAtTheRangeBounds_AreKeptAndNotRewritten(float joystickSpeed, float spawnRate, float worldScale)
+    {
+        string path = WriteSave("gameSettings.json", new GameSettings { JoystickSpeed = joystickSpeed, SpawnRate = spawnRate, WorldScale = worldScale });
+        var stamp = new DateTime(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        File.SetLastWriteTimeUtc(path, stamp);
+
+        GameSettings loaded = SaveManager.LoadFile<GameSettings>(path);
+
+        LogAssert.NoUnexpectedReceived();
+        Assert.AreEqual(joystickSpeed, loaded.JoystickSpeed);
+        Assert.AreEqual(spawnRate, loaded.SpawnRate);
+        Assert.AreEqual(worldScale, loaded.WorldScale);
+        Assert.AreEqual(stamp, File.GetLastWriteTimeUtc(path));
+    }
+
+    private static void SetSetting(GameSettings settings, string field, float value)
+    {
+        if (field == "JoystickSpeed") settings.JoystickSpeed = value;
+        if (field == "SpawnRate") settings.SpawnRate = value;
+        if (field == "WorldScale") settings.WorldScale = value;
+    }
+
+    private static float GetSetting(GameSettings settings, string field) => field switch
+    {
+        "JoystickSpeed" => settings.JoystickSpeed,
+        "SpawnRate" => settings.SpawnRate,
+        _ => settings.WorldScale
+    };
+
     private string WriteRaw(string fileName, string json)
     {
         string path = Path.Combine(dir, fileName);

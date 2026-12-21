@@ -1,3 +1,5 @@
+// The tests load their prefabs through AssetDatabase, so they exist only in the Editor
+#if UNITY_EDITOR
 using System.Collections;
 using NUnit.Framework;
 using UnityEditor;
@@ -13,6 +15,9 @@ public class PooledShotTests : PlaySceneTest
     private const string ChickenPath = "Assets/Prefabs/Enemies/Chicken.prefab";
 
     private const float EnemyShotSpeed = 5f;
+
+    // The shot lives 5 seconds, so a return well before that comes from the hit, not from the lifetime
+    private const float HitReturnTimeout = 2f;
 
     // Strength 5 in the shot prefab, times the saved stat of 3
     private const float PlayerShotStrength = 15f;
@@ -61,13 +66,13 @@ public class PooledShotTests : PlaySceneTest
         float fullHealth = healthBar.slider.value;
 
         GameObject shot = SpawnEnemyShot(prefab, Player.Instance.transform.position);
-        yield return WaitFor(() => !shot.activeSelf, "The shot did not return to the pool");
+        yield return WaitForReturn(shot, "The shot did not return to the pool at the hit");
         float healthAfterFirstHit = healthBar.slider.value;
         Assert.Less(healthAfterFirstHit, fullHealth, "The first shot did not hit");
 
         GameObject reused = SpawnEnemyShot(prefab, Player.Instance.transform.position);
         Assert.AreSame(shot, reused, "The pool must return the same shot");
-        yield return WaitFor(() => !reused.activeSelf, "The reused shot did not return to the pool");
+        yield return WaitForReturn(reused, "The reused shot did not return to the pool at the hit");
         Assert.Less(healthBar.slider.value, healthAfterFirstHit, "The reused shot did not hit");
     }
 
@@ -101,6 +106,16 @@ public class PooledShotTests : PlaySceneTest
         foreach (Enemy enemy in Object.FindObjectsByType<Enemy>(FindObjectsSortMode.None))
             Object.Destroy(enemy.gameObject);
         yield return null;
+    }
+
+    private static IEnumerator WaitForReturn(GameObject shot, string failure)
+    {
+        float deadline = Time.realtimeSinceStartup + HitReturnTimeout;
+        while (shot.activeSelf)
+        {
+            Assert.Less(Time.realtimeSinceStartup, deadline, failure);
+            yield return null;
+        }
     }
 
     private static int EnemiesKilled => GameManager.Instance.currentPlayStats.EnemiesKilled;
@@ -154,3 +169,4 @@ public class PooledShotTests : PlaySceneTest
             Assert.Greater(trail.GetPosition(i).x, 0f, "Trail point from the previous life");
     }
 }
+#endif

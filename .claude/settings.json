@@ -39,6 +39,7 @@
       "Bash(super-board-skills-ready.py:*)",
       "Bash(super-board-usage.sh:*)",
       "Bash(super-board-cost.py:*)",
+      "Bash(super-board-test-areas.py:*)",
       "mcp__ccd_session_mgmt__get_usage",
       "mcp__ccd_session_mgmt__get_session",
       "mcp__ccd_session_mgmt__list_sessions",

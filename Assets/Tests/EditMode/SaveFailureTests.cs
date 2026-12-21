@@ -7,6 +7,7 @@ using UnityEngine.TestTools;
 
 // A save that cannot be written must never interrupt the game (#26).
 // A folder named "<file>.tmp" blocks the temp-file write, as on a device that refuses the write.
+[Category("saves")][Category("flow")]
 public class SaveFailureTests
 {
     private string dir;

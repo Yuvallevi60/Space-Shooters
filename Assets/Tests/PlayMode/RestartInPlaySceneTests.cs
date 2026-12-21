@@ -5,6 +5,7 @@ using UnityEngine.TestTools;
 using UnityEngine.UI;
 
 // Restart after a Game Over starts exactly one clean game, also when the dead player is hit again (#38, #39)
+[Category("flow")][Category("menus")][Category("player")][Category("combat")]
 public class RestartInPlaySceneTests : PlaySceneTest
 {
     private const float DeadlyDamage = 1000f;

@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 // A shot reused from the pool must work like a new one: visible, no old trail, and it hits again (#48, #50)
+[Category("combat")][Category("player")]
 public class PooledShotTests : PlaySceneTest
 {
     private const string PlayerShotPath = "Assets/Prefabs/Shots/Laser Shot.prefab";

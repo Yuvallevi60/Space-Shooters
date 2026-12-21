@@ -5,6 +5,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 
+[Category("saves")]
 public class SaveRepairTests
 {
     private string dir;

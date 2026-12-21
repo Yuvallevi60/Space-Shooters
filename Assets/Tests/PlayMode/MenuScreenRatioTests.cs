@@ -7,6 +7,7 @@ using UnityEngine.TestTools;
 using UnityEngine.UI;
 
 // The MainMenu pages keep the 16:9 height on a wider screen, so the Settings rows stay clear of the Default button (#75)
+[Category("menus")]
 public class MenuScreenRatioTests : PlaySceneTest
 {
     public enum Ratio { R16x9, R20x9 }
@@ -39,6 +40,7 @@ public class MenuScreenRatioTests : PlaySceneTest
         Assert.AreEqual(450, canvas.rect.height, Tolerance, "Height");
     }
 
+    [Category("settings")]
     [UnityTest]
     public IEnumerator Settings_FromTheTitleDownToDefault_HaveAGapBetweenThem([Values] Ratio ratio)
     {
@@ -52,6 +54,7 @@ public class MenuScreenRatioTests : PlaySceneTest
         }
     }
 
+    [Category("settings")]
     [UnityTest]
     public IEnumerator Settings_AreFullyInsideThePanel([Values] Ratio ratio)
     {

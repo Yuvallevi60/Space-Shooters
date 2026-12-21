@@ -7,6 +7,7 @@ using UnityEngine.UI;
 
 // Opening Settings or pressing Reset must not write the settings file more than needed, and one change by the player writes once (#42).
 // The controls are built like MainMenu.unity has them (range 0..1, value 0, change handler wired), and Start is called by hand.
+[Category("settings")][Category("saves")]
 public class SettingsMenuTests
 {
     private GameObject root;

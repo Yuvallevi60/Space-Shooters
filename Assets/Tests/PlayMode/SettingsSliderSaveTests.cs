@@ -11,6 +11,7 @@ using UnityEngine.UI;
 
 // One press or drag of a Settings slider writes the settings file once, when it ends (#43).
 // The tests send the pointer and key events that Unity's input module sends, to the sliders of the real MainMenu.
+[Category("settings")][Category("saves")]
 public class SettingsSliderSaveTests : PlaySceneTest
 {
     public enum Row { JoystickSpeed, SpawnRate, WorldScale }

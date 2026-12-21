@@ -6,6 +6,7 @@ using UnityEngine;
 
 // Between Restart (or Play) and the new PlayScene's load, the old scene must not end, count or score a game (#38).
 // EditMode cannot load a scene: the tests record the load request and call SceneLoaded themselves.
+[Category("flow")]
 public class RestartTests
 {
     private string dir;

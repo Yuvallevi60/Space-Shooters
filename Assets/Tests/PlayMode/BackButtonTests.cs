@@ -8,10 +8,12 @@ using UnityEngine.UI;
 
 // What the Android Back button (Escape) does on each screen (#70).
 // A test cannot press a key with the old Input Manager, so it calls HandleEscape.
+[Category("menus")]
 public class BackButtonTests : PlaySceneTest
 {
     private int quits;
 
+    [Category("upgrades")]
     [UnityTest]
     public IEnumerator Back_OnStats_ShowsTheMainMenuAndDoesNotQuit()
     {
@@ -19,6 +21,7 @@ public class BackButtonTests : PlaySceneTest
         AssertBackClosesPage(MenuHandler.MenuState.Stats, "Stats Menu");
     }
 
+    [Category("settings")]
     [UnityTest]
     public IEnumerator Back_OnSettings_ShowsTheMainMenuAndDoesNotQuit()
     {
@@ -26,6 +29,7 @@ public class BackButtonTests : PlaySceneTest
         AssertBackClosesPage(MenuHandler.MenuState.Settings, "Settings Menu");
     }
 
+    [Category("upgrades")]
     [UnityTest]
     public IEnumerator Back_OnUpgrades_ShowsTheMainMenuAndDoesNotQuit()
     {
@@ -56,6 +60,7 @@ public class BackButtonTests : PlaySceneTest
         Assert.AreEqual(1, quits, "Quits after the Back on the main menu");
     }
 
+    [Category("settings")]
     [UnityTest]
     public IEnumerator Back_WithTheJoystickTypeListOpen_LeavesNoListAndTheMainMenuResponds()
     {
@@ -80,6 +85,7 @@ public class BackButtonTests : PlaySceneTest
             AssertGetsClicks(button);
     }
 
+    [Category("flow")]
     [UnityTest]
     public IEnumerator Back_InAGame_PausesThenResumesAndIsIgnoredOnGameOver()
     {

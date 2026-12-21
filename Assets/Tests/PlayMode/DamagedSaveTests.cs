@@ -4,6 +4,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
 // A damaged playerStats.json must not stop a game from starting (#13, #18)
+[Category("saves")][Category("player")]
 public class DamagedSaveTests : PlaySceneTest
 {
     public enum Damage { DefenseMissing, DefenseWithoutValues }

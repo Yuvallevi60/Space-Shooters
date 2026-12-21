@@ -8,6 +8,7 @@
 ### Events
 
 - 14:29 · remote-control: refused: the app could not ask the owner (Claude not in front); state off
+- 15:04 · push: ✅ Board run ended: 2 merged, 0 blocked. Records PR, the run merges it: https://github.com/Yuvallevi60/Space-Shooters/pull/93 → Mobile push requested.
 
 ### Stops
 

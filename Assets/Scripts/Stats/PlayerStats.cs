@@ -38,10 +38,10 @@ public class PlayerStats : IRepairableSave
     {
         upgradableStats = new List<UpgradableStat>
         {
-            new ("Strength", 1, 5),
-            new ("Defense", 1, 5),
-            new ("MaxHealth", 10, 20),
-            new ("HealRate", 1, 5)
+            new (StatNames.Strength, 1, 5),
+            new (StatNames.Defense, 1, 5),
+            new (StatNames.MaxHealth, 10, 20),
+            new (StatNames.HealRate, 1, 5)
         };
     }
 

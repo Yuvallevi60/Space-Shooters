@@ -32,6 +32,7 @@ public class GameManager : MonoBehaviour
     public Action quitGame = Quit;
 
     private const int PlaySceneIndex = 1;
+    private const int MenuSceneIndex = 0;
 
     // True from StartGame until PlayScene has loaded; the old scene stays frozen meanwhile
     private bool loadingPlayScene;
@@ -58,7 +59,7 @@ public class GameManager : MonoBehaviour
 
         // Play pressed in the Editor with PlayScene open: this Awake runs before the scene's objects
         // wake up, so start the game in place and they see a running game, as after StartGame
-        if (SceneManager.GetActiveScene().buildIndex == 1 && State == GameState.Menu)
+        if (SceneManager.GetActiveScene().buildIndex == PlaySceneIndex && State == GameState.Menu)
         {
             SetState(GameState.Playing);
             currentPlayStats = new CurrentPlayStats();
@@ -183,7 +184,7 @@ public class GameManager : MonoBehaviour
         if (!SetState(GameState.Menu))
             return;
 
-        loadScene(0);
+        loadScene(MenuSceneIndex);
     }
 
     // The only place the state and Time.timeScale change; returns false (and changes nothing) if illegal

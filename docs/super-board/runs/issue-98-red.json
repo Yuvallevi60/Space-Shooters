@@ -1,0 +1,23 @@
+{
+  "issue": 98,
+  "red": [
+    {
+      "commit": "00a8234aa0b79ea0f306dd430b5a370cab543e5a",
+      "recordedAt": "2026-12-21T20:01:56+00:00",
+      "factory": "0.16.0",
+      "tests": [
+        {
+          "fullName": "StatNamesTests.Constants_KeepTheSavedNames",
+          "message": "Expected string length 8 but was 0. Strings differ at index 0.\r\n  Expected: \"Strength\"\r\n  But was:  <string.Empty>\r\n  -----------^"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/EditMode/StatNamesTests.cs"
+      ],
+      "otherFiles": [
+        "Assets/Scripts/Stats/StatNames.cs",
+        "Assets/Scripts/Stats/StatNames.cs.meta"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "issue": 46,
+  "red": [
+    {
+      "commit": "bbdf79070e303aced777b285737463853126d535",
+      "recordedAt": "2026-12-21T12:34:56+00:00",
+      "factory": "0.14.0",
+      "tests": [
+        {
+          "fullName": "SaveRepairTests.GameSettings_ClampedFile_IsWrittenOnce_AndTheNextLoadLogsAndWritesNothing",
+          "message": "Expected: not equal to 2020-01-01 00:00:00.000\r\n  But was:  2020-01-01 00:00:00.000"
+        },
+        {
+          "fullName": "SaveRepairTests.GameSettings_PositiveInfinity_IsClampedToTheMaximum(\"JoystickSpeed\",20.0f)",
+          "message": "Expected is <System.String[1]>, actual is <System.Collections.Generic.List`1[System.String]> with 0 elements\r\n  Values differ at index [0]\r\n  Missing:  < \"JoystickSpeed\" >"
+        },
+        {
+          "fullName": "SaveRepairTests.GameSettings_PositiveInfinity_IsClampedToTheMaximum(\"SpawnRate\",5.0f)",
+          "message": "Expected is <System.String[1]>, actual is <System.Collections.Generic.List`1[System.String]> with 0 elements\r\n  Values differ at index [0]\r\n  Missing:  < \"SpawnRate\" >"
+        },
+        {
+          "fullName": "SaveRepairTests.GameSettings_PositiveInfinity_IsClampedToTheMaximum(\"WorldScale\",3.0f)",
+          "message": "Expected is <System.String[1]>, actual is <System.Collections.Generic.List`1[System.String]> with 0 elements\r\n  Values differ at index [0]\r\n  Missing:  < \"WorldScale\" >"
+        },
+        {
+          "fullName": "SaveRepairTests.GameSettings_SpawnRateNotOnATenth_IsRoundedWithOneWarning",
+          "message": "Expected: 2.4000001f\r\n  But was:  2.36999989f"
+        },
+        {
+          "fullName": "SaveRepairTests.GameSettings_ValueOutsideSettingsRange_IsClampedWithOneWarning(\"JoystickSpeed\",2.0f,5.0f)",
+          "message": "Expected: 5.0d +/- 9.9999997473787516E-06d\r\n  But was:  2.0d"
+        },
+        {
+          "fullName": "SaveRepairTests.GameSettings_ValueOutsideSettingsRange_IsClampedWithOneWarning(\"JoystickSpeed\",25.0f,20.0f)",
+          "message": "Expected: 20.0d +/- 9.9999997473787516E-06d\r\n  But was:  25.0d"
+        },
+        {
+          "fullName": "SaveRepairTests.GameSettings_ValueOutsideSettingsRange_IsClampedWithOneWarning(\"SpawnRate\",0.04f,0.1f)",
+          "message": "Expected: 0.10000000149011612d +/- 9.9999997473787516E-06d\r\n  But was:  0.039999999105930328d"
+        },
+        {
+          "fullName": "SaveRepairTests.GameSettings_ValueOutsideSettingsRange_IsClampedWithOneWarning(\"SpawnRate\",9.0f,5.0f)",
+          "message": "Expected: 5.0d +/- 9.9999997473787516E-06d\r\n  But was:  9.0d"
+        },
+        {
+          "fullName": "SaveRepairTests.GameSettings_ValueOutsideSettingsRange_IsClampedWithOneWarning(\"WorldScale\",0.5f,1.0f)",
+          "message": "Expected: 1.0d +/- 9.9999997473787516E-06d\r\n  But was:  0.5d"
+        },
+        {
+          "fullName": "SaveRepairTests.GameSettings_ValueOutsideSettingsRange_IsClampedWithOneWarning(\"WorldScale\",5.0f,3.0f)",
+          "message": "Expected: 3.0d +/- 9.9999997473787516E-06d\r\n  But was:  5.0d"
+        },
+        {
+          "fullName": "SettingsMenuTests.Open_AfterALoadedFileIsRepaired_TheControlsShowTheValuesTheGameUses",
+          "message": "Expected: 2.4000000953674316d +/- 9.9999997473787516E-06d\r\n  But was:  2.369999885559082d"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/EditMode/SaveRepairTests.cs",
+        "Assets/Tests/EditMode/SettingsMenuTests.cs"
+      ],
+      "otherFiles": [
+        "Assets/Scripts/Stats/GameSettings.cs"
+      ]
+    }
+  ]
+}

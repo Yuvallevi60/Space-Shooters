@@ -116,7 +116,7 @@ public class SaveManager : MonoBehaviour
                     List<string> repaired = save.Repair();
                     foreach (string field in repaired)
                     {
-                        Debug.LogWarning($"SaveManager: '{fileName}' had a missing or invalid '{field}'. Reset it to its default.");
+                        Debug.LogWarning($"SaveManager: '{fileName}' had a missing, invalid or out-of-range '{field}'. Set it to a valid value.");
                     }
                     if (repaired.Count > 0)
                     {
@@ -147,6 +147,6 @@ public class SaveManager : MonoBehaviour
 // A save type that can fix its own missing or invalid values after loading.
 public interface IRepairableSave
 {
-    // Fixes the data in place and returns the names of the fields it reset (empty when valid).
+    // Fixes the data in place and returns the names of the fields it changed (empty when valid).
     List<string> Repair();
 }

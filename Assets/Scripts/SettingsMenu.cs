@@ -27,9 +27,9 @@ public class SettingsMenu : MonoBehaviour
 
     private void Start()
     {      
-        SetRangeWithoutNotify(joystickSpeedSlider, 5, 20);
-        SetRangeWithoutNotify(spawnRateSlider, 0.1f, 5);
-        SetRangeWithoutNotify(worldScaleSlider, 1, 3);
+        SetRangeWithoutNotify(joystickSpeedSlider, GameSettings.JoystickSpeedMin, GameSettings.JoystickSpeedMax);
+        SetRangeWithoutNotify(spawnRateSlider, GameSettings.SpawnRateMin, GameSettings.SpawnRateMax);
+        SetRangeWithoutNotify(worldScaleSlider, GameSettings.WorldScaleMin, GameSettings.WorldScaleMax);
 
         InitializedFields();
 
@@ -124,7 +124,7 @@ public class SettingsMenu : MonoBehaviour
 
     public void SetSpawnRate(Single spawnRate)
     {
-        spawnRateSlider.SetValueWithoutNotify((float)Math.Round(spawnRate, 1)); // round it to the closest 0.1, without calling this handler again
+        spawnRateSlider.SetValueWithoutNotify(GameSettings.RoundSpawnRate(spawnRate)); // round it to the closest 0.1, without calling this handler again
         GameManager.Instance.gameSettings.SpawnRate = spawnRateSlider.value;
         _spawnRate.text = spawnRateSlider.value.ToString();
         SaveUnlessHeld(spawnRateSlider);

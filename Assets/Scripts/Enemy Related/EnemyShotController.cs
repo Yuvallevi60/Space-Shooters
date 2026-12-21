@@ -69,7 +69,7 @@ public class EnemyShotController : MonoBehaviour, IDamageDealer
                 DamageManager.Instance.Attack(this, damageable);
 
             PoolManager.Spawn(HitExploasionEffect, transform.position, Quaternion.identity);
-            // BREAK
+            PooledObject.Despawn(gameObject);
         }
     }
 }

@@ -45,6 +45,7 @@ Corrected after the run: the first version of these two sections was written fro
 - 21:39 · remote-control: refused: the app could not ask the owner on screen (state off)
 - 21:39 · skill-fallback: not installed, fallback used: ponytail:ponytail -> simplest-solution-first, ponytail:ponytail-review -> over-engineering-ladder
 - 21:58 · #97 · push: 🔎 #97 owner check: real Android phone full game, counters and totals match → Mobile push requested · not delivered (Remote Control off)
+- 22:16 · push: ✅ Board run ended: 2 merged, 0 blocked. Records PR, the run merges it: #101 → Mobile push requested · not delivered (Remote Control off)
 
 ### Stops
 

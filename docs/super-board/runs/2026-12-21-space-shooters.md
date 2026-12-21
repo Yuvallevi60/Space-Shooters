@@ -32,3 +32,32 @@ Corrected after the run: the first version of these two sections was written fro
 ### Owner
 
 - Manual fixes: none recorded. The run merged these records itself: tell the session that judges the run of anything you fixed by hand, for the next run's records; each one counts as an intervention.
+
+## Run 21:39
+
+| Card | Lanes | Final | Column | Detail |
+|---|---|---|---|---|
+| #97 | build:advanced → qa:advanced → review:advanced | advanced | Done | PR #99 merged via gate as a1c7ba7 on staging; 2 nit findings |
+| #98 | build:advanced → qa:advanced → review:advanced | advanced | Done | PR #100 squash-merged into staging as 0e9d612; no findings |
+
+### Events
+
+- 21:39 · remote-control: refused: the app could not ask the owner on screen (state off)
+- 21:39 · skill-fallback: not installed, fallback used: ponytail:ponytail -> simplest-solution-first, ponytail:ponytail-review -> over-engineering-ladder
+- 21:58 · #97 · push: 🔎 #97 owner check: real Android phone full game, counters and totals match → Mobile push requested · not delivered (Remote Control off)
+
+### Stops
+
+- none
+
+### Factory problems
+
+- none
+
+### Not checked
+
+- #97 owner check on a real Android phone (score/coin counters and game-over totals) not yet done by the owner
+
+### Owner
+
+- Manual fixes: none recorded. The run merged these records itself: tell the session that judges the run of anything you fixed by hand, for the next run's records; each one counts as an intervention.

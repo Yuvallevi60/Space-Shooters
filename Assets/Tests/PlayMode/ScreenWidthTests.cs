@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
 // The play area is as wide as the screen, whatever its ratio (#71)
+[Category("screen")]
 public class ScreenWidthTests : PlaySceneTest
 {
     public enum Ratio { R16x9, R20x9, R16x10 }
@@ -64,6 +65,7 @@ public class ScreenWidthTests : PlaySceneTest
         }
     }
 
+    [Category("player")]
     [UnityTest]
     public IEnumerator Ship_MovedToEitherSide_StopsAtTheScreenEdge([Values] Ratio ratio)
     {
@@ -77,6 +79,7 @@ public class ScreenWidthTests : PlaySceneTest
         Assert.AreEqual(View(1, 1).x, ship.bounds.max.x, Tolerance, "Right");
     }
 
+    [Category("combat")]
     [UnityTest]
     public IEnumerator Enemies_SpawnUpToTwoUnitsInsideTheScreenEdges([Values] Ratio ratio)
     {

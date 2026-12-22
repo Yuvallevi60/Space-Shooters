@@ -1,0 +1,26 @@
+{
+  "issue": 75,
+  "red": [
+    {
+      "commit": "205896da423cbec77a91cdb06b55a98134cb21b4",
+      "recordedAt": "2026-12-20T13:07:47+00:00",
+      "factory": "0.13.4",
+      "tests": [
+        {
+          "fullName": "MenuScreenRatioTests.Canvas_GetsWiderOnAWiderScreen_AndKeepsItsHeight(R20x9)",
+          "message": "Width\r\n  Expected: 1000.0d +/- 0.5d\r\n  But was:  800.0d"
+        },
+        {
+          "fullName": "MenuScreenRatioTests.Settings_FromTheTitleDownToDefault_HaveAGapBetweenThem(R20x9)",
+          "message": "Gap between World Scale and Default Button\r\n  Expected: greater than or equal to 8.0f\r\n  But was:  -15.9562683f"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/PlayMode/BackButtonTests.cs",
+        "Assets/Tests/PlayMode/MenuScreenRatioTests.cs",
+        "Assets/Tests/PlayMode/PlaySceneTest.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

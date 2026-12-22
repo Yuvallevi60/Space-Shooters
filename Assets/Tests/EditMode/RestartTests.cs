@@ -6,6 +6,7 @@ using UnityEngine;
 
 // Between Restart (or Play) and the new PlayScene's load, the old scene must not end, count or score a game (#38).
 // EditMode cannot load a scene: the tests record the load request and call SceneLoaded themselves.
+[Category("flow")]
 public class RestartTests
 {
     private string dir;
@@ -92,7 +93,7 @@ public class RestartTests
         EndGame();
 
         gameManager.StartGame();
-        // What UIManager.AddScore / AddMoney do for an enemy or a coin in the old scene
+        // What ScoreKeeper does for an enemy or a coin in the old scene
         gameManager.currentPlayStats.Score += 5;
         gameManager.currentPlayStats.Coins += 3;
         gameManager.currentPlayStats.EnemiesKilled++;

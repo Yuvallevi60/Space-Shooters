@@ -10,6 +10,7 @@ using UnityEngine.TestTools;
 // A test writes the saves it needs, then calls CreateManagers, then StartGame.
 public abstract class PlaySceneTest
 {
+    private const int MainMenuIndex = 0;
     private const int PlaySceneIndex = 1;
     private const float WaitTimeout = 10f;
 
@@ -60,6 +61,14 @@ public abstract class PlaySceneTest
         RemoveManagers();
         GameObject managers = UnityEngine.Object.Instantiate(Resources.Load<GameObject>("Managers"));
         UnityEngine.Object.DontDestroyOnLoad(managers);
+    }
+
+    // Returns once every Start in MainMenu has run
+    protected static IEnumerator LoadMainMenu()
+    {
+        SceneManager.LoadScene(MainMenuIndex);
+        yield return WaitFor(() => SceneManager.GetSceneByBuildIndex(MainMenuIndex).isLoaded, "MainMenu did not load");
+        yield return null;
     }
 
     // Presses Play and returns once every Start in PlayScene has run

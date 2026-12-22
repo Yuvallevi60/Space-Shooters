@@ -9,6 +9,7 @@ using UnityEngine.UI;
 // After a purchase the slider and the label show the stat's real value, whatever the size of an upgrade is (#72).
 // The scene's upgrade is 1; these tests use 2 so a slider that only steps by one shows.
 // The menu is built like MainMenu.unity has it (a template with Name, Value, Slider and Button); Awake and OnEnable are called by hand.
+[Category("upgrades")]
 public class UpgradesMenuTests
 {
     private string dir;

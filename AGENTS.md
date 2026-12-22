@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- super-board:begin v0.12.3 (managed; edits inside are overwritten on upgrade) -->
+<!-- super-board:begin v0.16.0 (managed; edits inside are overwritten on upgrade) -->
 ## Super Board
 
 Board: Backlog · Ready · Building · QA · Review · Blocked · Done. Labels route: `qa` skips Building · `bug`, `feature`, none → built first.
@@ -10,7 +10,7 @@ Board: Backlog · Ready · Building · QA · Review · Blocked · Done. Labels r
 | Set up / repair the board | `/super-board:super-board onboard` | DON'T hand-edit config mid-run |
 | Check tickets before a run | `/super-board:super-board lint` | NEVER run with AC-less tickets |
 | Drain the board | `/super-board:super-board run` | NEVER build, test or merge from the orchestrator |
-| Board state / halt | `/super-board:super-board status` · `/super-board:super-board stop` | |
+| Board state · halt · release | `/super-board:super-board status` · `stop` · `release` | NEVER merge the release PR: the owner does |
 | Build one ticket | `/super-board:super-build` | Work in the main checkout; NEVER create a worktree (ADR 0009) |
 | QA a branch | `/super-board:super-qa` | NEVER mark QA pass without evidence |
 | Review a PR, merge | `/super-board:super-review` | NEVER `gh pr merge` direct — merge gate only |
@@ -24,6 +24,14 @@ Board: Backlog · Ready · Building · QA · Review · Blocked · Done. Labels r
 | Migrations | additive → robot migrates allowed DBs only · live DB ALWAYS → 🙋 needs you |
 | Blocked card | block-template comment · last line `blocked-by:` · 🙋 = needs you |
 | Secrets | NEVER read `.env`; key names via `super-board-env-check.sh` |
+
+## Unity (super-board)
+
+- The factory owns the main checkout and the Editor during a run. NEVER create a worktree (ADR 0009).
+- Drive the Editor through `unity-pipeline`. Compile and run tests through the open Editor with `super-board-unity-verify.py`. NEVER `batchmode`: Unity locks the project folder.
+- NEVER add an `.asmdef` inside a card unless the card says so.
+- The PR size cap counts code only: `.cs`, `.asmdef`, shaders, text config. `.meta`, `.unity`, `.prefab`, `.asset` and evidence files are excluded.
+- Screenshot evidence comes from `super-board-unity-capture.py`.
 
 ## Writing (super-board)
 

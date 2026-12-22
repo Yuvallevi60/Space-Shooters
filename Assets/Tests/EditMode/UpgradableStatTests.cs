@@ -1,5 +1,6 @@
 using NUnit.Framework;
 
+[Category("upgrades")][Category("saves")]
 public class UpgradableStatTests
 {
     [Test]

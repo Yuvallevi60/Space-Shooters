@@ -1,0 +1,2 @@
+run,time,card,counted,reason
+2026-12-20T14:56:53,2026-12-20 16:05,43,yes,"factory fault: the historian truth check ran `gh pr checks 85`; the branch has no checks, gh exits 1, and the read helper halted the run (exit 79)"

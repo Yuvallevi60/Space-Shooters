@@ -19,13 +19,33 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private Slider worldScaleSlider;
     [SerializeField] private TextMeshProUGUI _worldScale;
 
+    // The settings as last saved, to tell whether anything changed since
+    private string savedSettings;
+
+    // True while a change made by a held slider waits for its release
+    private bool savePending;
+
     private void Start()
     {      
-        SetRangeWithoutNotify(joystickSpeedSlider, 5, 20);
-        SetRangeWithoutNotify(spawnRateSlider, 0.1f, 5);
-        SetRangeWithoutNotify(worldScaleSlider, 1, 3);
+        SetRangeWithoutNotify(joystickSpeedSlider, GameSettings.JoystickSpeedMin, GameSettings.JoystickSpeedMax);
+        SetRangeWithoutNotify(spawnRateSlider, GameSettings.SpawnRateMin, GameSettings.SpawnRateMax);
+        SetRangeWithoutNotify(worldScaleSlider, GameSettings.WorldScaleMin, GameSettings.WorldScaleMax);
 
         InitializedFields();
+
+        foreach (Slider slider in new[] { joystickSpeedSlider, spawnRateSlider, worldScaleSlider })
+        {
+            if (slider is SettingsSlider settingsSlider)
+                settingsSlider.Released += SaveIfChanged;
+        }
+    }
+
+    // The page can close during a drag (Android Back), and then the slider gets no release.
+    // GameManager is already gone when Play Mode or a test ends with the page open.
+    private void OnDisable()
+    {
+        if (savePending && GameManager.Instance != null)
+            SaveIfChanged();
     }
 
     // A slider clamps its value into a new range and calls its change handler when that moves it,
@@ -58,6 +78,30 @@ public class SettingsMenu : MonoBehaviour
 
         worldScaleSlider.SetValueWithoutNotify(GameManager.Instance.gameSettings.WorldScale);
         _worldScale.text = worldScaleSlider.value.ToString();
+
+        savedSettings = CurrentSettings();
+    }
+
+    private static string CurrentSettings() => JsonUtility.ToJson(GameManager.Instance.gameSettings);
+
+    private void SaveIfChanged()
+    {
+        savePending = false;
+        string settings = CurrentSettings();
+        if (settings == savedSettings)
+            return;
+
+        savedSettings = settings;
+        GameManager.Instance.UpdateGameSettings();
+    }
+
+    // A held slider saves when it is released; a change with no press, such as a key, saves at once
+    private void SaveUnlessHeld(Slider slider)
+    {
+        if (slider is SettingsSlider { IsHeld: true })
+            savePending = true;
+        else
+            SaveIfChanged();
     }
 
     public void SetJoystickType(int joystickType)
@@ -68,29 +112,29 @@ public class SettingsMenu : MonoBehaviour
             1 => JoystickType.Dynamic,
             _ => JoystickType.Dynamic
         };
-        GameManager.Instance.UpdateGameSettings();
+        SaveIfChanged();
     }
 
     public void SetJoystickSpeed(Single joystickSpeed)
     {
         GameManager.Instance.gameSettings.JoystickSpeed = joystickSpeed;
         _joystickSpeed.text = joystickSpeed.ToString();
-        GameManager.Instance.UpdateGameSettings();
+        SaveUnlessHeld(joystickSpeedSlider);
     }
 
     public void SetSpawnRate(Single spawnRate)
     {
-        spawnRateSlider.SetValueWithoutNotify((float)Math.Round(spawnRate, 1)); // round it to the closest 0.1, without calling this handler again
+        spawnRateSlider.SetValueWithoutNotify(GameSettings.RoundSpawnRate(spawnRate)); // round it to the closest 0.1, without calling this handler again
         GameManager.Instance.gameSettings.SpawnRate = spawnRateSlider.value;
         _spawnRate.text = spawnRateSlider.value.ToString();
-        GameManager.Instance.UpdateGameSettings();
+        SaveUnlessHeld(spawnRateSlider);
     }
 
     public void SetWorldScale(Single worldScale)
     {
         GameManager.Instance.gameSettings.WorldScale = worldScale;
         _worldScale.text = worldScale.ToString();
-        GameManager.Instance.UpdateGameSettings();
+        SaveUnlessHeld(worldScaleSlider);
     }
 
     // called by a UI button to reset all the fildes' values to the default

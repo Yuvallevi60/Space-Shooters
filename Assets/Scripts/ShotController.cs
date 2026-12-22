@@ -27,7 +27,7 @@ public class ShotController : MonoBehaviour, IDamageDealer
     void Start()
     {
         // Stays in Start: runs once per object, not on every reuse from the pool
-        strngth *= GameManager.Instance.playerStats.GetStatValue("Strength");
+        strngth *= GameManager.Instance.playerStats.GetStatValue(StatNames.Strength);
     }
 
     // Runs on every reuse: undo what a previous hit turned off, start a fresh lifetime

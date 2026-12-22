@@ -298,6 +298,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ScoreText: {fileID: 189016283}
   MoneyText: {fileID: 1640879498}
+  catchUpTime: 0.5
   PauseMenu: {fileID: 1228241408}
 --- !u!1 &189016281
 GameObject:
@@ -6121,6 +6122,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c26d23f8527671a4cabc7e60764936dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &567523374
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 567523376}
+  - component: {fileID: 567523375}
+  m_Layer: 0
+  m_Name: Score Keeper
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &567523375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 567523374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e027ca787e827c489985db692872170, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SpaceShooters::ScoreKeeper
+--- !u!4 &567523376
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 567523374}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &578638658
 GameObject:
   m_ObjectHideFlags: 0
@@ -18785,6 +18830,7 @@ SceneRoots:
   - {fileID: 1111803203}
   - {fileID: 1907068460}
   - {fileID: 123226353}
+  - {fileID: 567523376}
   - {fileID: 555376069}
   - {fileID: 2023084460}
   - {fileID: 811699687}

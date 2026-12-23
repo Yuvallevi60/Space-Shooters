@@ -49,7 +49,7 @@ public class UpgradesMenuTests
         container.SetParent(root.transform);
         coinsLabel = AddChild<TextMeshProUGUI>(root.transform, "Coins");
 
-        SetField("updateTamplate", template);
+        SetField("updateTemplate", template);
         SetField("updatesContainer", container);
         SetField("_coinsAmount", coinsLabel);
         SetField("_upgradePrice", 1f);

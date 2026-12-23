@@ -9,7 +9,7 @@ public class PlayerStats : IRepairableSave
 {
     public List<UpgradableStat> upgradableStats;
 
-    public float AutoHealPrecent;
+    public float AutoHealPercent;
 
     public float HeartHealVal;
     public float MagnetDuration;
@@ -26,7 +26,7 @@ public class PlayerStats : IRepairableSave
         MagnetDuration = 15;
 
         HeartHealVal = 2;
-        AutoHealPrecent = 1;
+        AutoHealPercent = 1;
 
         ShieldHealth = 2;
 

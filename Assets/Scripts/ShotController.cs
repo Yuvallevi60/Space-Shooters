@@ -6,8 +6,8 @@ public class ShotController : MonoBehaviour, IDamageDealer
 {
     [SerializeField] private float speed = 5f;
     [SerializeField] private float lifeTime = 5f;
-    [SerializeField] private float strngth = 5f;
-    public float Strength => strngth;
+    [SerializeField] private float strength = 5f;
+    public float Strength => strength;
 
     [SerializeField] private float destroyDelay = 1.0f;
 
@@ -27,7 +27,7 @@ public class ShotController : MonoBehaviour, IDamageDealer
     void Start()
     {
         // Stays in Start: runs once per object, not on every reuse from the pool
-        strngth *= GameManager.Instance.playerStats.GetStatValue(StatNames.Strength);
+        strength *= GameManager.Instance.playerStats.GetStatValue(StatNames.Strength);
     }
 
     // Runs on every reuse: undo what a previous hit turned off, start a fresh lifetime

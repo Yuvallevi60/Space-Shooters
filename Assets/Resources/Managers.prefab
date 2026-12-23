@@ -106,7 +106,7 @@ MonoBehaviour:
       Value: 1
       MinValue: 1
       MaxValue: 5
-    AutoHealPrecent: 1
+    AutoHealPercent: 1
     HeartHealVal: 2
     MagnetDuration: 15
     ShieldHealth: 2

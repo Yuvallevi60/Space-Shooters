@@ -403,7 +403,7 @@ GameObject:
   m_Component:
   - component: {fileID: 22124907}
   m_Layer: 5
-  m_Name: Upgrade Tamplate
+  m_Name: Upgrade Template
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8159,7 +8159,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8104ecc1c9de5534e8900c16e4246662, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  updateTamplate: {fileID: 22124907}
+  updateTemplate: {fileID: 22124907}
   updatesContainer: {fileID: 235945032}
   _coinsAmount: {fileID: 702911053}
   _upgradePrice: 10

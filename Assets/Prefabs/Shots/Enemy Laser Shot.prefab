@@ -161,7 +161,7 @@ MonoBehaviour:
   speed: 0
   lifeTime: 5
   strength: 2
-  HitExploasionEffect: {fileID: 8010224446382471988, guid: f9c6c04dbf8364747bfb39dba2a25080, type: 3}
+  HitExplosionEffect: {fileID: 8010224446382471988, guid: f9c6c04dbf8364747bfb39dba2a25080, type: 3}
 --- !u!96 &-5350201231935932016
 TrailRenderer:
   serializedVersion: 4

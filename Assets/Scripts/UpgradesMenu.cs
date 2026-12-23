@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class UpgradesMenu : MonoBehaviour
 {
 
-    [SerializeField] private Transform updateTamplate;
+    [SerializeField] private Transform updateTemplate;
     [SerializeField] private Transform updatesContainer;
 
     [SerializeField] private TextMeshProUGUI _coinsAmount;
@@ -18,13 +18,13 @@ public class UpgradesMenu : MonoBehaviour
 
     private void Awake()
     {
-        updateTamplate.gameObject.SetActive(false);   
+        updateTemplate.gameObject.SetActive(false);   
     }
 
     private void OnEnable()
     {
         foreach (UpgradableStat stat in GameManager.Instance.playerStats.upgradableStats)
-            CerateUpgradeField(stat);
+            CreateUpgradeField(stat);
         _coinsAmount.text = GameManager.Instance.gameStats.TotalCoins.ToString();
     }
 
@@ -35,9 +35,9 @@ public class UpgradesMenu : MonoBehaviour
     }
 
 
-    private void CerateUpgradeField(UpgradableStat upgradeStat)
+    private void CreateUpgradeField(UpgradableStat upgradeStat)
     {
-        Transform upgrdeTransform = Instantiate(updateTamplate, updatesContainer);
+        Transform upgrdeTransform = Instantiate(updateTemplate, updatesContainer);
         upgrdeTransform.gameObject.SetActive(true);
 
         upgrdeTransform.Find("Name").GetComponent<TextMeshProUGUI>().SetText(upgradeStat.Name);

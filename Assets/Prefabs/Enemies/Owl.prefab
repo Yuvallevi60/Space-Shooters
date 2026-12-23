@@ -181,7 +181,7 @@ MonoBehaviour:
   strength: 2
   damagePopup: {fileID: 546835683439925066, guid: 5b1b69fd36d962b4195cb68c041b1642, type: 3}
   BloodDropEffect: {fileID: 6672768801342221995, guid: e31196f4bcf8e8441941cab35bc9c1bb, type: 3}
-  ExploasionEffect: {fileID: 5067256895786629698, guid: d5b51ff599f511c4c9df743fef3d1d0f, type: 3}
+  ExplosionEffect: {fileID: 5067256895786629698, guid: d5b51ff599f511c4c9df743fef3d1d0f, type: 3}
   DropRate: 1
   lootTable: {fileID: 11400000, guid: d3c32b43752fe9e40b814b6bf6cc417e, type: 2}
 --- !u!114 &6085835746433111869

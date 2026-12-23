@@ -166,7 +166,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 5
   lifeTime: 2
-  strngth: 5
+  strength: 5
 --- !u!114 &-3036044055221278590
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,0 +1,19 @@
+QA v1 - issue #105 - head e7592b5
+
+super-board-red-evidence.py check --issue 105
+  ok: 7 test(s) failed before the fix (88057cd) and pass now
+
+super-board-test-areas.py select --stage qa --card 105 --base staging
+  all tests: code no line lists: Assets/Prefabs/Enemies/Chicken.prefab
+
+super-board-unity-verify.py (exit 0)
+  compile=ok
+  tests=ok (69/69 passed)
+  playmode=ok (75/75 passed)
+
+grep -rniE 'strngth|Exploasion|Precent|Cerate|Tamplate' Assets
+  0 matches (the same search on origin/staging: 25 lines)
+
+super-board-unity-capture.py
+  MainMenu  ac4-upgrade-list   16:9 + 20:9, console_errors=0
+  PlayScene ac3-explosions     16:9 + 20:9, console_errors=0

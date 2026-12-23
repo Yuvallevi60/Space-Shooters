@@ -23,3 +23,31 @@
 ### Owner
 
 - Manual fixes: none recorded. The run merged these records itself: tell the session that judges the run of anything you fixed by hand, for the next run's records; each one counts as an intervention.
+
+## Run 15:30
+
+| Card | Lanes | Final | Column | Detail |
+|---|---|---|---|---|
+| #105 | comments:updated | updated | Ready | D1 worked into the card: save key renamed too, no migration |
+| #105 | build:advanced → qa:advanced → review:advanced | advanced | Done | PR #108 merged to staging as 84ca18d, truth 96/100 |
+
+### Events
+
+- 15:30 · remote-control: on
+- 15:31 · skill-fallback: not installed, fallback used: ponytail:ponytail -> simplest-solution-first, ponytail:ponytail-review -> over-engineering-ladder
+
+### Stops
+
+- none
+
+### Factory problems
+
+- none
+
+### Not checked
+
+- No test reads AutoHealPercent from Managers.prefab; the Reviewer checked it in the diff (still 1, the same as the code default).
+
+### Owner
+
+- Manual fixes: none recorded. The run merged these records itself: tell the session that judges the run of anything you fixed by hand, for the next run's records; each one counts as an intervention.

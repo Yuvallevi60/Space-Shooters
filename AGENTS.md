@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- super-board:begin v0.16.1 (managed; edits inside are overwritten on upgrade) -->
+<!-- super-board:begin v0.18.0 (managed; edits inside are overwritten on upgrade) -->
 ## Super Board
 
 Board: Backlog · Ready · Building · QA · Review · Blocked · Done. Labels route: `qa` skips Building · `bug`, `feature`, none → built first.
@@ -8,7 +8,7 @@ Board: Backlog · Ready · Building · QA · Review · Blocked · Done. Labels r
 | When | Use | NEVER |
 |---|---|---|
 | Set up / repair the board | `/super-board:super-board onboard` | DON'T hand-edit config mid-run |
-| Check tickets before a run | `/super-board:super-board lint` | NEVER run with AC-less tickets |
+| Check tickets before a run · complete raw Backlog cards | `/super-board:super-board lint` · `prepare` | NEVER run with AC-less tickets · NEVER move a card to Ready: the owner does |
 | Drain the board | `/super-board:super-board run` | NEVER build, test or merge from the orchestrator |
 | Board state · halt · release | `/super-board:super-board status` · `stop` · `release` | NEVER merge the release PR: the owner does |
 | Build one ticket | `/super-board:super-build` | Work in the main checkout; NEVER create a worktree (ADR 0009) |
@@ -22,7 +22,7 @@ Board: Backlog · Ready · Building · QA · Review · Blocked · Done. Labels r
 | Isolation | 1 card at a time · main checkout · 1 branch per card |
 | Merge | auto for normal changes · money, auth, destructive schema (DROP/TRUNCATE/RENAME) → human · PR > 400 changed lines → human |
 | Migrations | additive → robot migrates allowed DBs only · live DB ALWAYS → 🙋 needs you |
-| Blocked card | block-template comment · last line `blocked-by:` · 🙋 = needs you |
+| Blocked card | block-template comment · last line `blocked-by:` · 🙋 = needs you · ⚠️ decision on a card: built only after the owner comments `approve D1`, NEVER write that comment |
 | Secrets | NEVER read `.env`; key names via `super-board-env-check.sh` |
 
 ## Unity (super-board)
@@ -39,7 +39,7 @@ Board: Backlog · Ready · Building · QA · Review · Blocked · Done. Labels r
 |---|---|
 | Commit, PR title | `<emoji> [type] scope: subject` + short bullets · ✨ feat 🐛 fix 🔧 chore ♻️ refactor 🧪 test 📝 docs |
 | PR body | blocks: status · Problem · Solution · AC + proof · history · Before\|After · Risk — `super-board-pr-body.sh` |
-| Ticket | Problem · Context · Fix · AC · Risk · Blocked by → `docs/agents/issue-tracker.md` |
+| Ticket | Problem · Context · Fix · Decisions · AC · Risk · Blocked by → `docs/agents/issue-tracker.md` |
 | Comment | `[role] [label] status` · Did · ✅ Done · ❌ Not done · Next · ≤ 8 lines |
 | PR author notes | file + critical inline review comments: Purpose · What changed · Why it matters → `pr-author-notes.md` |
 

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- super-board:begin v0.18.0 (managed; edits inside are overwritten on upgrade) -->
+<!-- super-board:begin v0.19.0 (managed; edits inside are overwritten on upgrade) -->
 ## Super Board
 
 Board: Backlog · Ready · Building · QA · Review · Blocked · Done. Labels route: `qa` skips Building · `bug`, `feature`, none → built first.
@@ -8,7 +8,7 @@ Board: Backlog · Ready · Building · QA · Review · Blocked · Done. Labels r
 | When | Use | NEVER |
 |---|---|---|
 | Set up / repair the board | `/super-board:super-board onboard` | DON'T hand-edit config mid-run |
-| Check tickets before a run · complete raw Backlog cards | `/super-board:super-board lint` · `prepare` | NEVER run with AC-less tickets · NEVER move a card to Ready: the owner does |
+| Check tickets before a run · complete raw Backlog cards · search for bugs | `/super-board:super-board lint` · `prepare` · `hunt [area]` | NEVER run with AC-less tickets · NEVER hunt during a run · NEVER move a card to Ready: the owner does |
 | Drain the board | `/super-board:super-board run` | NEVER build, test or merge from the orchestrator |
 | Board state · halt · release | `/super-board:super-board status` · `stop` · `release` | NEVER merge the release PR: the owner does |
 | Build one ticket | `/super-board:super-build` | Work in the main checkout; NEVER create a worktree (ADR 0009) |

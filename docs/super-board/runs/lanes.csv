@@ -75,3 +75,7 @@ card,wave,lane,step,model,input,output,cache_read,cache_write_5m,cache_write_1h,
 112,wf_9fde1475-f68,review,truth:historian,claude-opus-5-6,10,4608,328918,74557,0,51
 112,wf_9fde1475-f68,orchestrator,orchestrator,claude-opus-5-6,12,3071,660630,0,18540,
 112,wf_9fde1475-f68,unlabelled,unlabelled,claude-sonnet-5-6,8,789,183817,66051,0,99
+112,wf_13d00bff-e18,review,review,claude-opus-5-6,22,7553,1077939,142862,0,310
+112,wf_13d00bff-e18,review,truth:code-grounder,claude-opus-5-6,10,4043,302739,107679,0,43
+112,wf_13d00bff-e18,review,truth:historian,claude-opus-5-6,8,4080,244621,71447,0,42
+112,wf_13d00bff-e18,orchestrator,orchestrator,claude-opus-5-6,10,2265,496273,0,7120,

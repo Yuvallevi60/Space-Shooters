@@ -57,7 +57,7 @@ public class UnreadableSaveTests
     {
         try
         {
-            return JsonUtility.FromJson<GameStats>(File.ReadAllText(file))?.TotalCoins ?? 0;
+            return JsonUtility.FromJson<Progress>(File.ReadAllText(file))?.gameStats.TotalCoins ?? 0;
         }
         catch (ArgumentException)
         {
@@ -68,8 +68,8 @@ public class UnreadableSaveTests
     [Test]
     public void SaveThatCouldNotBeReadAtStartup_KeepsItsCoinsOnDiskAfterTheNextGameOver()
     {
-        string path = Path.Combine(dir, "gameStats.json");
-        File.WriteAllText(path, JsonUtility.ToJson(new GameStats { TotalCoins = 500 }));
+        string path = Path.Combine(dir, "progress.json");
+        File.WriteAllText(path, JsonUtility.ToJson(new Progress { gameStats = { TotalCoins = 500 } }));
         // Which messages are logged is not what this test checks
         LogAssert.ignoreFailingMessages = true;
 
@@ -77,7 +77,7 @@ public class UnreadableSaveTests
         {
             Assert.Throws<IOException>(() => File.ReadAllText(path), "Setup: the file must be unreadable");
             // As in GameManager.Awake
-            gameManager.gameStats = SaveManager.Instance.LoadGameStats();
+            LoadProgress();
         }
         Assert.AreEqual(500f, CoinsIn(path), "Setup: the good save is still there after the failed load");
 
@@ -90,8 +90,7 @@ public class UnreadableSaveTests
         Assert.GreaterOrEqual(mostCoins, 500f, "The 500 saved coins are in no file of the save folder");
     }
 
-    private const string StatsFile = "gameStats.json";
-    private const string UpgradesFile = "playerStats.json";
+    private const string ProgressFile = "progress.json";
     private const string SettingsFile = "gameSettings.json";
 
     private string PathOf(string fileName) => Path.Combine(dir, fileName);
@@ -104,8 +103,7 @@ public class UnreadableSaveTests
     {
         var upgrades = new PlayerStats();
         upgrades.UpgradeStat("Strength", 2);
-        File.WriteAllText(PathOf(StatsFile), JsonUtility.ToJson(new GameStats { TotalCoins = 500, RecordScore = 90 }));
-        File.WriteAllText(PathOf(UpgradesFile), JsonUtility.ToJson(upgrades));
+        File.WriteAllText(PathOf(ProgressFile), JsonUtility.ToJson(new Progress { gameStats = { TotalCoins = 500, RecordScore = 90 }, playerStats = upgrades }));
         File.WriteAllText(PathOf(SettingsFile), JsonUtility.ToJson(new GameSettings { SpawnRate = 2.5f }));
     }
 
@@ -119,17 +117,22 @@ public class UnreadableSaveTests
             LogAssert.Expect(LogType.Error, new Regex($"SaveManager.*{Regex.Escape(fileName)}.*read refused.*not saved in this session"));
 
         gameManager.gameSettings = SaveManager.Instance.LoadGameSettings();
-        gameManager.gameStats = SaveManager.Instance.LoadGameStats();
-        gameManager.playerStats = SaveManager.Instance.LoadPlayerStats();
+        LoadProgress();
 
         SaveManager.readFile = File.ReadAllText;
+    }
+
+    private void LoadProgress()
+    {
+        Progress progress = SaveManager.Instance.LoadProgress();
+        gameManager.gameStats = progress.gameStats;
+        gameManager.playerStats = progress.playerStats;
     }
 
     private void SaveAll()
     {
         gameManager.UpdateGameSettings();
-        SaveManager.Instance.SaveGameStats(gameManager.gameStats);
-        gameManager.UpdatePlayerStats();
+        gameManager.SaveProgress();
     }
 
     private void PlayAGame(int coins)
@@ -171,7 +174,7 @@ public class UnreadableSaveTests
 
     [Test]
     public void FailedRead_LoadsDefaultsLogsOneErrorAndLaterSavesLeaveTheFile(
-        [Values(StatsFile, UpgradesFile, SettingsFile)] string fileName,
+        [Values(ProgressFile, SettingsFile)] string fileName,
         [Values(typeof(IOException), typeof(UnauthorizedAccessException))] Type error)
     {
         WriteGoodSaves();
@@ -181,58 +184,53 @@ public class UnreadableSaveTests
         SaveAll();
         SaveAll();
 
-        object loaded = fileName == StatsFile ? gameManager.gameStats
-            : fileName == UpgradesFile ? gameManager.playerStats
-            : (object)gameManager.gameSettings;
+        object loaded = fileName == SettingsFile ? gameManager.gameSettings
+            : new Progress { gameStats = gameManager.gameStats, playerStats = gameManager.playerStats };
         Assert.AreEqual(JsonUtility.ToJson(Activator.CreateInstance(loaded.GetType())), JsonUtility.ToJson(loaded));
         Assert.AreEqual(old, TextOf(fileName));
         Assert.IsFalse(File.Exists(PathOf(fileName) + ".corrupt"), "A file that was not read is not known to be damaged");
         LogAssert.NoUnexpectedReceived();
     }
 
-    [TestCase(StatsFile)]
-    [TestCase(UpgradesFile)]
-    public void FailedReadOfOneStatsFile_GameOverAndPurchaseChangeNeitherFile(string unreadable)
+    [Test]
+    public void FailedReadOfTheProgress_GameOverAndPurchaseLeaveTheFile()
     {
         WriteGoodSaves();
-        string oldStats = TextOf(StatsFile);
-        string oldUpgrades = TextOf(UpgradesFile);
-        LoadAll(typeof(IOException), unreadable);
+        string old = TextOf(ProgressFile);
+        LoadAll(typeof(IOException), ProgressFile);
 
         PlayAGame(7);
         BuyAnUpgrade();
 
         Assert.AreEqual(1f, gameManager.gameStats.SpentCoins, "Setup: the purchase went through");
-        Assert.AreEqual(oldStats, TextOf(StatsFile));
-        Assert.AreEqual(oldUpgrades, TextOf(UpgradesFile));
+        Assert.AreEqual(old, TextOf(ProgressFile));
         LoadAll(typeof(IOException)); // the next launch
         Assert.AreEqual(500f, gameManager.gameStats.TotalCoins);
         Assert.AreEqual(3f, gameManager.playerStats.GetStatValue("Strength"));
     }
 
-    [TestCase(StatsFile)]
-    [TestCase(UpgradesFile)]
-    public void StatsResetAfterAFailedRead_WritesBothDefaultsAndLaterSavesWork(string unreadable)
+    [Test]
+    public void StatsResetAfterAFailedRead_WritesDefaultsAndLaterSavesWork()
     {
         WriteGoodSaves();
-        LoadAll(typeof(IOException), unreadable);
+        LoadAll(typeof(IOException), ProgressFile);
 
         ResetStats();
 
-        Assert.AreEqual(JsonUtility.ToJson(new GameStats()), TextOf(StatsFile));
-        Assert.AreEqual(JsonUtility.ToJson(new PlayerStats()), TextOf(UpgradesFile));
+        Assert.AreEqual(JsonUtility.ToJson(new Progress()), TextOf(ProgressFile));
         PlayAGame(7);
         BuyAnUpgrade();
-        Assert.AreEqual(6f, Saved<GameStats>(StatsFile).TotalCoins);
-        Assert.AreEqual(2f, Saved<PlayerStats>(UpgradesFile).GetStatValue("Strength"));
+        Progress saved = Saved<Progress>(ProgressFile);
+        Assert.AreEqual(6f, saved.gameStats.TotalCoins);
+        Assert.AreEqual(2f, saved.playerStats.GetStatValue("Strength"));
     }
 
     [Test]
     public void SettingsResetAfterAFailedRead_WritesDefaultsAndLaterSavesWork()
     {
         WriteGoodSaves();
-        LoadAll(typeof(IOException), SettingsFile, StatsFile);
-        string oldStats = TextOf(StatsFile);
+        LoadAll(typeof(IOException), SettingsFile, ProgressFile);
+        string oldProgress = TextOf(ProgressFile);
 
         gameManager.ResetGameSettings();
 
@@ -240,54 +238,55 @@ public class UnreadableSaveTests
         gameManager.gameSettings.SpawnRate = 4;
         SaveAll();
         Assert.AreEqual(4f, Saved<GameSettings>(SettingsFile).SpawnRate);
-        Assert.AreEqual(oldStats, TextOf(StatsFile), "A settings reset does not give up the stats");
+        Assert.AreEqual(oldProgress, TextOf(ProgressFile), "A settings reset does not give up the progress");
     }
 
     [Test]
     public void SavesWorkAgain_OnceTheFilesLoad()
     {
         WriteGoodSaves();
-        LoadAll(typeof(IOException), SettingsFile, StatsFile, UpgradesFile);
-        LoadAll(typeof(IOException), StatsFile);
-        string oldUpgrades = TextOf(UpgradesFile);
+        LoadAll(typeof(IOException), SettingsFile, ProgressFile);
+        LoadAll(typeof(IOException), ProgressFile);
+        string oldProgress = TextOf(ProgressFile);
 
         gameManager.playerStats.UpgradeStat("Strength", 1);
         gameManager.gameSettings.SpawnRate = 4;
         SaveAll();
-        Assert.AreEqual(oldUpgrades, TextOf(UpgradesFile), "The coins are still unread, so the upgrades wait too");
+        Assert.AreEqual(oldProgress, TextOf(ProgressFile), "The progress is still unread");
         Assert.AreEqual(4f, Saved<GameSettings>(SettingsFile).SpawnRate);
 
         LoadAll(typeof(IOException));
         gameManager.gameStats.TotalCoins = 501;
         gameManager.playerStats.UpgradeStat("Strength", 1);
         SaveAll();
-        Assert.AreEqual(501f, Saved<GameStats>(StatsFile).TotalCoins);
-        Assert.AreEqual(4f, Saved<PlayerStats>(UpgradesFile).GetStatValue("Strength"));
+        Progress saved = Saved<Progress>(ProgressFile);
+        Assert.AreEqual(501f, saved.gameStats.TotalCoins);
+        Assert.AreEqual(4f, saved.playerStats.GetStatValue("Strength"));
     }
 
     [TestCase("")]
     [TestCase("{ not json")]
     public void DamagedFile_IsCopiedAsideResetAndSavedAgain(string damaged)
     {
-        File.WriteAllText(PathOf(StatsFile), damaged);
-        LogAssert.Expect(LogType.Warning, new Regex(@"gameStats\.json.*Copied it to 'gameStats\.json\.corrupt'"));
+        File.WriteAllText(PathOf(ProgressFile), damaged);
+        LogAssert.Expect(LogType.Warning, new Regex(@"progress\.json.*Copied it to 'progress\.json\.corrupt'"));
 
         LoadAll(typeof(IOException));
 
-        Assert.AreEqual(damaged, TextOf(StatsFile + ".corrupt"));
-        Assert.AreEqual(JsonUtility.ToJson(new GameStats()), TextOf(StatsFile));
+        Assert.AreEqual(damaged, TextOf(ProgressFile + ".corrupt"));
+        Assert.AreEqual(JsonUtility.ToJson(new Progress()), TextOf(ProgressFile));
         PlayAGame(7);
-        Assert.AreEqual(7f, CoinsIn(PathOf(StatsFile)));
+        Assert.AreEqual(7f, CoinsIn(PathOf(ProgressFile)));
     }
 
     [TestCase(typeof(IOException))]
     [TestCase(typeof(UnauthorizedAccessException))]
     public void DamagedFileThatCannotBeCopied_LoadsDefaultsAndDoesNotClaimACopy(Type error)
     {
-        File.WriteAllText(PathOf(StatsFile), "{ not json");
-        string copy = PathOf(StatsFile) + ".corrupt";
+        File.WriteAllText(PathOf(ProgressFile), "{ not json");
+        string copy = PathOf(ProgressFile) + ".corrupt";
         File.WriteAllText(copy, "older copy");
-        LogAssert.Expect(LogType.Warning, new Regex(@"^(?!.*[Cc]opied).*gameStats\.json.*$", RegexOptions.Singleline));
+        LogAssert.Expect(LogType.Warning, new Regex(@"^(?!.*[Cc]opied).*progress\.json.*$", RegexOptions.Singleline));
 
         // An open handle refuses the copy with IOException, a read-only file with UnauthorizedAccessException
         FileStream handle = error == typeof(IOException) ? new FileStream(copy, FileMode.Open, FileAccess.Read, FileShare.None) : null;
@@ -295,7 +294,7 @@ public class UnreadableSaveTests
             File.SetAttributes(copy, FileAttributes.ReadOnly);
         try
         {
-            Assert.Throws(error, () => File.Copy(PathOf(StatsFile), copy, true), "Setup: the copy must fail");
+            Assert.Throws(error, () => File.Copy(PathOf(ProgressFile), copy, true), "Setup: the copy must fail");
             Assert.DoesNotThrow(() => LoadAll(typeof(IOException)));
         }
         finally

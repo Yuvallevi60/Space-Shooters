@@ -10,7 +10,7 @@ using UnityEngine.TestTools;
 [Category("saves")][Category("flow")]
 public class UnreadableSaveInPlaySceneTests : PlaySceneTest
 {
-    private static readonly string[] Files = { "gameSettings.json", "gameStats.json", "playerStats.json" };
+    private static readonly string[] Files = { "gameSettings.json", "progress.json" };
 
     [TearDown]
     public void RestoreReads() => SaveManager.readFile = File.ReadAllText;
@@ -24,8 +24,7 @@ public class UnreadableSaveInPlaySceneTests : PlaySceneTest
         var upgrades = new PlayerStats();
         upgrades.UpgradeStat("Strength", 2);
         WriteSave(Files[0], JsonUtility.ToJson(new GameSettings { SpawnRate = 2.5f }));
-        WriteSave(Files[1], JsonUtility.ToJson(new GameStats { TotalCoins = 500, RecordScore = 90 }));
-        WriteSave(Files[2], JsonUtility.ToJson(upgrades));
+        WriteSave(Files[1], JsonUtility.ToJson(new Progress { gameStats = { TotalCoins = 500, RecordScore = 90 }, playerStats = upgrades }));
         string[] old = Array.ConvertAll(Files, TextOf);
 
         foreach (string file in Files)

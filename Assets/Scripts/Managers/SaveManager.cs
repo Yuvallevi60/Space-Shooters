@@ -40,37 +40,27 @@ public class SaveManager : MonoBehaviour
     // skip them until a load succeeds or the player asks for a reset.
     private static readonly HashSet<string> unreadPaths = new HashSet<string>();
 
-    // File names are kept exactly as before so existing saves keep loading.
-    private const string GameStatsFile = "gameStats.json";
-    private const string PlayerStatsFile = "playerStats.json";
+    private const string ProgressFile = "progress.json";
     private const string GameSettingsFile = "gameSettings.json";
 
-    public void SaveGameStats(GameStats gameStats) => Save(gameStats, GameStatsFile, AreStatsUnread);
-    public GameStats LoadGameStats() => Load<GameStats>(GameStatsFile);
+    public void SaveProgress(Progress progress) => Save(progress, ProgressFile);
+    public Progress LoadProgress() => Load<Progress>(ProgressFile);
 
-    public void SavePlayerStats(PlayerStats playerStats) => Save(playerStats, PlayerStatsFile, AreStatsUnread);
-    public PlayerStats LoadPlayerStats() => Load<PlayerStats>(PlayerStatsFile);
-
-    public void SaveGameSettings(GameSettings gameSettings) => Save(gameSettings, GameSettingsFile, IsUnread(GameSettingsFile));
+    public void SaveGameSettings(GameSettings gameSettings) => Save(gameSettings, GameSettingsFile);
     public GameSettings LoadGameSettings() => Load<GameSettings>(GameSettingsFile);
 
     // For a reset the player asked for: call before saving the defaults, so they replace
-    // the files even when these could not be read.
-    public static void GiveUpUnreadStats() => unreadPaths.ExceptWith(new[] { PathOf(GameStatsFile), PathOf(PlayerStatsFile) });
+    // the file even when it could not be read.
+    public static void GiveUpUnreadProgress() => unreadPaths.Remove(PathOf(ProgressFile));
     public static void GiveUpUnreadSettings() => unreadPaths.Remove(PathOf(GameSettingsFile));
-
-    // Coins and upgrades are held back together: writing only one of them after a purchase
-    // would lose the upgrade or give it for free.
-    private static bool AreStatsUnread => IsUnread(GameStatsFile) || IsUnread(PlayerStatsFile);
-
-    private static bool IsUnread(string fileName) => unreadPaths.Contains(PathOf(fileName));
 
     private static string PathOf(string fileName) => Path.Combine(SaveFolder, fileName);
 
-    private void Save<T>(T data, string fileName, bool heldBack)
+    private void Save<T>(T data, string fileName)
     {
-        if (!heldBack)
-            SaveFile(data, PathOf(fileName));
+        string path = PathOf(fileName);
+        if (!unreadPaths.Contains(path))
+            SaveFile(data, path);
     }
 
     private T Load<T>(string fileName) where T : new() => LoadFile<T>(PathOf(fileName));

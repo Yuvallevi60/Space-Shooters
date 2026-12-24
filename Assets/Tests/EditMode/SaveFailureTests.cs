@@ -70,8 +70,8 @@ public class SaveFailureTests
     public void GameOver_WhenStatsSaveFails_EndsTheGameAndCountsItOnce(GameState from)
     {
         SetPrivate(typeof(GameManager), "State", gameManager, from);
-        BlockWrite("gameStats.json");
-        LogAssert.Expect(LogType.Error, SaveError("gameStats.json"));
+        BlockWrite("progress.json");
+        LogAssert.Expect(LogType.Error, SaveError("progress.json"));
 
         gameManager.GameOver();
         gameManager.GameOver();
@@ -86,12 +86,12 @@ public class SaveFailureTests
     [Test]
     public void SaveFile_WhenTempFileCannotBeWritten_LogsOneErrorAndKeepsTheOldSave()
     {
-        string path = BlockWrite("gameStats.json");
-        string old = JsonUtility.ToJson(new GameStats { GamesPlayed = 4 });
+        string path = BlockWrite("progress.json");
+        string old = JsonUtility.ToJson(new Progress { gameStats = { GamesPlayed = 4 } });
         File.WriteAllText(path, old);
-        LogAssert.Expect(LogType.Error, new Regex(@"SaveManager.*gameStats\.json.*\(.+\)"));
+        LogAssert.Expect(LogType.Error, new Regex(@"SaveManager.*progress\.json.*\(.+\)"));
 
-        Assert.DoesNotThrow(() => SaveManager.SaveFile(new GameStats { GamesPlayed = 5 }, path));
+        Assert.DoesNotThrow(() => SaveManager.SaveFile(new Progress { gameStats = { GamesPlayed = 5 } }, path));
 
         LogAssert.NoUnexpectedReceived();
         Assert.AreEqual(old, File.ReadAllText(path));
@@ -101,14 +101,14 @@ public class SaveFailureTests
     public void FailedStatsSave_IsWrittenByTheNextSuccessfulSave()
     {
         SetPrivate(typeof(GameManager), "State", gameManager, GameState.Playing);
-        string path = BlockWrite("gameStats.json");
-        LogAssert.Expect(LogType.Error, SaveError("gameStats.json"));
+        string path = BlockWrite("progress.json");
+        LogAssert.Expect(LogType.Error, SaveError("progress.json"));
         gameManager.GameOver();
         UnblockWrite(path);
 
-        SaveManager.Instance.SaveGameStats(gameManager.gameStats);
+        gameManager.SaveProgress();
 
-        GameStats saved = JsonUtility.FromJson<GameStats>(File.ReadAllText(path));
+        GameStats saved = JsonUtility.FromJson<Progress>(File.ReadAllText(path)).gameStats;
         Assert.AreEqual(1, saved.GamesPlayed);
         Assert.AreEqual(7f, saved.TotalCoins);
         Assert.AreEqual(10, saved.RecordScore);
@@ -133,13 +133,13 @@ public class SaveFailureTests
         var saved = new PlayerStats();
         saved.upgradableStats.Find(s => s.Name == "Strength").Value = 3;
         saved.upgradableStats.RemoveAll(s => s.Name == "Defense");
-        string path = BlockWrite("playerStats.json");
-        File.WriteAllText(path, JsonUtility.ToJson(saved));
-        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*Defense"));
-        LogAssert.Expect(LogType.Error, SaveError("playerStats.json"));
+        string path = BlockWrite("progress.json");
+        File.WriteAllText(path, JsonUtility.ToJson(new Progress { playerStats = saved }));
+        LogAssert.Expect(LogType.Warning, new Regex("progress.json.*Defense"));
+        LogAssert.Expect(LogType.Error, SaveError("progress.json"));
 
         PlayerStats loaded = null;
-        Assert.DoesNotThrow(() => loaded = SaveManager.LoadFile<PlayerStats>(path));
+        Assert.DoesNotThrow(() => loaded = SaveManager.LoadFile<Progress>(path).playerStats);
 
         Assert.AreEqual(1f, loaded.GetStatValue("Defense"));
         Assert.AreEqual(3f, loaded.GetStatValue("Strength"));

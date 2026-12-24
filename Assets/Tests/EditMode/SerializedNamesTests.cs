@@ -44,14 +44,14 @@ public class SerializedNamesTests
         Directory.CreateDirectory(dir);
         try
         {
-            string path = Path.Combine(dir, "playerStats.json");
+            string path = Path.Combine(dir, "progress.json");
             var stats = new PlayerStats();
             JsonUtility.FromJsonOverwrite("{\"AutoHealPercent\":2}", stats);
 
-            SaveManager.SaveFile(stats, path);
+            SaveManager.SaveFile(new Progress { playerStats = stats }, path);
             StringAssert.Contains("\"AutoHealPercent\":2.0", File.ReadAllText(path));
 
-            PlayerStats loaded = SaveManager.LoadFile<PlayerStats>(path);
+            PlayerStats loaded = SaveManager.LoadFile<Progress>(path).playerStats;
             StringAssert.Contains("\"AutoHealPercent\":2.0", JsonUtility.ToJson(loaded));
         }
         finally

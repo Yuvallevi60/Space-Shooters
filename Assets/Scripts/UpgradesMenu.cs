@@ -72,11 +72,9 @@ public class UpgradesMenu : MonoBehaviour
         {
             GameManager.Instance.gameStats.TotalCoins -= _upgradePrice;
             GameManager.Instance.gameStats.SpentCoins += _upgradePrice;
-            SaveManager.Instance.SaveGameStats(GameManager.Instance.gameStats); // should change it to an event
+            GameManager.Instance.SaveProgress();
 
             _coinsAmount.text = GameManager.Instance.gameStats.TotalCoins.ToString();
-
-            GameManager.Instance.UpdatePlayerStats();
         }
         return result;
     }

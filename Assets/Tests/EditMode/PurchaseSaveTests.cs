@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Reflection;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
 using TMPro;
 using UnityEngine;
@@ -8,8 +9,8 @@ using UnityEngine.TestTools;
 using UnityEngine.UI;
 
 // A purchase is on the device whole or not at all: after a restart the player has the coins or the upgrade.
-// A folder named "<file>.tmp" blocks one write, as on a device whose storage is full; what is on the disk is
-// then the same as when the app is killed between the two writes of a purchase.
+// A folder named "progress.json.tmp" blocks the write, as on a device whose storage is full; what is on the
+// disk is then the same as when the app is killed before the write.
 // The coins, the purchase and the restart all go through the game's own code. Awake and OnEnable are called by hand.
 [Category("saves")]
 public class PurchaseSaveTests
@@ -32,14 +33,11 @@ public class PurchaseSaveTests
         Directory.CreateDirectory(dir);
         SaveManager.SaveFolder = dir;
         timeScale = Time.timeScale;
-        // Whether a refused write logs an error is not what this test checks
-        LogAssert.ignoreFailingMessages = true;
     }
 
     [TearDown]
     public void TearDown()
     {
-        LogAssert.ignoreFailingMessages = false;
         CloseApp();
         Time.timeScale = timeScale;
         SaveManager.SaveFolder = null;
@@ -147,13 +145,15 @@ public class PurchaseSaveTests
         UnityEngine.Object.DestroyImmediate(root);
     }
 
-    // The same save as on a device that refuses it
-    private void WithWritesRefused(string fileName, Action action)
+    // The action must save exactly once
+    private void WithWritesRefused(Action action)
     {
-        string blocker = Path.Combine(dir, fileName + ".tmp");
+        LogAssert.Expect(LogType.Error, new Regex("SaveManager: could not save 'progress.json'"));
+        string blocker = Path.Combine(dir, "progress.json.tmp");
         Directory.CreateDirectory(blocker);
         action();
         Directory.Delete(blocker);
+        LogAssert.NoUnexpectedReceived();
     }
 
     private void RestartApp()
@@ -184,10 +184,7 @@ public class PurchaseSaveTests
         Assert.AreEqual(1f, Strength, "Setup: no upgrade yet");
 
         OpenUpgradesMenu();
-        string blocker = Path.Combine(dir, "playerStats.json.tmp");
-        Directory.CreateDirectory(blocker);
-        PressUpgrade("Strength");
-        Directory.Delete(blocker);
+        WithWritesRefused(() => PressUpgrade("Strength"));
         CloseApp();
         StartApp();
 
@@ -205,9 +202,40 @@ public class PurchaseSaveTests
         RestartApp();
         AssertProgress(20, 10, 90, 2);
 
-        WithWritesRefused("gameStats.json", ResetStats);
+        WithWritesRefused(ResetStats);
         RestartApp();
 
         AssertProgress(20, 10, 90, 2);
+    }
+
+    [Test]
+    public void Buy_WhenItCannotBeWritten_ARestartHasAllTheOldProgress()
+    {
+        StartApp();
+        PlayAGameAndCollect(30, 90);
+        OpenUpgradesMenu();
+        PressUpgrade("Strength");
+
+        WithWritesRefused(() => PressUpgrade("Strength"));
+        AssertProgress(10, 20, 90, 3); // still there until the restart
+        RestartApp();
+
+        AssertProgress(20, 10, 90, 2);
+    }
+
+    [Test]
+    public void BuyAndStatsReset_WhenTheyAreWritten_ARestartHasTheNewProgress()
+    {
+        StartApp();
+        PlayAGameAndCollect(30, 90);
+        OpenUpgradesMenu();
+
+        PressUpgrade("Strength");
+        RestartApp();
+        AssertProgress(20, 10, 90, 2);
+
+        ResetStats();
+        RestartApp();
+        AssertProgress(0, 0, 0, 1);
     }
 }

@@ -54,8 +54,9 @@ public class GameManager : MonoBehaviour
         }
 
         gameSettings = SaveManager.Instance.LoadGameSettings();
-        gameStats = SaveManager.Instance.LoadGameStats();
-        playerStats = SaveManager.Instance.LoadPlayerStats();
+        Progress progress = SaveManager.Instance.LoadProgress();
+        gameStats = progress.gameStats;
+        playerStats = progress.playerStats;
 
         // Play pressed in the Editor with PlayScene open: this Awake runs before the scene's objects
         // wake up, so start the game in place and they see a running game, as after StartGame
@@ -258,7 +259,7 @@ public class GameManager : MonoBehaviour
         gameStats.TotalCoins += currentPlayStats.Coins;
         gameStats.TotalEnemiesKilled += currentPlayStats.EnemiesKilled;
 
-        SaveManager.Instance.SaveGameStats(gameStats); 
+        SaveProgress();
     }
 
     public void UpdateGameSettings()
@@ -274,9 +275,9 @@ public class GameManager : MonoBehaviour
         UpdateGameSettings();
     }
 
-    // after buying an upgrade
-    public void UpdatePlayerStats()
+    // Saves the stats and the upgrades with one write. Call it once, after both have changed.
+    public void SaveProgress()
     {
-        SaveManager.Instance.SavePlayerStats(playerStats);
+        SaveManager.Instance.SaveProgress(new Progress { gameStats = gameStats, playerStats = playerStats });
     }
 }

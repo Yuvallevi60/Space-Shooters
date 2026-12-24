@@ -30,6 +30,9 @@ public class SaveRepairTests
         return path;
     }
 
+    private string WriteUpgrades(PlayerStats upgrades) => WriteSave("progress.json", new Progress { playerStats = upgrades });
+    private static PlayerStats LoadUpgrades(string path) => SaveManager.LoadFile<Progress>(path).playerStats;
+
     private static UpgradableStat Stat(PlayerStats stats, string name) => stats.upgradableStats.Find(s => s.Name == name);
 
     [Test]
@@ -38,10 +41,10 @@ public class SaveRepairTests
         var saved = new PlayerStats();
         Stat(saved, "Strength").Value = 3;
         saved.upgradableStats.RemoveAll(s => s.Name == "Defense");
-        string path = WriteSave("playerStats.json", saved);
-        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*Defense"));
+        string path = WriteUpgrades(saved);
+        LogAssert.Expect(LogType.Warning, new Regex("progress.json.*Defense"));
 
-        PlayerStats loaded = SaveManager.LoadFile<PlayerStats>(path);
+        PlayerStats loaded = LoadUpgrades(path);
 
         Assert.AreEqual(1f, loaded.GetStatValue("Defense"));
         Assert.AreEqual(1f, Stat(loaded, "Defense").MinValue);
@@ -57,10 +60,10 @@ public class SaveRepairTests
         var saved = new PlayerStats();
         Stat(saved, "MaxHealth").Value = 99;
         Stat(saved, "Strength").Value = 4;
-        string path = WriteSave("playerStats.json", saved);
-        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*MaxHealth"));
+        string path = WriteUpgrades(saved);
+        LogAssert.Expect(LogType.Warning, new Regex("progress.json.*MaxHealth"));
 
-        PlayerStats loaded = SaveManager.LoadFile<PlayerStats>(path);
+        PlayerStats loaded = LoadUpgrades(path);
 
         Assert.AreEqual(10f, loaded.GetStatValue("MaxHealth"));
         Assert.AreEqual(4f, loaded.GetStatValue("Strength"));
@@ -90,11 +93,11 @@ public class SaveRepairTests
     {
         var saved = new PlayerStats();
         saved.upgradableStats.RemoveAll(s => s.Name == "HealRate");
-        string path = WriteSave("playerStats.json", saved);
-        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*HealRate"));
-        SaveManager.LoadFile<PlayerStats>(path);
+        string path = WriteUpgrades(saved);
+        LogAssert.Expect(LogType.Warning, new Regex("progress.json.*HealRate"));
+        LoadUpgrades(path);
 
-        PlayerStats reloaded = SaveManager.LoadFile<PlayerStats>(path);
+        PlayerStats reloaded = LoadUpgrades(path);
 
         LogAssert.NoUnexpectedReceived();
         Assert.AreEqual(1f, reloaded.GetStatValue("HealRate"));
@@ -103,13 +106,13 @@ public class SaveRepairTests
     [Test]
     public void ValidSaves_LogNothingAndAreNotRewritten()
     {
-        string statsPath = WriteSave("playerStats.json", new PlayerStats());
+        string statsPath = WriteUpgrades(new PlayerStats());
         string settingsPath = WriteSave("gameSettings.json", new GameSettings());
         var stamp = new DateTime(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc);
         File.SetLastWriteTimeUtc(statsPath, stamp);
         File.SetLastWriteTimeUtc(settingsPath, stamp);
 
-        SaveManager.LoadFile<PlayerStats>(statsPath);
+        LoadUpgrades(statsPath);
         SaveManager.LoadFile<GameSettings>(settingsPath);
 
         LogAssert.NoUnexpectedReceived();
@@ -124,11 +127,11 @@ public class SaveRepairTests
         var saved = new PlayerStats();
         Stat(saved, "Strength").Value = 5;
         Stat(saved, "MaxHealth").Value = 20;
-        string path = WriteSave("playerStats.json", saved);
+        string path = WriteUpgrades(saved);
         var stamp = new DateTime(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc);
         File.SetLastWriteTimeUtc(path, stamp);
 
-        PlayerStats loaded = SaveManager.LoadFile<PlayerStats>(path);
+        PlayerStats loaded = LoadUpgrades(path);
 
         LogAssert.NoUnexpectedReceived();
         Assert.AreEqual(5f, loaded.GetStatValue("Strength"));
@@ -157,13 +160,13 @@ public class SaveRepairTests
     [Test]
     public void PlayerStats_StatWithNoMinOrMax_GetsDefaultRangeAndDefaultValue()
     {
-        string path = WriteRaw("playerStats.json", "{\"upgradableStats\":[{\"Name\":\"Defense\"}]}");
-        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*Strength"));
-        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*Defense"));
-        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*MaxHealth"));
-        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*HealRate"));
+        string path = WriteRaw("progress.json", "{\"playerStats\":{\"upgradableStats\":[{\"Name\":\"Defense\"}]}}");
+        LogAssert.Expect(LogType.Warning, new Regex("progress.json.*Strength"));
+        LogAssert.Expect(LogType.Warning, new Regex("progress.json.*Defense"));
+        LogAssert.Expect(LogType.Warning, new Regex("progress.json.*MaxHealth"));
+        LogAssert.Expect(LogType.Warning, new Regex("progress.json.*HealRate"));
 
-        PlayerStats loaded = SaveManager.LoadFile<PlayerStats>(path);
+        PlayerStats loaded = LoadUpgrades(path);
 
         Assert.AreEqual(1f, loaded.GetStatValue("Defense"));
         Assert.AreEqual(1f, Stat(loaded, "Defense").MinValue);
@@ -173,13 +176,13 @@ public class SaveRepairTests
     [Test]
     public void PlayerStats_StatWithNoMinOrMax_KeepsValueInsideDefaultRange()
     {
-        string path = WriteRaw("playerStats.json", "{\"upgradableStats\":[{\"Name\":\"Defense\",\"Value\":3}]}");
-        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*Strength"));
-        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*Defense"));
-        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*MaxHealth"));
-        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*HealRate"));
+        string path = WriteRaw("progress.json", "{\"playerStats\":{\"upgradableStats\":[{\"Name\":\"Defense\",\"Value\":3}]}}");
+        LogAssert.Expect(LogType.Warning, new Regex("progress.json.*Strength"));
+        LogAssert.Expect(LogType.Warning, new Regex("progress.json.*Defense"));
+        LogAssert.Expect(LogType.Warning, new Regex("progress.json.*MaxHealth"));
+        LogAssert.Expect(LogType.Warning, new Regex("progress.json.*HealRate"));
 
-        PlayerStats loaded = SaveManager.LoadFile<PlayerStats>(path);
+        PlayerStats loaded = LoadUpgrades(path);
 
         Assert.AreEqual(3f, loaded.GetStatValue("Defense"));
         Assert.AreEqual(1f, Stat(loaded, "Defense").MinValue);
@@ -193,14 +196,14 @@ public class SaveRepairTests
         Stat(saved, "Defense").MinValue = 0;
         Stat(saved, "Defense").MaxValue = 100;
         Stat(saved, "Defense").Value = 50;
-        string path = WriteSave("playerStats.json", saved);
-        LogAssert.Expect(LogType.Warning, new Regex("playerStats.json.*Defense"));
+        string path = WriteUpgrades(saved);
+        LogAssert.Expect(LogType.Warning, new Regex("progress.json.*Defense"));
 
-        PlayerStats loaded = SaveManager.LoadFile<PlayerStats>(path);
+        PlayerStats loaded = LoadUpgrades(path);
 
         Assert.AreEqual(1f, loaded.GetStatValue("Defense"));
         Assert.AreEqual(5f, Stat(loaded, "Defense").MaxValue);
-        SaveManager.LoadFile<PlayerStats>(path);
+        LoadUpgrades(path);
         LogAssert.NoUnexpectedReceived();
     }
 

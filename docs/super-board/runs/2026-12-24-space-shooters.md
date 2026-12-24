@@ -89,3 +89,38 @@
 ### Owner
 
 - Manual fixes: none recorded. Before you merge, add a line here for anything you fixed by hand during the run; each one counts as an intervention.
+
+## Run 20:17
+
+| Card | Lanes | Final | Column | Detail |
+|---|---|---|---|---|
+| #117 | comments:updated | updated | Ready | owner comment worked in: D5 (one PR, also over 400 lines) and Risk extended |
+| #117 | proof:fails → build:advanced → qa:advanced → review:human-gate | human-gate | Blocked | PR #124 at e298a8e, no blocking finding; merge gate exit 7 (size: 542 changed lines, cap 400, expected by D5) |
+
+- 🔎 #117 proof · fails at 66a3c732d: PurchaseSaveTests.Buy_WhenTheUpgradeCannotBeWritten_TheCoinsAreNotLostAfterARestart, expected 10 coins, got 0
+
+### Events
+
+- 20:17 · remote-control: off: the app asks the owner first and could not (Claude was not in front)
+- 20:18 · skill-fallback: not installed, fallback used: ponytail:ponytail -> simplest-solution-first, ponytail:ponytail-review -> over-engineering-ladder
+- 20:41 · remote-control: on: connected during wave 1
+- 20:42 · #117 · push: 🙋 #117 needs you: Review and merge PR #124, or comment `done` on issue #117 to approve it → Mobile push requested
+
+### Stops
+
+- #117 · not counted · merge gate: PR #124 has 542 changed lines, over the 400 cap; the owner accepted one big PR in D5 and approves the merge
+- Total #117: 1 counted, 1 not counted, over all runs
+
+### Factory problems
+
+- guard-forged-approval.py denied a harmless command of the QA lane on #117: it read the closing word of a shell loop as an approval (game-studio-system#172)
+
+### Not checked
+
+- the full test run of the merge gate on PR #124: the gate stopped at the size cap first; the last run is QA on 43b7eb4 (EditMode 90/90, PlayMode 76/76), and the head e298a8e adds only logs
+- the new save file on a phone: tested only in the Editor on Windows
+- no test that leftover gameStats.json and playerStats.json are ignored (D1), and none for the direct-write fallback in SaveManager.WriteFile
+
+### Owner
+
+- Manual fixes: none recorded. Before you merge, add a line here for anything you fixed by hand during the run; each one counts as an intervention.

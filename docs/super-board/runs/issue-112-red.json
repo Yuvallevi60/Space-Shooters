@@ -1,0 +1,20 @@
+{
+  "issue": 112,
+  "red": [
+    {
+      "commit": "643c46bd08a34abdb5b6371dd59b38574e9bfa04",
+      "recordedAt": "2026-12-24T15:53:29+00:00",
+      "factory": "0.20.0",
+      "tests": [
+        {
+          "fullName": "UnreadableSaveTests.SaveThatCouldNotBeReadAtStartup_KeepsItsCoinsOnDiskAfterTheNextGameOver",
+          "message": "The 500 saved coins are in no file of the save folder\r\n  Expected: greater than or equal to 500.0f\r\n  But was:  7.0f"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/EditMode/UnreadableSaveTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

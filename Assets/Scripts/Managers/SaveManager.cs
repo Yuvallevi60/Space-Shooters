@@ -33,6 +33,9 @@ public class SaveManager : MonoBehaviour
         set => saveFolder = value;
     }
 
+    // Every read of a save file goes through here; tests replace it to make a read fail
+    public static Func<string, string> readFile = File.ReadAllText;
+
     // File names are kept exactly as before so existing saves keep loading.
     public void SaveGameStats(GameStats gameStats) => Save(gameStats, "gameStats.json");
     public GameStats LoadGameStats() => Load<GameStats>("gameStats.json");
@@ -100,7 +103,7 @@ public class SaveManager : MonoBehaviour
             T data = default;
             try
             {
-                data = JsonUtility.FromJson<T>(File.ReadAllText(path));
+                data = JsonUtility.FromJson<T>(readFile(path));
                 reason = "file is empty";
             }
             catch (Exception e)

@@ -7,7 +7,6 @@ using NUnit.Framework;
 using TMPro;
 using UnityEngine;
 using UnityEngine.TestTools;
-using UnityEngine.UI;
 
 // A save that cannot be read at startup is not proven bad: the progress in it must survive the next save.
 // Another open handle on the file makes the read fail, as a backup or antivirus tool does.
@@ -98,6 +97,8 @@ public class UnreadableSaveTests
     private string PathOf(string fileName) => Path.Combine(dir, fileName);
     private string TextOf(string fileName) => File.ReadAllText(PathOf(fileName));
 
+    private T Saved<T>(string fileName) => JsonUtility.FromJson<T>(TextOf(fileName));
+
     // Progress and settings that differ from the defaults
     private void WriteGoodSaves()
     {
@@ -142,8 +143,7 @@ public class UnreadableSaveTests
     {
         var child = new GameObject(name);
         child.transform.SetParent(parent);
-        // Every object already has a Transform, and Unity refuses to add another
-        return child.TryGetComponent(out T existing) ? existing : child.AddComponent<T>();
+        return child.AddComponent<T>();
     }
 
     private static void SetField(object target, string name, object value)
@@ -151,24 +151,14 @@ public class UnreadableSaveTests
         target.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).SetValue(target, value);
     }
 
-    // Presses the first Upgrade button of a menu built like the one in MainMenu.unity
+    // What a press on an Upgrade button does; UpgradesMenuTests covers the button itself
     private void BuyAnUpgrade()
     {
         UpgradesMenu menu = AddChild<UpgradesMenu>(managers.transform, "UpgradesMenu");
-        Transform template = AddChild<Transform>(menu.transform, "Template");
-        AddChild<TextMeshProUGUI>(template, "Name");
-        AddChild<TextMeshProUGUI>(template, "Value");
-        AddChild<Slider>(template, "Slider");
-        AddChild<Button>(template, "Button");
-        Transform container = AddChild<Transform>(menu.transform, "Container");
-        SetField(menu, "updateTemplate", template);
-        SetField(menu, "updatesContainer", container);
         SetField(menu, "_coinsAmount", AddChild<TextMeshProUGUI>(menu.transform, "Coins"));
         SetField(menu, "_upgradePrice", 1f);
         SetField(menu, "_upgradeValue", 1f);
-        typeof(UpgradesMenu).GetMethod("OnEnable", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(menu, null);
-
-        container.GetChild(0).Find("Button").GetComponent<Button>().onClick.Invoke();
+        typeof(UpgradesMenu).GetMethod("TryUpgrade", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(menu, new object[] { "Strength" });
     }
 
     private void ResetStats()
@@ -233,8 +223,8 @@ public class UnreadableSaveTests
         Assert.AreEqual(JsonUtility.ToJson(new PlayerStats()), TextOf(UpgradesFile));
         PlayAGame(7);
         BuyAnUpgrade();
-        Assert.AreEqual(6f, JsonUtility.FromJson<GameStats>(TextOf(StatsFile)).TotalCoins);
-        Assert.AreEqual(2f, JsonUtility.FromJson<PlayerStats>(TextOf(UpgradesFile)).GetStatValue("Strength"));
+        Assert.AreEqual(6f, Saved<GameStats>(StatsFile).TotalCoins);
+        Assert.AreEqual(2f, Saved<PlayerStats>(UpgradesFile).GetStatValue("Strength"));
     }
 
     [Test]
@@ -249,7 +239,7 @@ public class UnreadableSaveTests
         Assert.AreEqual(JsonUtility.ToJson(new GameSettings()), TextOf(SettingsFile));
         gameManager.gameSettings.SpawnRate = 4;
         SaveAll();
-        Assert.AreEqual(4f, JsonUtility.FromJson<GameSettings>(TextOf(SettingsFile)).SpawnRate);
+        Assert.AreEqual(4f, Saved<GameSettings>(SettingsFile).SpawnRate);
         Assert.AreEqual(oldStats, TextOf(StatsFile), "A settings reset does not give up the stats");
     }
 
@@ -265,14 +255,14 @@ public class UnreadableSaveTests
         gameManager.gameSettings.SpawnRate = 4;
         SaveAll();
         Assert.AreEqual(oldUpgrades, TextOf(UpgradesFile), "The coins are still unread, so the upgrades wait too");
-        Assert.AreEqual(4f, JsonUtility.FromJson<GameSettings>(TextOf(SettingsFile)).SpawnRate);
+        Assert.AreEqual(4f, Saved<GameSettings>(SettingsFile).SpawnRate);
 
         LoadAll(typeof(IOException));
         gameManager.gameStats.TotalCoins = 501;
         gameManager.playerStats.UpgradeStat("Strength", 1);
         SaveAll();
-        Assert.AreEqual(501f, JsonUtility.FromJson<GameStats>(TextOf(StatsFile)).TotalCoins);
-        Assert.AreEqual(4f, JsonUtility.FromJson<PlayerStats>(TextOf(UpgradesFile)).GetStatValue("Strength"));
+        Assert.AreEqual(501f, Saved<GameStats>(StatsFile).TotalCoins);
+        Assert.AreEqual(4f, Saved<PlayerStats>(UpgradesFile).GetStatValue("Strength"));
     }
 
     [TestCase("")]

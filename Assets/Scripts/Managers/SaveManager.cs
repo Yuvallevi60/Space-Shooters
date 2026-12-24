@@ -45,43 +45,35 @@ public class SaveManager : MonoBehaviour
     private const string PlayerStatsFile = "playerStats.json";
     private const string GameSettingsFile = "gameSettings.json";
 
+    public void SaveGameStats(GameStats gameStats) => Save(gameStats, GameStatsFile, AreStatsUnread);
+    public GameStats LoadGameStats() => Load<GameStats>(GameStatsFile);
+
+    public void SavePlayerStats(PlayerStats playerStats) => Save(playerStats, PlayerStatsFile, AreStatsUnread);
+    public PlayerStats LoadPlayerStats() => Load<PlayerStats>(PlayerStatsFile);
+
+    public void SaveGameSettings(GameSettings gameSettings) => Save(gameSettings, GameSettingsFile, IsUnread(GameSettingsFile));
+    public GameSettings LoadGameSettings() => Load<GameSettings>(GameSettingsFile);
+
+    // For a reset the player asked for: call before saving the defaults, so they replace
+    // the files even when these could not be read.
+    public static void GiveUpUnreadStats() => unreadPaths.ExceptWith(new[] { PathOf(GameStatsFile), PathOf(PlayerStatsFile) });
+    public static void GiveUpUnreadSettings() => unreadPaths.Remove(PathOf(GameSettingsFile));
+
     // Coins and upgrades are held back together: writing only one of them after a purchase
     // would lose the upgrade or give it for free.
     private static bool AreStatsUnread => IsUnread(GameStatsFile) || IsUnread(PlayerStatsFile);
 
-    public void SaveGameStats(GameStats gameStats)
-    {
-        if (!AreStatsUnread)
-            SaveFile(gameStats, PathOf(GameStatsFile));
-    }
-    public GameStats LoadGameStats() => LoadFile<GameStats>(PathOf(GameStatsFile));
-
-    public void SavePlayerStats(PlayerStats playerStats)
-    {
-        if (!AreStatsUnread)
-            SaveFile(playerStats, PathOf(PlayerStatsFile));
-    }
-    public PlayerStats LoadPlayerStats() => LoadFile<PlayerStats>(PathOf(PlayerStatsFile));
-
-    public void SaveGameSettings(GameSettings gameSettings)
-    {
-        if (!IsUnread(GameSettingsFile))
-            SaveFile(gameSettings, PathOf(GameSettingsFile));
-    }
-    public GameSettings LoadGameSettings() => LoadFile<GameSettings>(PathOf(GameSettingsFile));
-
-    // For a reset the player asked for: call before saving the defaults, so they replace
-    // the files even when these could not be read.
-    public static void GiveUpUnreadStats()
-    {
-        unreadPaths.Remove(PathOf(GameStatsFile));
-        unreadPaths.Remove(PathOf(PlayerStatsFile));
-    }
-    public static void GiveUpUnreadSettings() => unreadPaths.Remove(PathOf(GameSettingsFile));
-
     private static bool IsUnread(string fileName) => unreadPaths.Contains(PathOf(fileName));
 
     private static string PathOf(string fileName) => Path.Combine(SaveFolder, fileName);
+
+    private void Save<T>(T data, string fileName, bool heldBack)
+    {
+        if (!heldBack)
+            SaveFile(data, PathOf(fileName));
+    }
+
+    private T Load<T>(string fileName) where T : new() => LoadFile<T>(PathOf(fileName));
 
     // Static and path-based so EditMode tests can use a temp folder instead of the real saves.
     // A failed save never interrupts the game: it logs one error, the caller keeps the data in

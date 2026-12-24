@@ -76,11 +76,12 @@ public class PurchaseSaveTests
         target.GetType().GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(target, null);
     }
 
-    private static void PlayAGameAndCollect(int coins)
+    private static void PlayAGameAndCollect(int coins, int score = 0)
     {
         GameManager.Instance.StartGame();
         GameManager.Instance.SceneLoaded(1); // PlayScene
         GameManager.Instance.currentPlayStats.Coins = coins;
+        GameManager.Instance.currentPlayStats.Score = score;
         GameManager.Instance.GameOver();
         GameManager.Instance.ReturnToMenu();
     }
@@ -133,6 +134,42 @@ public class PurchaseSaveTests
         Assert.Fail("No upgrade field for " + statName);
     }
 
+    private static void ResetStats()
+    {
+        var root = new GameObject("StatsMenu");
+        StatsMenu stats = root.AddComponent<StatsMenu>();
+        foreach (string label in new[] { "gamesPlayed", "recordScore", "totalCoins", "spentCoins", "enemiesKilled" })
+        {
+            typeof(StatsMenu).GetField(label, BindingFlags.Instance | BindingFlags.NonPublic)
+                .SetValue(stats, AddChild<TextMeshProUGUI>(root.transform, label));
+        }
+        stats.ResetGameStats();
+        UnityEngine.Object.DestroyImmediate(root);
+    }
+
+    // The same save as on a device that refuses it
+    private void WithWritesRefused(string fileName, Action action)
+    {
+        string blocker = Path.Combine(dir, fileName + ".tmp");
+        Directory.CreateDirectory(blocker);
+        action();
+        Directory.Delete(blocker);
+    }
+
+    private void RestartApp()
+    {
+        CloseApp();
+        StartApp();
+    }
+
+    private static void AssertProgress(float coins, float spent, int record, float strength)
+    {
+        Assert.AreEqual(coins, Coins, "Coins");
+        Assert.AreEqual(spent, GameManager.Instance.gameStats.SpentCoins, "Spent Coins");
+        Assert.AreEqual(record, GameManager.Instance.gameStats.RecordScore, "Record");
+        Assert.AreEqual(strength, Strength, "Strength");
+    }
+
     private static float Coins => GameManager.Instance.gameStats.TotalCoins;
     private static float Strength => GameManager.Instance.playerStats.GetStatValue("Strength");
 
@@ -156,5 +193,21 @@ public class PurchaseSaveTests
 
         float expectedCoins = Strength > 1f ? 10f - Price : 10f;
         Assert.AreEqual(expectedCoins, Coins, $"After a restart Strength is {Strength}, so the coins must be {expectedCoins}");
+    }
+
+    [Test]
+    public void StatsReset_WhenItCannotBeWritten_ARestartHasAllTheOldProgress()
+    {
+        StartApp();
+        PlayAGameAndCollect(30, 90);
+        OpenUpgradesMenu();
+        PressUpgrade("Strength");
+        RestartApp();
+        AssertProgress(20, 10, 90, 2);
+
+        WithWritesRefused("gameStats.json", ResetStats);
+        RestartApp();
+
+        AssertProgress(20, 10, 90, 2);
     }
 }

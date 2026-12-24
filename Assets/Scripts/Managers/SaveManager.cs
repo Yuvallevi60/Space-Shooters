@@ -33,19 +33,47 @@ public class SaveManager : MonoBehaviour
         set => saveFolder = value;
     }
 
+    // Every read of a save file goes through here; tests replace it to make a read fail
+    public static Func<string, string> readFile = File.ReadAllText;
+
+    // Files whose last load could not read them. They may hold good progress, so the saves below
+    // skip them until a load succeeds or the player asks for a reset.
+    private static readonly HashSet<string> unreadPaths = new HashSet<string>();
+
     // File names are kept exactly as before so existing saves keep loading.
-    public void SaveGameStats(GameStats gameStats) => Save(gameStats, "gameStats.json");
-    public GameStats LoadGameStats() => Load<GameStats>("gameStats.json");
+    private const string GameStatsFile = "gameStats.json";
+    private const string PlayerStatsFile = "playerStats.json";
+    private const string GameSettingsFile = "gameSettings.json";
 
-    public void SavePlayerStats(PlayerStats playerStats) => Save(playerStats, "playerStats.json");
-    public PlayerStats LoadPlayerStats() => Load<PlayerStats>("playerStats.json");
+    public void SaveGameStats(GameStats gameStats) => Save(gameStats, GameStatsFile, AreStatsUnread);
+    public GameStats LoadGameStats() => Load<GameStats>(GameStatsFile);
 
-    public void SaveGameSettings(GameSettings gameSettings) => Save(gameSettings, "gameSettings.json");
-    public GameSettings LoadGameSettings() => Load<GameSettings>("gameSettings.json");
+    public void SavePlayerStats(PlayerStats playerStats) => Save(playerStats, PlayerStatsFile, AreStatsUnread);
+    public PlayerStats LoadPlayerStats() => Load<PlayerStats>(PlayerStatsFile);
 
-    private void Save<T>(T data, string fileName) => SaveFile(data, Path.Combine(SaveFolder, fileName));
+    public void SaveGameSettings(GameSettings gameSettings) => Save(gameSettings, GameSettingsFile, IsUnread(GameSettingsFile));
+    public GameSettings LoadGameSettings() => Load<GameSettings>(GameSettingsFile);
 
-    private T Load<T>(string fileName) where T : new() => LoadFile<T>(Path.Combine(SaveFolder, fileName));
+    // For a reset the player asked for: call before saving the defaults, so they replace
+    // the files even when these could not be read.
+    public static void GiveUpUnreadStats() => unreadPaths.ExceptWith(new[] { PathOf(GameStatsFile), PathOf(PlayerStatsFile) });
+    public static void GiveUpUnreadSettings() => unreadPaths.Remove(PathOf(GameSettingsFile));
+
+    // Coins and upgrades are held back together: writing only one of them after a purchase
+    // would lose the upgrade or give it for free.
+    private static bool AreStatsUnread => IsUnread(GameStatsFile) || IsUnread(PlayerStatsFile);
+
+    private static bool IsUnread(string fileName) => unreadPaths.Contains(PathOf(fileName));
+
+    private static string PathOf(string fileName) => Path.Combine(SaveFolder, fileName);
+
+    private void Save<T>(T data, string fileName, bool heldBack)
+    {
+        if (!heldBack)
+            SaveFile(data, PathOf(fileName));
+    }
+
+    private T Load<T>(string fileName) where T : new() => LoadFile<T>(PathOf(fileName));
 
     // Static and path-based so EditMode tests can use a temp folder instead of the real saves.
     // A failed save never interrupts the game: it logs one error, the caller keeps the data in
@@ -94,13 +122,31 @@ public class SaveManager : MonoBehaviour
     public static T LoadFile<T>(string path) where T : new()
     {
         string fileName = Path.GetFileName(path);
-        if (File.Exists(path))
+        string json = null;
+        unreadPaths.Remove(path);
+        try
+        {
+            json = readFile(path);
+        }
+        // Not File.Exists: it also says false for a file that is there but cannot be reached
+        catch (Exception e) when (e is FileNotFoundException || e is DirectoryNotFoundException)
+        {
+            // No save yet: json stays null and the defaults are written below
+        }
+        catch (Exception e)
+        {
+            unreadPaths.Add(path);
+            Debug.LogError($"SaveManager: could not read '{fileName}' ({e.Message}). The file is left as it is, and progress is not saved in this session.");
+            return new T();
+        }
+
+        if (json != null)
         {
             string reason;
             T data = default;
             try
             {
-                data = JsonUtility.FromJson<T>(File.ReadAllText(path));
+                data = JsonUtility.FromJson<T>(json);
                 reason = "file is empty";
             }
             catch (Exception e)
@@ -127,15 +173,17 @@ public class SaveManager : MonoBehaviour
             }
 
             // Keep the bad file aside for inspection instead of crashing the game, then start fresh.
+            string backup;
             try
             {
                 File.Copy(path, path + ".corrupt", true);
+                backup = $"Copied it to '{fileName}.corrupt'";
             }
-            catch (IOException e)
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
             {
-                reason += $"; backup failed: {e.Message}";
+                backup = $"Could not back it up ({e.Message})";
             }
-            Debug.LogWarning($"SaveManager: could not load '{fileName}' ({reason}). Copied it to '{fileName}.corrupt' and reset to defaults.");
+            Debug.LogWarning($"SaveManager: could not load '{fileName}' ({reason}). {backup} and reset to defaults.");
         }
 
         T defaults = new T();

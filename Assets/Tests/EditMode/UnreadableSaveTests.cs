@@ -142,7 +142,8 @@ public class UnreadableSaveTests
     {
         var child = new GameObject(name);
         child.transform.SetParent(parent);
-        return child.AddComponent<T>();
+        // Every object already has a Transform, and Unity refuses to add another
+        return child.TryGetComponent(out T existing) ? existing : child.AddComponent<T>();
     }
 
     private static void SetField(object target, string name, object value)

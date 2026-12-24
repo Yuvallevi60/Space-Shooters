@@ -1,0 +1,8 @@
+QA mutation, never committed: SaveManager.LoadFile without `unreadPaths.Add(path)`.
+$ super-board-unity-verify.py --filter UnreadableSaveInPlaySceneTests
+FAILED UnreadableSaveInPlaySceneTests.ReadsRefusedAtStartup_AGameRunsAndTheNextLaunchHasTheOldProgress
+  Values differ at index [1]
+  Expected: "{"GamesPlayed":0,"RecordScore":90,"TotalCoins":500.0,"SpentCo..."
+  But was:  "{"GamesPlayed":1,"RecordScore":0,"TotalCoins":7.0,"SpentCoi...
+unity-verify: FAIL exit=1 PlayMode tests failed
+Line restored: playmode=76/76, see tests.log

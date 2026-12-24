@@ -40,6 +40,7 @@
 
 - 18:31 · remote-control: stayed off: the app could not ask the owner (Claude was not in front)
 - 18:31 · skill-fallback: not installed, fallback used: ponytail:ponytail-review -> over-engineering-ladder
+- 18:39 · push: Board run ended: 1 merged, 0 blocked. Records PR, the run merges it: https://github.com/Yuvallevi60/Space-Shooters/pull/121 → Mobile push not sent (Remote Control inactive). · not delivered (Remote Control off)
 
 ### Stops
 

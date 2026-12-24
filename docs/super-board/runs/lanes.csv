@@ -82,3 +82,15 @@ card,wave,lane,step,model,input,output,cache_read,cache_write_5m,cache_write_1h,
 117,wf_d061563a-e46,preflight,preflight,claude-sonnet-5-6,22,8490,898209,121828,0,83
 117,wf_d061563a-e46,classify,classify,claude-haiku-5-5,12,5175,321948,72063,0,26
 117,wf_d061563a-e46,orchestrator,orchestrator,claude-opus-5-6,12,5528,814277,0,17105,
+117,wf_b6366c68-25d,preflight,comments,claude-opus-5-6,10,2493,265061,74770,0,43
+117,wf_b6366c68-25d,orchestrator,orchestrator,claude-opus-5-6,10,1601,548842,0,16039,
+117,wf_f3aadf23-fad,preflight,preflight,claude-sonnet-5-6,10,2557,280734,88539,0,41
+117,wf_f3aadf23-fad,classify,classify,claude-haiku-5-5,14,2118,358725,74561,0,21
+117,wf_f3aadf23-fad,proof,proof,claude-sonnet-5-6,6,999,118140,66079,0,74
+117,wf_f3aadf23-fad,build,build,claude-opus-5-6,36,26258,2794289,212708,0,538
+117,wf_f3aadf23-fad,qa,qa,claude-opus-5-6,30,13069,1751549,122086,0,352
+117,wf_f3aadf23-fad,qa,security:find,claude-opus-5-6,8,1141,181714,83298,0,13
+117,wf_f3aadf23-fad,review,review,claude-opus-5-6,22,8068,1234801,125498,0,166
+117,wf_f3aadf23-fad,review,truth:code-grounder,claude-opus-5-6,10,4212,292703,114695,0,45
+117,wf_f3aadf23-fad,review,truth:historian,claude-opus-5-6,12,5433,438911,82859,0,61
+117,wf_f3aadf23-fad,orchestrator,orchestrator,claude-opus-5-6,10,2573,596439,0,10046,

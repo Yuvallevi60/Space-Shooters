@@ -1,3 +1,4 @@
 run,time,card,counted,reason
 2026-12-20T14:56:53,2026-12-20 16:05,43,yes,"factory fault: the historian truth check ran `gh pr checks 85`; the branch has no checks, gh exits 1, and the read helper halted the run (exit 79)"
 2026-12-24T17:47:16,2026-12-24 18:19,112,no,"merge gate: size, 438 changed lines > 400 (361 of them tests); the owner merges or approves PR #119"
+2026-12-24T19:45:05,2026-12-24 19:47,117,yes,"pre-flight held the card as too big (estimate 450-650 lines, cap 400). Doubt: the size cap is a policy, but preparation could have found the size before the owner moved the card to Ready"

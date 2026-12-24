@@ -58,3 +58,34 @@
 ### Owner
 
 - Manual fixes: none recorded. The run merged these records itself: tell the session that judges the run of anything you fixed by hand, for the next run's records; each one counts as an intervention.
+
+## Run 19:45
+
+| Card | Lanes | Final | Column | Detail |
+|---|---|---|---|---|
+| #117 | preflight:blocked | blocked | Blocked | too big: estimate 450-650 changed lines, over the 400 cap; the owner accepts one big PR or splits the card |
+
+### Events
+
+- 19:45 · remote-control: off: the app asks the owner first and could not just now (Claude must be in front on this computer)
+- 19:45 · skill-fallback: not installed, fallback used: ponytail:ponytail -> simplest-solution-first, ponytail:ponytail-review -> over-engineering-ladder
+- 19:48 · #117 · push: 🙋 #117 needs you: Accept a PR over 400 lines for #117 in a comment and drag it to Ready, or split the card → Mobile push not sent (Remote Control inactive) · not delivered (Remote Control off)
+- 19:49 · push: ✅ Board run ended: 0 merged, 1 blocked. Records PR to merge: https://github.com/Yuvallevi60/Space-Shooters/pull/123 → Mobile push not sent (Remote Control inactive) · not delivered (Remote Control off)
+
+### Stops
+
+- #117 · counted · pre-flight held the card as too big (estimate 450-650 lines, cap 400). Doubt: the size cap is a policy, but preparation could have found the size before the owner moved the card to Ready
+- Total #117: 1 counted, 0 not counted, over all runs
+
+### Factory problems
+
+- a prepared card (#117) was held as too big only at the Builder pre-flight; lint criterion 15 did not catch it in preparation: https://github.com/Yuvallevi60/game-studio-system/issues/170
+
+### Not checked
+
+- the size of #117 is a pre-flight estimate; nothing was built
+- the stored proof of #117 was not run again: pre-flight held the card first
+
+### Owner
+
+- Manual fixes: none recorded. Before you merge, add a line here for anything you fixed by hand during the run; each one counts as an intervention.

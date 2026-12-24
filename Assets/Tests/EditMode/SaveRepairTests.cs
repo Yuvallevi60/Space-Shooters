@@ -140,6 +140,24 @@ public class SaveRepairTests
         Assert.AreEqual(stamp, File.GetLastWriteTimeUtc(path));
     }
 
+    // QA: coins and upgrades share one file (#117), so a part that is missing or null must not cost the player the other part.
+    [TestCase("{\"gameStats\":{\"TotalCoins\":500.0}}", 500f, 1f)]
+    [TestCase("{\"gameStats\":{\"TotalCoins\":500.0},\"playerStats\":null}", 500f, 1f)]
+    [TestCase("{\"playerStats\":STRENGTH_3}", 0f, 3f)]
+    [TestCase("{\"gameStats\":null,\"playerStats\":STRENGTH_3}", 0f, 3f)]
+    public void Progress_OnePartMissingOrNull_LoadsAndKeepsTheOtherPart(string json, float coins, float strength)
+    {
+        var upgrades = new PlayerStats();
+        Stat(upgrades, "Strength").Value = 3;
+        string path = WriteRaw("progress.json", json.Replace("STRENGTH_3", JsonUtility.ToJson(upgrades)));
+
+        Progress loaded = SaveManager.LoadFile<Progress>(path);
+
+        Assert.AreEqual(coins, loaded.gameStats.TotalCoins);
+        Assert.AreEqual(strength, loaded.playerStats.GetStatValue("Strength"));
+        Assert.AreEqual(10f, loaded.playerStats.GetStatValue("MaxHealth"));
+    }
+
     // QA: AC4 for the settings file too - a repaired gameSettings.json is saved back.
     [Test]
     public void GameSettings_Repair_IsSavedBack_SoTheNextLoadHasNoWarning()

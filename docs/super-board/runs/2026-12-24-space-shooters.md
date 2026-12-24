@@ -125,3 +125,36 @@
 ### Owner
 
 - Manual fixes: none recorded. Before you merge, add a line here for anything you fixed by hand during the run; each one counts as an intervention.
+
+## Run 21:01
+
+| Card | Lanes | Final | Column | Detail |
+|---|---|---|---|---|
+| #117 | proof:started → build:advanced → qa:advanced → review:advanced | advanced | Done | PR #124 squash-merged to staging as bcc1f1e; the owner approved head e298a8e. R1 (covered by #113) and R2 (no test that the two old save files are ignored, no card) stay open as non-blocking |
+
+- 🔎 #117 proof · started (commit 3b16e506e): the card has a branch, so its proof was looked at before the first build; no note on saves.
+
+### Events
+
+- 21:01 · remote-control: off: the app could not ask the owner (Claude was not in front on the computer)
+- 21:01 · skill-fallback: not installed, fallback used: ponytail:ponytail -> simplest-solution-first, ponytail:ponytail-review -> over-engineering-ladder
+- 21:19 · push: ✅ Board run ended: 1 merged, 0 blocked. Records PR, the run merges it: https://github.com/Yuvallevi60/Space-Shooters/pull/127 → Mobile push not sent (Remote Control inactive) · not delivered (Remote Control off)
+
+### Stops
+
+- none
+
+### Factory problems
+
+- an approved card (#117) that was moved from Blocked to Ready was built and tested again on an unchanged head; the planner resumes only from Blocked: https://github.com/Yuvallevi60/game-studio-system/issues/174
+- the Reviewer rule "any not fixed, bounce" conflicts with an owner approval of the same head; the lane merged by its own exception (#117, R1 and R2): https://github.com/Yuvallevi60/game-studio-system/issues/175
+
+### Not checked
+
+- the new save file on a phone: tested only in the Editor on Windows
+- no test that leftover gameStats.json and playerStats.json are ignored (D1); no card covers it
+- the direct-write fallback in SaveManager.WriteFile can still damage the save (#113, in Backlog)
+
+### Owner
+
+- Manual fixes: none recorded. The run merged these records itself: tell the session that judges the run of anything you fixed by hand, for the next run's records; each one counts as an intervention.

@@ -19,6 +19,8 @@ public class StatsMenu : MonoBehaviour
 
     public void ResetGameStats()
     {
+        SaveManager.GiveUpUnreadStats();
+
         GameManager.Instance.playerStats = new PlayerStats();
         SaveManager.Instance.SavePlayerStats(GameManager.Instance.playerStats);
 

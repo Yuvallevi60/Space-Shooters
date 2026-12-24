@@ -108,7 +108,7 @@ public class UnreadableSaveTests
         File.WriteAllText(PathOf(SettingsFile), JsonUtility.ToJson(new GameSettings { SpawnRate = 2.5f }));
     }
 
-    // As in GameManager.Awake, while the named files cannot be read
+    // As in GameManager.Awake, while the named files (in its load order) cannot be read
     private void LoadAll(Type error, params string[] unreadable)
     {
         SaveManager.readFile = path => unreadable.Contains(Path.GetFileName(path))
@@ -257,7 +257,7 @@ public class UnreadableSaveTests
     public void SavesWorkAgain_OnceTheFilesLoad()
     {
         WriteGoodSaves();
-        LoadAll(typeof(IOException), StatsFile, UpgradesFile, SettingsFile);
+        LoadAll(typeof(IOException), SettingsFile, StatsFile, UpgradesFile);
         LoadAll(typeof(IOException), StatsFile);
         string oldUpgrades = TextOf(UpgradesFile);
 

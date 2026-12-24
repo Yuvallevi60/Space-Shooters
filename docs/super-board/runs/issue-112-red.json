@@ -15,6 +15,73 @@
         "Assets/Tests/EditMode/UnreadableSaveTests.cs"
       ],
       "otherFiles": []
+    },
+    {
+      "commit": "ac5b380259a7d3cac75077fdcaf5c5755418e142",
+      "recordedAt": "2026-12-24T15:56:47+00:00",
+      "factory": "0.20.0",
+      "tests": [
+        {
+          "fullName": "UnreadableSaveTests.DamagedFileThatCannotBeCopied_LoadsDefaultsAndDoesNotClaimACopy(System.IO.IOException)",
+          "message": "Unhandled log message: '[Warning] SaveManager: could not load 'gameStats.json' (JSON parse error: Missing a name for object member.; backup failed: The process cannot access the file '~\\AppData\\Local\\Temp\\UnreadableSaveTests_1d3a363251ba4cbda4283ac290099776\\gameStats.json.corrupt' because it is being used by another process.). Copied it to 'gameStats.json.corrupt' and reset to defaults.'. Use UnityEngine.TestTools.LogAssert.Expect"
+        },
+        {
+          "fullName": "UnreadableSaveTests.DamagedFileThatCannotBeCopied_LoadsDefaultsAndDoesNotClaimACopy(System.UnauthorizedAccessException)",
+          "message": "Expected: No Exception to be thrown\r\n  But was:  <System.UnauthorizedAccessException: Access to the path '~\\AppData\\Local\\Temp\\UnreadableSaveTests_61320b887a4c42a897f1cfe91c26670e\\gameStats.json.corrupt' is denied.\r\n  at System.IO.FileSystem.CopyFile (System.String sourceFullPath, System.String destFullPath, System.Boolean overwrite) [0x0005f] in <b2ed3aa968d84284a17b07ec9195055c>:0 \r\n  at System.IO.File.Copy (System.String sourceFileName, System.String destFileName, System.Boolean overwrite) [0x00062] in <b2ed3aa968d84284a17b07ec9195055c>:0 \r\n  at SaveManager.LoadFile[T] (System.String path) [0x000cf] in <project>\\Assets\\Scripts\\Managers\\SaveManager.cs:135 \r\n  at SaveManager.Load[T] (System.String fileName) [0x00000] in <project>\\Assets\\Scripts\\Managers\\SaveManager.cs:51 \r\n  at SaveManager.LoadGameStats () [0x00000] in <project>\\Assets\\Scripts\\Managers\\SaveManager.cs:41 \r\n  at UnreadableSaveTests.LoadAll (System.Type error, System.String[] unreadable) [0x00071] in <project>\\Assets\\Tes"
+        },
+        {
+          "fullName": "UnreadableSaveTests.FailedReadOfOneStatsFile_GameOverAndPurchaseChangeNeitherFile(\"gameStats.json\")",
+          "message": "Expected string length 93 but was 91. Strings differ at index 15.\r\n  Expected: \"{\"GamesPlayed\":0,\"RecordScore\":90,\"TotalCoins\":500.0,\"SpentCo...\"\r\n  But was:  \"{\"GamesPlayed\":1,\"RecordScore\":10,\"TotalCoins\":6.0,\"SpentCoin...\"\r\n  --------------------------^"
+        },
+        {
+          "fullName": "UnreadableSaveTests.FailedReadOfOneStatsFile_GameOverAndPurchaseChangeNeitherFile(\"playerStats.json\")",
+          "message": "String lengths are both 93. Strings differ at index 15.\r\n  Expected: \"{\"GamesPlayed\":0,\"RecordScore\":90,\"TotalCoins\":500.0,\"SpentCo...\"\r\n  But was:  \"{\"GamesPlayed\":1,\"RecordScore\":90,\"TotalCoins\":506.0,\"SpentCo...\"\r\n  --------------------------^"
+        },
+        {
+          "fullName": "UnreadableSaveTests.FailedRead_LoadsDefaultsLogsOneErrorAndLaterSavesLeaveTheFile(\"gameSettings.json\",System.IO.IOException)",
+          "message": "String lengths are both 71. Strings differ at index 50.\r\n  Expected: \"...Type\":2,\"JoystickSpeed\":8.0,\"SpawnRate\":2.5,\"WorldScale\":1.0}\"\r\n  But was:  \"...Type\":2,\"JoystickSpeed\":8.0,\"SpawnRate\":3.0,\"WorldScale\":1.0}\"\r\n  ------------------------------------------------------^"
+        },
+        {
+          "fullName": "UnreadableSaveTests.FailedRead_LoadsDefaultsLogsOneErrorAndLaterSavesLeaveTheFile(\"gameSettings.json\",System.UnauthorizedAccessException)",
+          "message": "String lengths are both 71. Strings differ at index 50.\r\n  Expected: \"...Type\":2,\"JoystickSpeed\":8.0,\"SpawnRate\":2.5,\"WorldScale\":1.0}\"\r\n  But was:  \"...Type\":2,\"JoystickSpeed\":8.0,\"SpawnRate\":3.0,\"WorldScale\":1.0}\"\r\n  ------------------------------------------------------^"
+        },
+        {
+          "fullName": "UnreadableSaveTests.FailedRead_LoadsDefaultsLogsOneErrorAndLaterSavesLeaveTheFile(\"gameStats.json\",System.IO.IOException)",
+          "message": "Expected string length 93 but was 90. Strings differ at index 31.\r\n  Expected: \"...\"GamesPlayed\":0,\"RecordScore\":90,\"TotalCoins\":500.0,\"Spent...\"\r\n  But was:  \"...\"GamesPlayed\":0,\"RecordScore\":0,\"TotalCoins\":0.0,\"SpentCoi...\"\r\n  --------------------------------------------^"
+        },
+        {
+          "fullName": "UnreadableSaveTests.FailedRead_LoadsDefaultsLogsOneErrorAndLaterSavesLeaveTheFile(\"gameStats.json\",System.UnauthorizedAccessException)",
+          "message": "Expected string length 93 but was 90. Strings differ at index 31.\r\n  Expected: \"...\"GamesPlayed\":0,\"RecordScore\":90,\"TotalCoins\":500.0,\"Spent...\"\r\n  But was:  \"...\"GamesPlayed\":0,\"RecordScore\":0,\"TotalCoins\":0.0,\"SpentCoi...\"\r\n  --------------------------------------------^"
+        },
+        {
+          "fullName": "UnreadableSaveTests.FailedRead_LoadsDefaultsLogsOneErrorAndLaterSavesLeaveTheFile(\"playerStats.json\",System.IO.IOException)",
+          "message": "String lengths are both 388. Strings differ at index 47.\r\n  Expected: \"...\":[{\"Name\":\"Strength\",\"Value\":3.0,\"MinValue\":1.0,\"MaxValue...\"\r\n  But was:  \"...\":[{\"Name\":\"Strength\",\"Value\":1.0,\"MinValue\":1.0,\"MaxValue...\"\r\n  --------------------------------------------^"
+        },
+        {
+          "fullName": "UnreadableSaveTests.FailedRead_LoadsDefaultsLogsOneErrorAndLaterSavesLeaveTheFile(\"playerStats.json\",System.UnauthorizedAccessException)",
+          "message": "String lengths are both 388. Strings differ at index 47.\r\n  Expected: \"...\":[{\"Name\":\"Strength\",\"Value\":3.0,\"MinValue\":1.0,\"MaxValue...\"\r\n  But was:  \"...\":[{\"Name\":\"Strength\",\"Value\":1.0,\"MinValue\":1.0,\"MaxValue...\"\r\n  --------------------------------------------^"
+        },
+        {
+          "fullName": "UnreadableSaveTests.SavesWorkAgain_OnceTheFilesLoad",
+          "message": "The coins are still unread, so the upgrades wait too\r\n  String lengths are both 388. Strings differ at index 47.\r\n  Expected: \"...\":[{\"Name\":\"Strength\",\"Value\":1.0,\"MinValue\":1.0,\"MaxValue...\"\r\n  But was:  \"...\":[{\"Name\":\"Strength\",\"Value\":2.0,\"MinValue\":1.0,\"MaxValue...\"\r\n  --------------------------------------------^"
+        },
+        {
+          "fullName": "UnreadableSaveTests.SettingsResetAfterAFailedRead_WritesDefaultsAndLaterSavesWork",
+          "message": "Expected log did not appear: [Error] Regex: SaveManager.*gameSettings\\.json.*read refused.*not saved in this session"
+        },
+        {
+          "fullName": "UnreadableSaveTests.StatsResetAfterAFailedRead_WritesBothDefaultsAndLaterSavesWork(\"gameStats.json\")",
+          "message": "Expected log did not appear: [Error] Regex: SaveManager.*gameStats\\.json.*read refused.*not saved in this session"
+        },
+        {
+          "fullName": "UnreadableSaveTests.StatsResetAfterAFailedRead_WritesBothDefaultsAndLaterSavesWork(\"playerStats.json\")",
+          "message": "Expected log did not appear: [Error] Regex: SaveManager.*playerStats\\.json.*read refused.*not saved in this session"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/EditMode/UnreadableSaveTests.cs"
+      ],
+      "otherFiles": []
     }
   ]
 }

@@ -269,6 +269,7 @@ public class GameManager : MonoBehaviour
     // return the game settings to defualt
     public void ResetGameSettings()
     {
+        SaveManager.GiveUpUnreadSettings();
         gameSettings = new GameSettings();
         UpdateGameSettings();
     }

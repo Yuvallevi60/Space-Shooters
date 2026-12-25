@@ -2,7 +2,7 @@
 # Format: <area>: <glob>[, <glob>...]   Paths from the repo root; * matches within a folder, ** across folders.
 # A file may be in several areas. The area "shared" marks code whose change runs every test.
 # Code that no line matches also runs every test.
-saves: Assets/Scripts/Managers/SaveManager.cs, Assets/Scripts/Stats/Progress.cs, Assets/Scripts/Stats/PlayerStats.cs, Assets/Scripts/Stats/GameSettings.cs, Assets/Scripts/Stats/UpgradableStat.cs
+saves: Assets/Scripts/Managers/SaveManager.cs, Assets/Scripts/Stats/Progress.cs, Assets/Scripts/Stats/PlayerStats.cs, Assets/Scripts/Stats/GameSettings.cs, Assets/Scripts/Stats/UpgradableStat.cs, Assets/Scripts/Stats/StatNames.cs
 settings: Assets/Scripts/SettingsMenu.cs, Assets/Scripts/SettingsSlider.cs, Assets/Scripts/Stats/GameSettings.cs
 upgrades: Assets/Scripts/UpgradesMenu.cs, Assets/Scripts/StatsMenu.cs, Assets/Scripts/Stats/UpgradableStat.cs, Assets/Scripts/Stats/StatNames.cs
 menus: Assets/Scripts/MenuHandler.cs, Assets/Scripts/PauseMenuHandler.cs, Assets/Scripts/GameOverMenuHandler.cs, Assets/Scripts/HealthBar.cs, Assets/Scripts/DamagePopup.cs

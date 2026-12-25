@@ -37,6 +37,7 @@
       "Bash(super-board-decisions.py:*)",
       "Bash(super-board-prepare.py:*)",
       "Bash(super-board-hunt.py:*)",
+      "Bash(super-board-weekly.py:*)",
       "Bash(super-board-preflight.sh:*)",
       "Bash(super-board-github-read.py:*)",
       "Bash(super-board-verification-ready.py:*)",

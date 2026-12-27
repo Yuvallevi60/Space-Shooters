@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -33,11 +34,31 @@ public class SettingsMenu : MonoBehaviour
 
         InitializedFields();
 
-        foreach (Slider slider in new[] { joystickSpeedSlider, spawnRateSlider, worldScaleSlider })
-        {
-            if (slider is SettingsSlider settingsSlider)
-                settingsSlider.Released += SaveIfChanged;
-        }
+        foreach (SettingsSlider slider in SettingsSliders())
+            slider.Released += SaveIfChanged;
+    }
+
+    private IEnumerable<SettingsSlider> SettingsSliders() =>
+        new[] { joystickSpeedSlider, spawnRateSlider, worldScaleSlider }.OfType<SettingsSlider>();
+
+    // The app can be closed while it is in the background, so a pending change is saved on the way out.
+    // This is here and not in SettingsSlider, where it would hide Selectable's own OnApplicationFocus.
+    private void OnApplicationFocus(bool hasFocus)
+    {
+        if (!hasFocus)
+            EndHolds();
+    }
+
+    private void OnApplicationPause(bool isPaused)
+    {
+        if (isPaused)
+            EndHolds();
+    }
+
+    private void EndHolds()
+    {
+        foreach (SettingsSlider slider in SettingsSliders())
+            slider.EndHold();
     }
 
     // The page can close during a drag (Android Back), and then the slider gets no release.

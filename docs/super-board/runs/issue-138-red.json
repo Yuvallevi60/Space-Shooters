@@ -1,0 +1,44 @@
+{
+  "issue": 138,
+  "red": [
+    {
+      "commit": "f792f2f504ad37e278a2c15b5bd3e176b69fc2e3",
+      "recordedAt": "2026-12-27T15:58:32+00:00",
+      "factory": "0.22.2",
+      "tests": [
+        {
+          "fullName": "SettingsPressFocusLossTests.KeyStepAfterTheReturn_WithNoRelease_WritesOnce(JoystickSpeed)",
+          "message": "Saves after the key step\r\n  Expected: 1\r\n  But was:  0"
+        },
+        {
+          "fullName": "SettingsPressFocusLossTests.KeyStepAfterTheReturn_WithNoRelease_WritesOnce(SpawnRate)",
+          "message": "Saves after the key step\r\n  Expected: 1\r\n  But was:  0"
+        },
+        {
+          "fullName": "SettingsPressFocusLossTests.KeyStepAfterTheReturn_WithNoRelease_WritesOnce(WorldScale)",
+          "message": "Saves after the key step\r\n  Expected: 1\r\n  But was:  0"
+        },
+        {
+          "fullName": "SettingsPressFocusLossTests.LeavingTheAppDuringAPress_KeepsTheSpawnRate",
+          "message": "Spawn rate in the settings file after leaving the app\r\n  Expected: 5.0d +/- 9.9999997473787516E-06d\r\n  But was:  2.5d"
+        },
+        {
+          "fullName": "SettingsPressFocusLossTests.LeavingTheAppDuringAPress_KeepsTheValueTheLabelShows",
+          "message": "Joystick speed in the settings file after leaving the app\r\n  Expected: 20.0d +/- 9.9999997473787516E-06d\r\n  But was:  12.0d"
+        },
+        {
+          "fullName": "SettingsPressFocusLossTests.LeavingTheAppDuringAPress_KeepsTheWorldScale",
+          "message": "World scale in the settings file after leaving the app\r\n  Expected: 3.0d +/- 9.9999997473787516E-06d\r\n  But was:  2.0d"
+        },
+        {
+          "fullName": "SettingsPressFocusLossTests.PausingTheAppDuringAPress_WritesOnce",
+          "message": "Saves after the pause\r\n  Expected: 1\r\n  But was:  0"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/PlayMode/SettingsPressFocusLossTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

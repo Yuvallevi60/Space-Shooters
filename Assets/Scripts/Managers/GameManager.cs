@@ -25,8 +25,13 @@ public class GameManager : MonoBehaviour
     // Every scene load goes through here; EditMode tests replace it, since SceneManager.LoadScene cannot run there
     public Action<int> loadScene = SceneManager.LoadScene;
 
-    // Every settings save goes through here; EditMode tests replace it to count saves without the file system
-    public Action<GameSettings> saveGameSettings = settings => SaveManager.Instance.SaveGameSettings(settings);
+    // Every settings save goes through here; EditMode tests replace it to count saves without the file system.
+    // Returns false when the write failed.
+    public Func<GameSettings, bool> saveGameSettings = settings => SaveManager.Instance.SaveGameSettings(settings);
+
+    // True while the settings in memory are not on the disk because their last write failed.
+    // Kept here because SettingsMenu is created again with every MainMenu.
+    public bool SettingsSaveFailed { get; private set; }
 
     // Every quit goes through here; tests replace it to count quits without leaving Play Mode
     public Action quitGame = Quit;
@@ -264,7 +269,7 @@ public class GameManager : MonoBehaviour
 
     public void UpdateGameSettings()
     {
-        saveGameSettings(gameSettings);
+        SettingsSaveFailed = !saveGameSettings(gameSettings);
     }
 
     // return the game settings to defualt

@@ -37,7 +37,11 @@ public class SettingsMenuTests
             WorldScale = 2
         };
         saves = new List<GameSettings>();
-        gameManager.saveGameSettings = settings => saves.Add(Copy(settings));
+        gameManager.saveGameSettings = settings =>
+        {
+            saves.Add(Copy(settings));
+            return true;
+        };
 
         menu = root.AddComponent<SettingsMenu>();
         joystickType = AddChild<TMP_Dropdown>("JoystickType");

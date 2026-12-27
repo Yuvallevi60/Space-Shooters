@@ -58,6 +58,47 @@ public class SettingsPressFocusLossTests : PlaySceneTest
         Assert.AreEqual(3f, SavedSettings().WorldScale, 1e-5f, "World scale in the settings file after leaving the app");
     }
 
+    // The app can lose the focus and keep running, so no pause follows
+    [UnityTest]
+    public IEnumerator LosingOnlyTheFocusDuringAPress_KeepsTheValueTheLabelShows([Values] Row row)
+    {
+        yield return OpenSettings(row);
+        yield return Press(TrackPosition(1));
+        (string shown, float expected) = row switch
+        {
+            Row.JoystickSpeed => ("20", 20f),
+            Row.SpawnRate => ("5 s", 5f),
+            _ => ("3", 3f)
+        };
+        Assert.AreEqual(shown, label.text, "The press did not move the slider");
+
+        SendToAll("OnApplicationFocus", false);
+
+        GameSettings saved = SavedSettings();
+        float actual = row switch
+        {
+            Row.JoystickSpeed => saved.JoystickSpeed,
+            Row.SpawnRate => saved.SpawnRate,
+            _ => saved.WorldScale
+        };
+        Assert.AreEqual(expected, actual, 1e-5f, row + " in the settings file after the focus loss");
+        Assert.AreEqual(1, saves, "Saves after the focus loss");
+    }
+
+    [UnityTest]
+    public IEnumerator KeyStepAfterOnlyTheFocusWasLost_WithNoRelease_WritesOnce([Values] Row row)
+    {
+        yield return OpenSettings(row);
+        yield return Press(HandlePosition());
+        SendToAll("OnApplicationFocus", false);
+        SendToAll("OnApplicationFocus", true);
+        Assert.AreEqual(0, saves, "Saves before the key step");
+
+        StepRight();
+
+        Assert.AreEqual(1, saves, "Saves after the key step");
+    }
+
     // A pause can come with no focus loss before it
     [UnityTest]
     public IEnumerator PausingTheAppDuringAPress_WritesOnce()
@@ -79,7 +120,7 @@ public class SettingsPressFocusLossTests : PlaySceneTest
         LeaveApp();
         ReturnToApp();
 
-        ExecuteEvents.Execute(slider.gameObject, new AxisEventData(EventSystem.current) { moveDir = MoveDirection.Right }, ExecuteEvents.moveHandler);
+        StepRight();
 
         Assert.AreEqual(1, saves, "Saves after the key step");
     }
@@ -190,6 +231,9 @@ public class SettingsPressFocusLossTests : PlaySceneTest
         Assert.AreEqual(slider.gameObject, EventSystem.current.currentSelectedGameObject, "The slider did not get the press");
         Assert.AreEqual(0, saves, "Saves during the press");
     }
+
+    private void StepRight() =>
+        ExecuteEvents.Execute(slider.gameObject, new AxisEventData(EventSystem.current) { moveDir = MoveDirection.Right }, ExecuteEvents.moveHandler);
 
     // What Unity sends when the app goes to the background
     private static void LeaveApp()

@@ -729,7 +729,7 @@ GameObject:
   m_Component:
   - component: {fileID: 130837899}
   m_Layer: 5
-  m_Name: Spawn Rate
+  m_Name: Spawn Interval
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6310,8 +6310,8 @@ MonoBehaviour:
   joystickType: {fileID: 1388420184}
   joystickSpeedSlider: {fileID: 231281963}
   _joystickSpeed: {fileID: 1412532126}
-  spawnRateSlider: {fileID: 1756197842}
-  _spawnRate: {fileID: 2123886046}
+  spawnIntervalSlider: {fileID: 1756197842}
+  _spawnInterval: {fileID: 2123886046}
   worldScaleSlider: {fileID: 204145883}
   _worldScale: {fileID: 1925219416}
 --- !u!1 &1306047965
@@ -8096,7 +8096,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1290329617}
         m_TargetAssemblyTypeName: SettingsMenu, Assembly-CSharp
-        m_MethodName: SetSpawnRate
+        m_MethodName: SetSpawnInterval
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

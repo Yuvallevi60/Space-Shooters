@@ -10,7 +10,7 @@ public class SpawnIntervalTimingTests : PlaySceneTest
     [UnityTest]
     public IEnumerator SettingAt3_AnEnemyComesEvery3Seconds()
     {
-        WriteSave("gameSettings.json", JsonUtility.ToJson(new GameSettings { SpawnRate = 3 }));
+        WriteSave("gameSettings.json", JsonUtility.ToJson(new GameSettings { SpawnInterval = 3 }));
         CreateManagers();
         yield return StartGame();
         Time.timeScale = 3;

@@ -23,7 +23,7 @@ public class UnreadableSaveInPlaySceneTests : PlaySceneTest
     {
         var upgrades = new PlayerStats();
         upgrades.UpgradeStat("Strength", 2);
-        WriteSave(Files[0], JsonUtility.ToJson(new GameSettings { SpawnRate = 2.5f }));
+        WriteSave(Files[0], JsonUtility.ToJson(new GameSettings { SpawnInterval = 2.5f }));
         WriteSave(Files[1], JsonUtility.ToJson(new Progress { gameStats = { TotalCoins = 500, RecordScore = 90 }, playerStats = upgrades }));
         string[] old = Array.ConvertAll(Files, TextOf);
 
@@ -45,6 +45,6 @@ public class UnreadableSaveInPlaySceneTests : PlaySceneTest
         CreateManagers(); // the next launch
         Assert.AreEqual(500f, GameManager.Instance.gameStats.TotalCoins);
         Assert.AreEqual(3f, GameManager.Instance.playerStats.GetStatValue("Strength"));
-        Assert.AreEqual(2.5f, GameManager.Instance.gameSettings.SpawnRate);
+        Assert.AreEqual(2.5f, GameManager.Instance.gameSettings.SpawnInterval);
     }
 }

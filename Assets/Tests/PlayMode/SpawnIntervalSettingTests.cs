@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 // The enemy spawn setting changes the game in the direction that its label on the Settings page promises
 [Category("settings")]
-public class SpawnRateSettingTests : PlaySceneTest
+public class SpawnIntervalSettingTests : PlaySceneTest
 {
     private string label;
     private float secondsBetweenEnemies;
@@ -44,7 +44,7 @@ public class SpawnRateSettingTests : PlaySceneTest
         Object.FindFirstObjectByType<MenuHandler>().ShowMenu((int)MenuHandler.MenuState.Settings);
         yield return null;
         yield return null;
-        Transform row = GameObject.Find("Settings Menu").transform.Find("Fields/Spawn Rate");
+        Transform row = GameObject.Find("Settings Menu").transform.Find("Fields/Spawn Interval");
         label = row.Find("Name Text").GetComponent<TMP_Text>().text;
         row.Find("Slider").GetComponent<Slider>().normalizedValue = along;
 

@@ -14,7 +14,7 @@ using UnityEngine.UI;
 [Category("settings")][Category("saves")]
 public class SettingsPressFocusLossTests : PlaySceneTest
 {
-    public enum Row { JoystickSpeed, SpawnRate, WorldScale }
+    public enum Row { JoystickSpeed, SpawnInterval, WorldScale }
 
     private int saves;
     private Slider slider;
@@ -35,15 +35,15 @@ public class SettingsPressFocusLossTests : PlaySceneTest
     }
 
     [UnityTest]
-    public IEnumerator LeavingTheAppDuringAPress_KeepsTheSpawnRate()
+    public IEnumerator LeavingTheAppDuringAPress_KeepsTheSpawnInterval()
     {
-        yield return OpenSettings(Row.SpawnRate);
+        yield return OpenSettings(Row.SpawnInterval);
         yield return Press(TrackPosition(1));
         Assert.AreEqual("5 s", label.text, "The press did not move the slider");
 
         LeaveApp();
 
-        Assert.AreEqual(5f, SavedSettings().SpawnRate, 1e-5f, "Spawn rate in the settings file after leaving the app");
+        Assert.AreEqual(5f, SavedSettings().SpawnInterval, 1e-5f, "Spawn interval in the settings file after leaving the app");
     }
 
     [UnityTest]
@@ -67,7 +67,7 @@ public class SettingsPressFocusLossTests : PlaySceneTest
         (string shown, float expected) = row switch
         {
             Row.JoystickSpeed => ("20", 20f),
-            Row.SpawnRate => ("5 s", 5f),
+            Row.SpawnInterval => ("5 s", 5f),
             _ => ("3", 3f)
         };
         Assert.AreEqual(shown, label.text, "The press did not move the slider");
@@ -78,7 +78,7 @@ public class SettingsPressFocusLossTests : PlaySceneTest
         float actual = row switch
         {
             Row.JoystickSpeed => saved.JoystickSpeed,
-            Row.SpawnRate => saved.SpawnRate,
+            Row.SpawnInterval => saved.SpawnInterval,
             _ => saved.WorldScale
         };
         Assert.AreEqual(expected, actual, 1e-5f, row + " in the settings file after the focus loss");
@@ -192,7 +192,7 @@ public class SettingsPressFocusLossTests : PlaySceneTest
 
     private IEnumerator OpenSettings(Row row)
     {
-        WriteSave("gameSettings.json", "{\"joystickType\":0,\"JoystickSpeed\":12.0,\"SpawnRate\":2.5,\"WorldScale\":2.0}");
+        WriteSave("gameSettings.json", "{\"joystickType\":0,\"JoystickSpeed\":12.0,\"SpawnInterval\":2.5,\"WorldScale\":2.0}");
         CreateManagers();
         saves = 0;
         Func<GameSettings, bool> save = GameManager.Instance.saveGameSettings;
@@ -209,7 +209,7 @@ public class SettingsPressFocusLossTests : PlaySceneTest
         (string name, string labelName) = row switch
         {
             Row.JoystickSpeed => ("Joystick Speed", "Value Text"),
-            Row.SpawnRate => ("Spawn Rate", "Value Name"),
+            Row.SpawnInterval => ("Spawn Interval", "Value Name"),
             _ => ("World Scale", "Value Text")
         };
         Transform field = GameObject.Find("Settings Menu").transform.Find("Fields/" + name);

@@ -76,12 +76,12 @@ public class MenuScreenRatioTests : PlaySceneTest
     {
         yield return OpenSettingsAt(ratio);
 
-        Slider slider = Child("Fields/Spawn Rate/Slider").GetComponent<Slider>();
+        Slider slider = Child("Fields/Spawn Interval/Slider").GetComponent<Slider>();
         slider.value = 4.8f;
         Canvas.ForceUpdateCanvases();
 
-        Rect name = TextArea(Child("Fields/Spawn Rate/Name Text").GetComponent<TMP_Text>());
-        Rect value = TextArea(Child("Fields/Spawn Rate/Value Name").GetComponent<TMP_Text>());
+        Rect name = TextArea(Child("Fields/Spawn Interval/Name Text").GetComponent<TMP_Text>());
+        Rect value = TextArea(Child("Fields/Spawn Interval/Value Name").GetComponent<TMP_Text>());
         // The handle reaches past the track at its ends
         slider.value = slider.minValue;
         Canvas.ForceUpdateCanvases();
@@ -121,7 +121,7 @@ public class MenuScreenRatioTests : PlaySceneTest
         ("Headline", TextArea(Child("Headline").GetComponent<TMP_Text>())),
         ("Joystick Type", RowArea("Joystick Type")),
         ("Joystick Speed", RowArea("Joystick Speed")),
-        ("Spawn Rate", RowArea("Spawn Rate")),
+        ("Spawn Interval", RowArea("Spawn Interval")),
         ("World Scale", RowArea("World Scale")),
         ("Default Button", Area(Child("Default Button")))
     };

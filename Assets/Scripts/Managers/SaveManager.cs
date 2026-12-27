@@ -46,7 +46,8 @@ public class SaveManager : MonoBehaviour
     public void SaveProgress(Progress progress) => Save(progress, ProgressFile);
     public Progress LoadProgress() => Load<Progress>(ProgressFile);
 
-    public void SaveGameSettings(GameSettings gameSettings) => Save(gameSettings, GameSettingsFile);
+    // Returns false only when the write failed
+    public bool SaveGameSettings(GameSettings gameSettings) => Save(gameSettings, GameSettingsFile);
     public GameSettings LoadGameSettings() => Load<GameSettings>(GameSettingsFile);
 
     // For a reset the player asked for: call before saving the defaults, so they replace
@@ -56,27 +57,29 @@ public class SaveManager : MonoBehaviour
 
     private static string PathOf(string fileName) => Path.Combine(SaveFolder, fileName);
 
-    private void Save<T>(T data, string fileName)
+    // A skipped save is not a failed one: it protects the unread file, and trying again would not write it
+    private bool Save<T>(T data, string fileName)
     {
         string path = PathOf(fileName);
-        if (!unreadPaths.Contains(path))
-            SaveFile(data, path);
+        return unreadPaths.Contains(path) || SaveFile(data, path);
     }
 
     private T Load<T>(string fileName) where T : new() => LoadFile<T>(PathOf(fileName));
 
     // Static and path-based so EditMode tests can use a temp folder instead of the real saves.
-    // A failed save never interrupts the game: it logs one error, the caller keeps the data in
-    // memory, and the next successful save writes it.
-    public static void SaveFile<T>(T data, string path)
+    // A failed save never interrupts the game: it logs one error and returns false, the caller keeps
+    // the data in memory, and the next successful save writes it.
+    public static bool SaveFile<T>(T data, string path)
     {
         try
         {
             WriteFile(data, path);
+            return true;
         }
         catch (Exception e)
         {
             Debug.LogError($"SaveManager: could not save '{Path.GetFileName(path)}' ({e.Message}). The data is kept in memory until the next save.");
+            return false;
         }
     }
 

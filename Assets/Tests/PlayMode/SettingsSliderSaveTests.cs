@@ -137,11 +137,11 @@ public class SettingsSliderSaveTests : PlaySceneTest
         WriteSave("gameSettings.json", "{\"joystickType\":0,\"JoystickSpeed\":12.0,\"SpawnRate\":2.5,\"WorldScale\":2.0}");
         CreateManagers();
         saves = 0;
-        Action<GameSettings> save = GameManager.Instance.saveGameSettings;
+        Func<GameSettings, bool> save = GameManager.Instance.saveGameSettings;
         GameManager.Instance.saveGameSettings = settings =>
         {
             saves++;
-            save(settings);
+            return save(settings);
         };
         yield return LoadMainMenu();
         yield return ShowSettings();

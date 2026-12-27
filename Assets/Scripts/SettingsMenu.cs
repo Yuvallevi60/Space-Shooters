@@ -20,7 +20,7 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private Slider worldScaleSlider;
     [SerializeField] private TextMeshProUGUI _worldScale;
 
-    // The settings as last saved, to tell whether anything changed since
+    // The settings as last passed to a save, to tell whether anything changed since
     private string savedSettings;
 
     // True while a change made by a held slider waits for its release
@@ -62,10 +62,11 @@ public class SettingsMenu : MonoBehaviour
     }
 
     // The page can close during a drag (Android Back), and then the slider gets no release.
+    // Closing it is also the last chance on this page to write settings whose save failed.
     // GameManager is already gone when Play Mode or a test ends with the page open.
     private void OnDisable()
     {
-        if (savePending && GameManager.Instance != null)
+        if (GameManager.Instance != null && (savePending || GameManager.Instance.SettingsSaveFailed))
             SaveIfChanged();
     }
 
@@ -112,7 +113,7 @@ public class SettingsMenu : MonoBehaviour
     {
         savePending = false;
         string settings = CurrentSettings();
-        if (settings == savedSettings)
+        if (settings == savedSettings && !GameManager.Instance.SettingsSaveFailed)
             return;
 
         savedSettings = settings;

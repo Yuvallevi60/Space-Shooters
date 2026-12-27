@@ -18,7 +18,11 @@ public class SettingsSaveRetryTests : PlaySceneTest
     private Slider slider;
 
     [TearDown]
-    public void LogErrorsFailTestsAgain() => LogAssert.ignoreFailingMessages = false;
+    public void RestoreLogChecksAndReads()
+    {
+        LogAssert.ignoreFailingMessages = false;
+        SaveManager.readFile = File.ReadAllText;
+    }
 
     [UnityTest]
     public IEnumerator SameValueChosenAgainAfterAFailedSave_ReachesTheDisk()
@@ -92,6 +96,22 @@ public class SettingsSaveRetryTests : PlaySceneTest
         Assert.IsFalse(File.Exists(SettingsPath), "The release on the same value saved");
         CloseSettings();
         Assert.IsFalse(File.Exists(SettingsPath), "Closing Settings saved");
+    }
+
+    // The save is skipped to protect a file that could not be read at startup; there is nothing to retry
+    [UnityTest]
+    public IEnumerator SaveSkippedForAnUnreadFile_IsNotAFailedSave()
+    {
+        SaveManager.readFile = path => throw new IOException("read refused");
+        LogAssert.ignoreFailingMessages = true;
+        yield return OpenSettingsAtStartSpeed();
+        SaveManager.readFile = File.ReadAllText;
+        LogAssert.ignoreFailingMessages = false;
+
+        ChooseSpeed();
+
+        Assert.AreEqual(StartSpeed, SpeedOnDisk(), "The save was meant to be skipped");
+        Assert.IsFalse(GameManager.Instance.SettingsSaveFailed, "The skipped save counts as a failed one");
     }
 
     private IEnumerator OpenSettingsAtStartSpeed()

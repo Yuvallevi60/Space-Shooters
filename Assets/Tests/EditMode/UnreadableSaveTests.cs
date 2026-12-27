@@ -104,7 +104,7 @@ public class UnreadableSaveTests
         var upgrades = new PlayerStats();
         upgrades.UpgradeStat("Strength", 2);
         File.WriteAllText(PathOf(ProgressFile), JsonUtility.ToJson(new Progress { gameStats = { TotalCoins = 500, RecordScore = 90 }, playerStats = upgrades }));
-        File.WriteAllText(PathOf(SettingsFile), JsonUtility.ToJson(new GameSettings { SpawnRate = 2.5f }));
+        File.WriteAllText(PathOf(SettingsFile), JsonUtility.ToJson(new GameSettings { SpawnInterval = 2.5f }));
     }
 
     // As in GameManager.Awake, while the named files (in its load order) cannot be read
@@ -235,9 +235,9 @@ public class UnreadableSaveTests
         gameManager.ResetGameSettings();
 
         Assert.AreEqual(JsonUtility.ToJson(new GameSettings()), TextOf(SettingsFile));
-        gameManager.gameSettings.SpawnRate = 4;
+        gameManager.gameSettings.SpawnInterval = 4;
         SaveAll();
-        Assert.AreEqual(4f, Saved<GameSettings>(SettingsFile).SpawnRate);
+        Assert.AreEqual(4f, Saved<GameSettings>(SettingsFile).SpawnInterval);
         Assert.AreEqual(oldProgress, TextOf(ProgressFile), "A settings reset does not give up the progress");
     }
 
@@ -250,10 +250,10 @@ public class UnreadableSaveTests
         string oldProgress = TextOf(ProgressFile);
 
         gameManager.playerStats.UpgradeStat("Strength", 1);
-        gameManager.gameSettings.SpawnRate = 4;
+        gameManager.gameSettings.SpawnInterval = 4;
         SaveAll();
         Assert.AreEqual(oldProgress, TextOf(ProgressFile), "The progress is still unread");
-        Assert.AreEqual(4f, Saved<GameSettings>(SettingsFile).SpawnRate);
+        Assert.AreEqual(4f, Saved<GameSettings>(SettingsFile).SpawnInterval);
 
         LoadAll(typeof(IOException));
         gameManager.gameStats.TotalCoins = 501;

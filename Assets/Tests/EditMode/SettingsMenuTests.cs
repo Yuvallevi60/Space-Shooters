@@ -15,10 +15,10 @@ public class SettingsMenuTests
     private SettingsMenu menu;
     private TMP_Dropdown joystickType;
     private Slider joystickSpeed;
-    private Slider spawnRate;
+    private Slider spawnInterval;
     private Slider worldScale;
     private TextMeshProUGUI joystickSpeedLabel;
-    private TextMeshProUGUI spawnRateLabel;
+    private TextMeshProUGUI spawnIntervalLabel;
     private TextMeshProUGUI worldScaleLabel;
     private List<GameSettings> saves;
 
@@ -33,7 +33,7 @@ public class SettingsMenuTests
         {
             joystickType = JoystickType.Floating,
             JoystickSpeed = 12,
-            SpawnRate = 2.5f,
+            SpawnInterval = 2.5f,
             WorldScale = 2
         };
         saves = new List<GameSettings>();
@@ -51,24 +51,24 @@ public class SettingsMenuTests
             new TMP_Dropdown.OptionData("Dynamic")
         };
         joystickSpeed = AddSlider("JoystickSpeed", true);
-        spawnRate = AddSlider("SpawnRate", false);
+        spawnInterval = AddSlider("SpawnInterval", false);
         worldScale = AddSlider("WorldScale", true);
         joystickSpeedLabel = AddChild<TextMeshProUGUI>("JoystickSpeedLabel");
-        spawnRateLabel = AddChild<TextMeshProUGUI>("SpawnRateLabel");
+        spawnIntervalLabel = AddChild<TextMeshProUGUI>("SpawnIntervalLabel");
         worldScaleLabel = AddChild<TextMeshProUGUI>("WorldScaleLabel");
 
         SetField("joystickType", joystickType);
         SetField("joystickSpeedSlider", joystickSpeed);
         SetField("_joystickSpeed", joystickSpeedLabel);
-        SetField("spawnRateSlider", spawnRate);
-        SetField("_spawnRate", spawnRateLabel);
+        SetField("spawnIntervalSlider", spawnInterval);
+        SetField("_spawnInterval", spawnIntervalLabel);
         SetField("worldScaleSlider", worldScale);
         SetField("_worldScale", worldScaleLabel);
 
         // The handlers MainMenu.unity wires on the controls
         joystickType.onValueChanged.AddListener(menu.SetJoystickType);
         joystickSpeed.onValueChanged.AddListener(menu.SetJoystickSpeed);
-        spawnRate.onValueChanged.AddListener(menu.SetSpawnRate);
+        spawnInterval.onValueChanged.AddListener(menu.SetSpawnInterval);
         worldScale.onValueChanged.AddListener(menu.SetWorldScale);
     }
 
@@ -83,7 +83,7 @@ public class SettingsMenuTests
     {
         joystickType = s.joystickType,
         JoystickSpeed = s.JoystickSpeed,
-        SpawnRate = s.SpawnRate,
+        SpawnInterval = s.SpawnInterval,
         WorldScale = s.WorldScale
     };
 
@@ -120,8 +120,8 @@ public class SettingsMenuTests
         Assert.AreEqual(type == JoystickType.Floating ? 0 : 1, joystickType.value);
         Assert.AreEqual(speed, joystickSpeed.value, 1e-5f);
         Assert.AreEqual(speed.ToString(), joystickSpeedLabel.text);
-        Assert.AreEqual(spawn, spawnRate.value, 1e-5f);
-        Assert.AreEqual($"{spawn} s", spawnRateLabel.text);
+        Assert.AreEqual(spawn, spawnInterval.value, 1e-5f);
+        Assert.AreEqual($"{spawn} s", spawnIntervalLabel.text);
         Assert.AreEqual(scale, worldScale.value, 1e-5f);
         Assert.AreEqual(scale.ToString(), worldScaleLabel.text);
     }
@@ -134,7 +134,7 @@ public class SettingsMenuTests
         Assert.AreEqual(0, saves.Count);
         AssertControlsShow(JoystickType.Floating, 12, 2.5f, 2);
         Assert.AreEqual(12, gameManager.gameSettings.JoystickSpeed);
-        Assert.AreEqual(2.5f, gameManager.gameSettings.SpawnRate);
+        Assert.AreEqual(2.5f, gameManager.gameSettings.SpawnInterval);
         Assert.AreEqual(2, gameManager.gameSettings.WorldScale);
     }
 
@@ -149,7 +149,7 @@ public class SettingsMenuTests
         Assert.AreEqual(1, saves.Count);
         Assert.AreEqual(JoystickType.Dynamic, saves[0].joystickType);
         Assert.AreEqual(8, saves[0].JoystickSpeed);
-        Assert.AreEqual(3, saves[0].SpawnRate);
+        Assert.AreEqual(3, saves[0].SpawnInterval);
         Assert.AreEqual(1, saves[0].WorldScale);
         AssertControlsShow(JoystickType.Dynamic, 8, 3, 1);
     }
@@ -180,17 +180,17 @@ public class SettingsMenuTests
     }
 
     [Test]
-    public void ChangeSpawnRate_WritesOneSave_RoundedToATenth()
+    public void ChangeSpawnInterval_WritesOneSave_RoundedToATenth()
     {
         Open();
         saves.Clear();
 
-        spawnRate.value = 2.34f;
+        spawnInterval.value = 2.34f;
 
         Assert.AreEqual(1, saves.Count);
-        Assert.AreEqual(2.3f, saves[0].SpawnRate, 1e-5f);
-        Assert.AreEqual(2.3f, spawnRate.value, 1e-5f);
-        Assert.AreEqual($"{2.3f} s", spawnRateLabel.text);
+        Assert.AreEqual(2.3f, saves[0].SpawnInterval, 1e-5f);
+        Assert.AreEqual(2.3f, spawnInterval.value, 1e-5f);
+        Assert.AreEqual($"{2.3f} s", spawnIntervalLabel.text);
     }
 
     [Test]
@@ -214,7 +214,7 @@ public class SettingsMenuTests
         {
             joystickType = JoystickType.Floating,
             JoystickSpeed = 25,
-            SpawnRate = 2.37f,
+            SpawnInterval = 2.37f,
             WorldScale = 5
         };
         gameManager.gameSettings.Repair();
@@ -224,7 +224,7 @@ public class SettingsMenuTests
         Assert.AreEqual(0, saves.Count);
         AssertControlsShow(JoystickType.Floating, 20, 2.4f, 3);
         Assert.AreEqual(joystickSpeed.value, gameManager.gameSettings.JoystickSpeed);
-        Assert.AreEqual(spawnRate.value, gameManager.gameSettings.SpawnRate);
+        Assert.AreEqual(spawnInterval.value, gameManager.gameSettings.SpawnInterval);
         Assert.AreEqual(worldScale.value, gameManager.gameSettings.WorldScale);
     }
 
@@ -235,8 +235,8 @@ public class SettingsMenuTests
 
         Assert.AreEqual(GameSettings.JoystickSpeedMin, joystickSpeed.minValue);
         Assert.AreEqual(GameSettings.JoystickSpeedMax, joystickSpeed.maxValue);
-        Assert.AreEqual(GameSettings.SpawnRateMin, spawnRate.minValue);
-        Assert.AreEqual(GameSettings.SpawnRateMax, spawnRate.maxValue);
+        Assert.AreEqual(GameSettings.SpawnIntervalMin, spawnInterval.minValue);
+        Assert.AreEqual(GameSettings.SpawnIntervalMax, spawnInterval.maxValue);
         Assert.AreEqual(GameSettings.WorldScaleMin, worldScale.minValue);
         Assert.AreEqual(GameSettings.WorldScaleMax, worldScale.maxValue);
     }

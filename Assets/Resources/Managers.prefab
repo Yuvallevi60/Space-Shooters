@@ -115,7 +115,7 @@ MonoBehaviour:
   gameSettings:
     joystickType: 2
     JoystickSpeed: 8
-    SpawnRate: 3
+    SpawnInterval: 3
     WorldScale: 1
   gameStats:
     GamesPlayed: 0

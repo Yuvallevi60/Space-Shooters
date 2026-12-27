@@ -262,6 +262,23 @@ public class SaveRepairTests
         Assert.AreEqual(want.WorldScale, loaded.WorldScale, 1e-5f);
     }
 
+    // The spawn interval was saved under another name before #145, and an old file is not converted.
+    // The old name is in two parts so that a search for it finds only code that still uses it.
+    [Test]
+    [Category("settings")][Category("saves")]
+    public void GameSettings_FileWithTheOldIntervalName_GetsTheDefaultAndKeepsTheOthers()
+    {
+        string path = WriteRaw("gameSettings.json", "{\"joystickType\":1,\"JoystickSpeed\":12.0,\"Spawn" + "Rate\":2.5,\"WorldScale\":2.0}");
+
+        GameSettings loaded = SaveManager.LoadFile<GameSettings>(path);
+
+        LogAssert.NoUnexpectedReceived();
+        Assert.AreEqual(3f, loaded.SpawnRate);
+        Assert.AreEqual(JoystickType.Floating, loaded.joystickType);
+        Assert.AreEqual(12f, loaded.JoystickSpeed);
+        Assert.AreEqual(2f, loaded.WorldScale);
+    }
+
     [Test]
     [Category("settings")][Category("saves")]
     public void GameSettings_SpawnRateNotOnATenth_IsRoundedWithOneWarning()

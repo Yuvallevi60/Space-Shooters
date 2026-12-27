@@ -30,7 +30,7 @@ public class SettingsSliderSaveTests : PlaySceneTest
         foreach ((float along, float value) in Stops())
         {
             Drag(finger, TrackPosition(along));
-            Assert.AreEqual(value.ToString(), label.text, "Label during the drag");
+            Assert.AreEqual(Shown(value), label.text, "Label during the drag");
             Assert.AreEqual(0, saves, $"Saves during the drag, at {value}");
         }
         Release(finger);
@@ -44,7 +44,7 @@ public class SettingsSliderSaveTests : PlaySceneTest
         yield return OpenSettings(row);
 
         PointerEventData finger = Press(TrackPosition(1));
-        Assert.AreEqual(LastStop().ToString(), label.text, "Label on the press");
+        Assert.AreEqual(Shown(LastStop()), label.text, "Label on the press");
         Assert.AreEqual(0, saves, "Saves before the release");
         Release(finger);
 
@@ -176,6 +176,9 @@ public class SettingsSliderSaveTests : PlaySceneTest
     };
 
     private float LastStop() => Stops()[2].value;
+
+    // The spawn row shows its value with the unit, seconds
+    private string Shown(float value) => row == Row.SpawnRate ? $"{value} s" : value.ToString();
 
     private void AssertSavedOnce(float value)
     {

@@ -74,13 +74,16 @@ public class SettingsMenu : MonoBehaviour
         _joystickSpeed.text = joystickSpeedSlider.value.ToString();
 
         spawnRateSlider.SetValueWithoutNotify(GameManager.Instance.gameSettings.SpawnRate);
-        _spawnRate.text = spawnRateSlider.value.ToString();
+        ShowSpawnInterval();
 
         worldScaleSlider.SetValueWithoutNotify(GameManager.Instance.gameSettings.WorldScale);
         _worldScale.text = worldScaleSlider.value.ToString();
 
         savedSettings = CurrentSettings();
     }
+
+    // SpawnRate is the number of seconds between two enemies, so the page shows it with its unit
+    private void ShowSpawnInterval() => _spawnRate.text = $"{spawnRateSlider.value} s";
 
     private static string CurrentSettings() => JsonUtility.ToJson(GameManager.Instance.gameSettings);
 
@@ -126,7 +129,7 @@ public class SettingsMenu : MonoBehaviour
     {
         spawnRateSlider.SetValueWithoutNotify(GameSettings.RoundSpawnRate(spawnRate)); // round it to the closest 0.1, without calling this handler again
         GameManager.Instance.gameSettings.SpawnRate = spawnRateSlider.value;
-        _spawnRate.text = spawnRateSlider.value.ToString();
+        ShowSpawnInterval();
         SaveUnlessHeld(spawnRateSlider);
     }
 

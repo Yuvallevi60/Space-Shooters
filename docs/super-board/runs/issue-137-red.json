@@ -1,0 +1,20 @@
+{
+  "issue": 137,
+  "red": [
+    {
+      "commit": "4623ea25be8e4015be08f9627b04ca9c7a887522",
+      "recordedAt": "2026-12-27T15:26:17+00:00",
+      "factory": "0.22.2",
+      "tests": [
+        {
+          "fullName": "SpawnRateSettingTests.HigherValue_ChangesTheEnemiesAsTheLabelSays",
+          "message": "Seconds between enemies under the label 'Spawn Rate:', at a low and at the highest value\r\n  Expected: less than 1.11383808f\r\n  But was:  4.78155184f"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/PlayMode/SpawnRateSettingTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

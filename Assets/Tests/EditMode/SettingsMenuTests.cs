@@ -117,7 +117,7 @@ public class SettingsMenuTests
         Assert.AreEqual(speed, joystickSpeed.value, 1e-5f);
         Assert.AreEqual(speed.ToString(), joystickSpeedLabel.text);
         Assert.AreEqual(spawn, spawnRate.value, 1e-5f);
-        Assert.AreEqual(spawn.ToString(), spawnRateLabel.text);
+        Assert.AreEqual($"{spawn} s", spawnRateLabel.text);
         Assert.AreEqual(scale, worldScale.value, 1e-5f);
         Assert.AreEqual(scale.ToString(), worldScaleLabel.text);
     }
@@ -186,7 +186,7 @@ public class SettingsMenuTests
         Assert.AreEqual(1, saves.Count);
         Assert.AreEqual(2.3f, saves[0].SpawnRate, 1e-5f);
         Assert.AreEqual(2.3f, spawnRate.value, 1e-5f);
-        Assert.AreEqual(2.3f.ToString(), spawnRateLabel.text);
+        Assert.AreEqual($"{2.3f} s", spawnRateLabel.text);
     }
 
     [Test]

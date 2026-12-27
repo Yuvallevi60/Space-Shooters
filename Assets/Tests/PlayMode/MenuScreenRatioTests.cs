@@ -70,6 +70,27 @@ public class MenuScreenRatioTests : PlaySceneTest
         }
     }
 
+    // The longest label of the column and a value with a decimal point, so the widest the row gets
+    [UnityTest]
+    public IEnumerator SpawnRow_LabelValueAndSliderDoNotTouch([Values] Ratio ratio)
+    {
+        yield return OpenSettingsAt(ratio);
+
+        Slider slider = Child("Fields/Spawn Rate/Slider").GetComponent<Slider>();
+        slider.value = 4.8f;
+        Canvas.ForceUpdateCanvases();
+
+        Rect name = TextArea(Child("Fields/Spawn Rate/Name Text").GetComponent<TMP_Text>());
+        Rect value = TextArea(Child("Fields/Spawn Rate/Value Name").GetComponent<TMP_Text>());
+        // The handle reaches past the track at its ends
+        slider.value = slider.minValue;
+        Canvas.ForceUpdateCanvases();
+        Rect handle = Area(slider.handleRect);
+
+        Assert.Greater(value.xMin - name.xMax, 4, "Space between the label and the value");
+        Assert.Greater(handle.xMin - value.xMax, 4, "Space between the value and the slider");
+    }
+
     private IEnumerator OpenSettingsAt(Ratio ratio)
     {
         CreateManagers();

@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -9,7 +8,7 @@ using UnityEngine.TestTools;
 using UnityEngine.UI;
 
 // A setting whose save failed must reach the disk when the player chooses it again and saving works.
-// The test sends the pointer events that Unity's input module sends, to a slider of the real MainMenu.
+// The tests send the pointer events that Unity's input module sends, to a slider of the real MainMenu.
 [Category("settings")][Category("saves")]
 public class SettingsSaveRetryTests : PlaySceneTest
 {
@@ -18,46 +17,135 @@ public class SettingsSaveRetryTests : PlaySceneTest
 
     private Slider slider;
 
+    [TearDown]
+    public void LogErrorsFailTestsAgain() => LogAssert.ignoreFailingMessages = false;
+
     [UnityTest]
     public IEnumerator SameValueChosenAgainAfterAFailedSave_ReachesTheDisk()
     {
-        WriteSave("gameSettings.json", "{\"joystickType\":0,\"JoystickSpeed\":12.0,\"SpawnRate\":2.5,\"WorldScale\":2.0}");
-        CreateManagers();
-        yield return LoadMainMenu();
-        Object.FindFirstObjectByType<MenuHandler>().ShowMenu((int)MenuHandler.MenuState.Settings);
-        yield return null;
-        yield return null;
-        slider = GameObject.Find("Settings Menu").transform.Find("Fields/Joystick Speed/Slider").GetComponent<Slider>();
-
-        // A folder with the name of the temp file makes the write fail, as a full storage does
-        string blocker = Path.Combine(SaveManager.SaveFolder, "gameSettings.json.tmp");
-        Directory.CreateDirectory(blocker);
-        LogAssert.Expect(LogType.Error, new Regex("could not save 'gameSettings.json'"));
-        PointerEventData finger = Press(HandlePosition());
-        Drag(finger, TrackPosition(1));
-        Release(finger);
-        Assert.AreEqual(ChosenSpeed, slider.value, "The drag did not reach the end of the slider");
+        yield return OpenSettingsAtStartSpeed();
+        BlockSaves();
+        ChooseSpeed();
         Assert.AreEqual(StartSpeed, SpeedOnDisk(), "The save was meant to fail");
 
         // Saving works again
-        Directory.Delete(blocker);
-        finger = Press(HandlePosition());
-        Drag(finger, TrackPosition(0.5f));
-        Assert.AreNotEqual(ChosenSpeed, slider.value, "The drag did not move the slider away");
-        Drag(finger, TrackPosition(1));
-        Release(finger);
-        Assert.AreEqual(ChosenSpeed, slider.value, "The drag did not come back to the end");
+        UnblockSaves();
+        ChooseSpeed();
 
         // Close Settings, so a fix may also save there
-        GameManager.Instance.HandleEscape();
-        Assert.IsFalse(slider.isActiveAndEnabled, "Back did not close Settings");
+        CloseSettings();
         yield return null;
 
         Assert.AreEqual(ChosenSpeed, SpeedOnDisk(), "Joystick speed in the settings file, after saving worked again");
     }
 
+    [UnityTest]
+    public IEnumerator ClosingSettingsAfterAFailedSave_WritesTheChosenValue()
+    {
+        yield return OpenSettingsAtStartSpeed();
+        BlockSaves();
+        ChooseSpeed();
+        Assert.AreEqual(StartSpeed, SpeedOnDisk(), "The save was meant to fail");
+
+        UnblockSaves();
+        CloseSettings();
+
+        Assert.AreEqual(ChosenSpeed, SpeedOnDisk(), "Joystick speed in the settings file, after closing Settings");
+    }
+
+    // The new page shows the values in memory, so it cannot know by itself that they are not on the disk
+    [UnityTest]
+    public IEnumerator SameValueChosenAfterMainMenuLoadsAgain_ReachesTheDisk()
+    {
+        yield return OpenSettingsAtStartSpeed();
+        BlockSaves();
+        ChooseSpeed();
+        CloseSettings();
+        Assert.AreEqual(StartSpeed, SpeedOnDisk(), "The saves were meant to fail");
+
+        yield return LoadMainMenu();
+        UnblockSaves();
+        yield return ShowSettings();
+        Assert.AreEqual(ChosenSpeed, slider.value, "The new page does not show the value in memory");
+        Assert.AreEqual(StartSpeed, SpeedOnDisk(), "Opening Settings saved");
+        ChooseSpeed();
+
+        Assert.AreEqual(ChosenSpeed, SpeedOnDisk(), "Joystick speed in the settings file, after the release");
+    }
+
+    [UnityTest]
+    public IEnumerator SameValueAndClosingAfterASuccessfulSave_WriteNothing([Values] bool firstSaveFails)
+    {
+        yield return OpenSettingsAtStartSpeed();
+        if (firstSaveFails)
+        {
+            BlockSaves();
+            ChooseSpeed();
+            UnblockSaves();
+        }
+        ChooseSpeed();
+        Assert.AreEqual(ChosenSpeed, SpeedOnDisk(), "Setup: the last save must succeed");
+
+        // Any later write would bring the file back
+        File.Delete(SettingsPath);
+        ChooseSpeed();
+        Assert.IsFalse(File.Exists(SettingsPath), "The release on the same value saved");
+        CloseSettings();
+        Assert.IsFalse(File.Exists(SettingsPath), "Closing Settings saved");
+    }
+
+    private IEnumerator OpenSettingsAtStartSpeed()
+    {
+        WriteSave("gameSettings.json", "{\"joystickType\":0,\"JoystickSpeed\":12.0,\"SpawnRate\":2.5,\"WorldScale\":2.0}");
+        CreateManagers();
+        yield return LoadMainMenu();
+        yield return ShowSettings();
+    }
+
+    // Returns once the page has run its Start and its layout
+    private IEnumerator ShowSettings()
+    {
+        Object.FindFirstObjectByType<MenuHandler>().ShowMenu((int)MenuHandler.MenuState.Settings);
+        yield return null;
+        yield return null;
+        slider = GameObject.Find("Settings Menu").transform.Find("Fields/Joystick Speed/Slider").GetComponent<Slider>();
+    }
+
+    private static void CloseSettings()
+    {
+        GameManager.Instance.HandleEscape();
+        Assert.IsNull(GameObject.Find("Settings Menu"), "Back did not close Settings");
+    }
+
+    // Drags the slider away and to the end, then releases it
+    private void ChooseSpeed()
+    {
+        PointerEventData finger = Press(HandlePosition());
+        Drag(finger, TrackPosition(0.5f));
+        Assert.AreNotEqual(ChosenSpeed, slider.value, "The drag did not move the slider away");
+        Drag(finger, TrackPosition(1));
+        Release(finger);
+        Assert.AreEqual(ChosenSpeed, slider.value, "The drag did not reach the end of the slider");
+    }
+
+    private static string SettingsPath => Path.Combine(SaveManager.SaveFolder, "gameSettings.json");
+
+    // A folder with the name of the temp file makes the write fail, as a full storage does.
+    // How often a blocked save is tried, and so logged, is not what these tests check.
+    private static void BlockSaves()
+    {
+        Directory.CreateDirectory(SettingsPath + ".tmp");
+        LogAssert.ignoreFailingMessages = true;
+    }
+
+    private static void UnblockSaves()
+    {
+        Directory.Delete(SettingsPath + ".tmp");
+        LogAssert.ignoreFailingMessages = false;
+    }
+
     private static float SpeedOnDisk() =>
-        JsonUtility.FromJson<GameSettings>(File.ReadAllText(Path.Combine(SaveManager.SaveFolder, "gameSettings.json"))).JoystickSpeed;
+        JsonUtility.FromJson<GameSettings>(File.ReadAllText(SettingsPath)).JoystickSpeed;
 
     private Vector2 HandlePosition() => ScreenPosition(slider.handleRect, 0.5f);
 

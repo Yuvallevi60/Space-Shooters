@@ -116,6 +116,39 @@ public class SettingsPressFocusLossTests : PlaySceneTest
         Assert.AreEqual(1, saves, "Saves after the release");
     }
 
+    // Unity's input module may also release a drag after the focus loss, and that must not write again
+    [UnityTest]
+    public IEnumerator LeavingTheAppDuringADrag_KeepsTheValue_AndWritesOnce()
+    {
+        yield return OpenSettings(Row.JoystickSpeed);
+        yield return Press(HandlePosition());
+        finger.Touch(TouchPhase.Moved, TrackPosition(1));
+        yield return null;
+        Assert.AreEqual("20", label.text, "The drag did not move the slider");
+        Assert.AreEqual(0, saves, "Saves during the drag");
+
+        LeaveApp();
+
+        Assert.AreEqual(20f, SavedSettings().JoystickSpeed, 1e-5f, "Joystick speed in the settings file after leaving the app");
+        yield return null;
+        Assert.AreEqual(1, saves, "Saves after leaving the app");
+    }
+
+    [UnityTest]
+    public IEnumerator ReleaseAfterTheReturn_WritesNothingMore()
+    {
+        yield return OpenSettings(Row.JoystickSpeed);
+        yield return Press(TrackPosition(1));
+        LeaveApp();
+        ReturnToApp();
+        Assert.AreEqual(1, saves, "Saves after the return");
+
+        finger.Touch(TouchPhase.Ended, TrackPosition(1));
+        yield return null;
+
+        Assert.AreEqual(1, saves, "Saves after the release");
+    }
+
     private IEnumerator OpenSettings(Row row)
     {
         WriteSave("gameSettings.json", "{\"joystickType\":0,\"JoystickSpeed\":12.0,\"SpawnRate\":2.5,\"WorldScale\":2.0}");

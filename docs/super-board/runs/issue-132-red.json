@@ -1,0 +1,43 @@
+{
+  "issue": 132,
+  "red": [
+    {
+      "commit": "0f0b90204c4edc0dfbc9fd6fe1bb2b9da91f746c",
+      "recordedAt": "2026-12-28T16:13:24+00:00",
+      "factory": "0.22.3",
+      "tests": [
+        {
+          "fullName": "StatsScreenRatioTests.EveryLine_OfAPlayerWithManyGames_IsNotCutAtItsSides(R16x9)",
+          "message": "Lines cut at the side:\n'Enemies Killed: 46800' is drawn from -222.8 to 17.0, Fields shows -223.7 to 7.7\r\n  Expected: <empty>\r\n  But was:  < \"'Enemies Killed: 46800' is drawn from -222.8 to 17.0, Fields shows -223.7 to 7.7\" >"
+        },
+        {
+          "fullName": "StatsScreenRatioTests.EveryLine_OfAPlayerWithManyGames_IsNotCutAtItsSides(R4x3)",
+          "message": "Lines cut at the side:\n'Enemies Killed: 46800' is drawn from -222.8 to 17.0, Fields shows -223.7 to 7.7\r\n  Expected: <empty>\r\n  But was:  < \"'Enemies Killed: 46800' is drawn from -222.8 to 17.0, Fields shows -223.7 to 7.7\" >"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/PlayMode/StatsScreenRatioTests.cs"
+      ],
+      "otherFiles": []
+    },
+    {
+      "commit": "ee28b41a03995bb624dc4311448db70ef5682222",
+      "recordedAt": "2026-12-28T16:15:30+00:00",
+      "factory": "0.22.3",
+      "tests": [
+        {
+          "fullName": "StatsScreenRatioTests.EveryLine_WithSixDigits_IsNotCutAtItsSides(R16x9)",
+          "message": "Lines cut at the side:\n'Games Played: 999999' is drawn from -222.8 to 28.7, Fields shows -223.7 to 7.7\n'Enemies Killed: 999999' is drawn from -222.8 to 30.4, Fields shows -223.7 to 7.7\r\n  Expected: <empty>\r\n  But was:  < \"'Games Played: 999999' is drawn from -222.8 to 28.7, Fields shows -223.7 to 7.7\", \"'Enemies Killed: 999999' is drawn from -222.8 to 30.4, Fields shows -223.7 to 7.7\" >"
+        },
+        {
+          "fullName": "StatsScreenRatioTests.EveryLine_WithSixDigits_IsNotCutAtItsSides(R4x3)",
+          "message": "Lines cut at the side:\n'Games Played: 999999' is drawn from -222.8 to 28.7, Fields shows -223.7 to 7.7\n'Enemies Killed: 999999' is drawn from -222.8 to 30.4, Fields shows -223.7 to 7.7\r\n  Expected: <empty>\r\n  But was:  < \"'Games Played: 999999' is drawn from -222.8 to 28.7, Fields shows -223.7 to 7.7\", \"'Enemies Killed: 999999' is drawn from -222.8 to 30.4, Fields shows -223.7 to 7.7\" >"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/PlayMode/StatsScreenRatioTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

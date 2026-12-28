@@ -1,0 +1,60 @@
+## Break 1: Content back at x=1, mask left wide
+unity-verify: compile=ok
+  FAILED StatsScreenRatioTests.EveryLine_StartsAtTheSamePlace(R4x3): Left end of 'Games Played: 1250'
+  Expected: -222.80000305175781d +/- 1.0d
+  But was:  -114.760009765625d
+  FAILED StatsScreenRatioTests.EveryLine_StartsAtTheSamePlace(R16x9): Left end of 'Games Played: 1250'
+  Expected: -222.80000305175781d +/- 1.0d
+  But was:  -114.76000213623047d
+  FAILED StatsScreenRatioTests.EveryLine_StartsAtTheSamePlace(R20x9): Left end of 'Games Played: 1250'
+  Expected: -222.80000305175781d +/- 1.0d
+  But was:  -114.76000213623047d
+unity-verify: failed-test StatsScreenRatioTests.EveryLine_StartsAtTheSamePlace(R4x3)
+unity-verify: failed-test StatsScreenRatioTests.EveryLine_StartsAtTheSamePlace(R16x9)
+unity-verify: failed-test StatsScreenRatioTests.EveryLine_StartsAtTheSamePlace(R20x9)
+unity-verify: playmode=failed (3 failed, 6/9 passed)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=42 restarted=no
+## Break 2: mask narrower (SizeDelta x=-420)
+unity-verify: compile=ok
+  FAILED StatsScreenRatioTests.EveryLine_OfAPlayerWithManyGames_IsNotCutAtItsSides(R4x3): Lines cut at the side:
+'Games Played: 1250' is drawn from -222.8 to 1.9, Fields shows -100.0 to 100.0
+'Best Score: 21350' is drawn from -222.8 to -24.9, Fields shows -100.0 to 100.0
+'Total Coins: 86540' is drawn from -222.8 to -23.7, Fields shows -100.0 to 100.0
+'Spent Coins: 220' is drawn from -222
+  FAILED StatsScreenRatioTests.EveryLine_OfAPlayerWithManyGames_IsNotCutAtItsSides(R16x9): Lines cut at the side:
+'Games Played: 1250' is drawn from -222.8 to 1.9, Fields shows -100.0 to 100.0
+'Best Score: 21350' is drawn from -222.8 to -24.9, Fields shows -100.0 to 100.0
+'Total Coins: 86540' is drawn from -222.8 to -23.7, Fields shows -100.0 to 100.0
+'Spent Coins: 220' is drawn from -222
+  FAILED StatsScreenRatioTests.EveryLine_OfAPlayerWithManyGames_IsNotCutAtItsSides(R20x9): Lines cut at the side:
+'Games Played: 1250' is drawn from -222.8 to 1.9, Fields shows -200.0 to 200.0
+'Best Score: 21350' is drawn from -222.8 to -24.9, Fields shows -200.0 to 200.0
+'Total Coins: 86540' is drawn from -222.8 to -23.7, Fields shows -200.0 to 200.0
+'Spent Coins: 220' is drawn from -222
+  FAILED StatsScreenRatioTests.EveryLine_WithSixDigits_IsNotCutAtItsSides(R4x3): Lines cut at the side:
+'Games Played: 999999' is drawn from -222.8 to 28.7, Fields shows -100.0 to 100.0
+'Best Score: 999999' is drawn from -222.8 to -11.5, Fields shows -100.0 to 100.0
+'Total Coins: 999999' is drawn from -222.8 to -10.3, Fields shows -100.0 to 100.0
+'Spent Coins: 999999' is drawn f
+  FAILED StatsScreenRatioTests.EveryLine_WithSixDigits_IsNotCutAtItsSides(R16x9): Lines cut at the side:
+'Games Played: 999999' is drawn from -222.8 to 28.7, Fields shows -100.0 to 100.0
+'Best Score: 999999' is drawn from -222.8 to -11.5, Fields shows -100.0 to 100.0
+'Total Coins: 999999' is drawn from -222.8 to -10.3, Fields shows -100.0 to 100.0
+'Spent Coins: 999999' is drawn f
+  FAILED StatsScreenRatioTests.EveryLine_WithSixDigits_IsNotCutAtItsSides(R20x9): Lines cut at the side:
+'Games Played: 999999' is drawn from -222.8 to 28.7, Fields shows -200.0 to 200.0
+'Best Score: 999999' is drawn from -222.8 to -11.5, Fields shows -200.0 to 200.0
+'Total Coins: 999999' is drawn from -222.8 to -10.3, Fields shows -200.0 to 200.0
+'Spent Coins: 999999' is drawn f
+unity-verify: failed-test StatsScreenRatioTests.EveryLine_OfAPlayerWithManyGames_IsNotCutAtItsSides(R4x3)
+unity-verify: failed-test StatsScreenRatioTests.EveryLine_OfAPlayerWithManyGames_IsNotCutAtItsSides(R16x9)
+unity-verify: failed-test StatsScreenRatioTests.EveryLine_OfAPlayerWithManyGames_IsNotCutAtItsSides(R20x9)
+unity-verify: failed-test StatsScreenRatioTests.EveryLine_WithSixDigits_IsNotCutAtItsSides(R4x3)
+unity-verify: failed-test StatsScreenRatioTests.EveryLine_WithSixDigits_IsNotCutAtItsSides(R16x9)
+unity-verify: failed-test StatsScreenRatioTests.EveryLine_WithSixDigits_IsNotCutAtItsSides(R20x9)
+unity-verify: playmode=failed (6 failed, 3/9 passed)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=46 restarted=no
+## Restored
+unity-verify: compile=ok
+unity-verify: playmode=ok (9/9 passed)
+unity-verify: ok tests=unmatched playmode=9/9 seconds=46 editor_pid=5644 restarted=no

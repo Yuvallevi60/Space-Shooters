@@ -83,7 +83,9 @@
 
 ### Stops
 
-- none
+- #130 · not counted · pre-flight halt before the first wave: the Editor was in Play Mode; the run waited about 40 minutes (16:31 to 17:11) until the owner left it
+- Total #130: 0 counted, 1 not counted, over all runs
+- Added by hand after the run was closed: the run did not record this stop, so it merged its own records PR (#164).
 
 ### Open gaps
 

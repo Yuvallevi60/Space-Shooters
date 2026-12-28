@@ -1,0 +1,21 @@
+1440x1080
+  panel left -310.0
+  Strength=5: lines 1, value starts -204.3, value to name 12.5, name to slider 39.4
+  Defense=5: lines 1, value starts -204.3, value to name 12.5, name to slider 40.5
+  Max Health=20: lines 1, value starts -209.9, value to name 6.9, name to slider 9.4
+  Heal Rate=5: lines 1, value starts -204.3, value to name 12.5, name to slider 23.7
+  progress.json {"gameStats":{"GamesPlayed":30,"RecordScore":900,"TotalCoins":20.0,"SpentCoins":220.0,"TotalEnemiesKilled":600},"playerStats":{"upgradableStats":[{"Name":"Strength","Value":5.0,"MinValue":1.0,"MaxValue":5.0},{"Name":"Defense","Value":5.0,"MinValue":1.0,"MaxValue":5.0},{"Name":"MaxHealth","Value":20.0,"MinValue":10.0,"MaxValue":20.0},{"Name":"HealRate","Value":5.0,"MinValue":1.0,"MaxValue":5.0}],"AutoHealPercent":1.0,"HeartHealVal":2.0,"MagnetDuration":15.0,"ShieldHealth":2.0,"CoinMinValue":1,"CoinMaxValue":5}}
+1920x1080
+  panel left -310.0
+  Strength=5: lines 1, value starts -204.3, value to name 12.5, name to slider 39.4
+  Defense=5: lines 1, value starts -204.3, value to name 12.5, name to slider 40.5
+  Max Health=20: lines 1, value starts -209.9, value to name 6.9, name to slider 9.4
+  Heal Rate=5: lines 1, value starts -204.3, value to name 12.5, name to slider 23.7
+  progress.json {"gameStats":{"GamesPlayed":30,"RecordScore":900,"TotalCoins":20.0,"SpentCoins":220.0,"TotalEnemiesKilled":600},"playerStats":{"upgradableStats":[{"Name":"Strength","Value":5.0,"MinValue":1.0,"MaxValue":5.0},{"Name":"Defense","Value":5.0,"MinValue":1.0,"MaxValue":5.0},{"Name":"MaxHealth","Value":20.0,"MinValue":10.0,"MaxValue":20.0},{"Name":"HealRate","Value":5.0,"MinValue":1.0,"MaxValue":5.0}],"AutoHealPercent":1.0,"HeartHealVal":2.0,"MagnetDuration":15.0,"ShieldHealth":2.0,"CoinMinValue":1,"CoinMaxValue":5}}
+2400x1080
+  panel left -410.0
+  Strength=5: lines 1, value starts -204.3, value to name 12.5, name to slider 39.4
+  Defense=5: lines 1, value starts -204.3, value to name 12.5, name to slider 40.5
+  Max Health=20: lines 1, value starts -209.9, value to name 6.9, name to slider 9.4
+  Heal Rate=5: lines 1, value starts -204.3, value to name 12.5, name to slider 23.7
+  progress.json {"gameStats":{"GamesPlayed":30,"RecordScore":900,"TotalCoins":20.0,"SpentCoins":220.0,"TotalEnemiesKilled":600},"playerStats":{"upgradableStats":[{"Name":"Strength","Value":5.0,"MinValue":1.0,"MaxValue":5.0},{"Name":"Defense","Value":5.0,"MinValue":1.0,"MaxValue":5.0},{"Name":"MaxHealth","Value":20.0,"MinValue":10.0,"MaxValue":20.0},{"Name":"HealRate","Value":5.0,"MinValue":1.0,"MaxValue":5.0}],"AutoHealPercent":1.0,"HeartHealVal":2.0,"MagnetDuration":15.0,"ShieldHealth":2.0,"CoinMinValue":1,"CoinMaxValue":5}}

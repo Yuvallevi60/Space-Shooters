@@ -8,10 +8,12 @@ using UnityEngine.EventSystems;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 
-// On a 4:3 screen the coin counter of the Upgrades page stays clear of the upgrade rows
+// The coin counter of the Upgrades page stays clear of the upgrade rows and inside the panel on every screen (#131)
 [Category("upgrades")]
 public class UpgradesScreenRatioTests : PlaySceneTest
 {
+    public enum Ratio { R4x3, R16x9, R20x9 }
+
     private const int Rows = 4;
 
     private Camera screen;
@@ -32,7 +34,7 @@ public class UpgradesScreenRatioTests : PlaySceneTest
     [UnityTest]
     public IEnumerator CoinCounter_At4x3_CoversNothingInTheRows()
     {
-        yield return OpenUpgradesAt4x3();
+        yield return OpenUpgradesAt(Ratio.R4x3);
 
         (string name, Rect area)[] counter = Drawn(Child("Money Count"));
         Assert.AreEqual(2, counter.Length, "The counter draws an icon and a number");
@@ -50,7 +52,7 @@ public class UpgradesScreenRatioTests : PlaySceneTest
     [UnityTest]
     public IEnumerator PressOnTheMiddleOfEachArrow_At4x3_BuysTheUpgrade()
     {
-        yield return OpenUpgradesAt4x3();
+        yield return OpenUpgradesAt(Ratio.R4x3);
 
         foreach (Transform row in Child("Fields"))
         {
@@ -64,7 +66,36 @@ public class UpgradesScreenRatioTests : PlaySceneTest
         }
     }
 
-    private IEnumerator OpenUpgradesAt4x3()
+    [UnityTest]
+    public IEnumerator CoinCounter_IsFullyInsideThePanel([Values] Ratio ratio)
+    {
+        yield return OpenUpgradesAt(ratio);
+
+        Rect inside = Area((RectTransform)canvas.Find("Background Panel"));
+        (string name, Rect area)[] counter = Drawn(Child("Money Count"));
+        Assert.AreEqual(2, counter.Length, "The counter draws an icon and a number");
+        foreach ((string name, Rect area) in counter)
+        {
+            Assert.GreaterOrEqual(area.xMin, inside.xMin, $"{name}, left");
+            Assert.LessOrEqual(area.xMax, inside.xMax, $"{name}, right");
+            Assert.GreaterOrEqual(area.yMin, inside.yMin, $"{name}, bottom");
+            Assert.LessOrEqual(area.yMax, inside.yMax, $"{name}, top");
+        }
+    }
+
+    [UnityTest]
+    public IEnumerator CoinCounter_OnAScreenOfTheReferenceHeight_Is130BelowThePageCentre(
+        [Values(Ratio.R16x9, Ratio.R20x9)] Ratio ratio)
+    {
+        yield return OpenUpgradesAt(ratio);
+
+        RectTransform counter = (RectTransform)Child("Money Count");
+        float centre = page.InverseTransformPoint(counter.TransformPoint(counter.rect.center)).y;
+
+        Assert.AreEqual(-130, centre - ((RectTransform)page).rect.center.y, 0.5f);
+    }
+
+    private IEnumerator OpenUpgradesAt(Ratio ratio)
     {
         // A new player with enough coins for one upgrade of each stat
         WriteSave("progress.json", "{\"gameStats\":{\"GamesPlayed\":3,\"RecordScore\":200,\"TotalCoins\":40,\"TotalEnemiesKilled\":60}}");
@@ -73,7 +104,8 @@ public class UpgradesScreenRatioTests : PlaySceneTest
 
         // The canvas takes the size of this camera's texture as its screen, as in MenuScreenRatioTests
         screen = new GameObject("Test Screen").AddComponent<Camera>();
-        screen.targetTexture = new RenderTexture(1440, 1080, 24);
+        int width = ratio == Ratio.R4x3 ? 1440 : ratio == Ratio.R16x9 ? 1920 : 2400;
+        screen.targetTexture = new RenderTexture(width, 1080, 24);
         Canvas menu = Object.FindFirstObjectByType<CanvasScaler>().GetComponent<Canvas>();
         menu.renderMode = RenderMode.ScreenSpaceCamera;
         menu.worldCamera = screen;
@@ -86,7 +118,7 @@ public class UpgradesScreenRatioTests : PlaySceneTest
 
         canvas = (RectTransform)menu.transform;
         page = canvas.Find("Background Panel/Upgrades Menu");
-        Assert.AreEqual(4f / 3f, canvas.rect.width / canvas.rect.height, 0.01f, "The canvas is 4:3");
+        Assert.AreEqual(width / 1080f, canvas.rect.width / canvas.rect.height, 0.01f, "The canvas has the ratio of the screen");
         Assert.AreEqual(Rows, Child("Fields").childCount, "Upgrade rows");
         Assert.AreEqual(40, GameManager.Instance.gameStats.TotalCoins, "Coins");
     }
@@ -98,7 +130,9 @@ public class UpgradesScreenRatioTests : PlaySceneTest
         return child;
     }
 
-    private static string StatOf(Transform row) => row.Find("Name").GetComponent<TMP_Text>().text;
+    // The page builds one row for each stat, in the order of the list. The shown name is not the key (#135).
+    private static string StatOf(Transform row) =>
+        GameManager.Instance.playerStats.upgradableStats[row.GetSiblingIndex()].Name;
 
     // Sends a click to whatever is on top at the middle of the element, and returns its name
     private string Press(RectTransform element)

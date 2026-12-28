@@ -1,0 +1,28 @@
+{
+  "issue": 134,
+  "red": [
+    {
+      "commit": "8edcdbc94fed723f9cc254a54de3820aacbdf64d",
+      "recordedAt": "2026-12-28T17:02:55+00:00",
+      "factory": "0.22.3",
+      "tests": [
+        {
+          "fullName": "MenuTitleOutlineTests.Title_HasABlackOutline(GameOver)",
+          "message": "Outline width\r\n  Expected: greater than 0.0f\r\n  But was:  0.0f"
+        },
+        {
+          "fullName": "MenuTitleOutlineTests.Title_HasABlackOutline(GameOverWithNewRecord)",
+          "message": "Outline width\r\n  Expected: greater than 0.0f\r\n  But was:  0.0f"
+        },
+        {
+          "fullName": "MenuTitleOutlineTests.Title_HasABlackOutline(Pause)",
+          "message": "Outline width\r\n  Expected: greater than 0.0f\r\n  But was:  0.0f"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/PlayMode/MenuTitleOutlineTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

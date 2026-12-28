@@ -32,23 +32,17 @@ public abstract class PlaySceneTest
     [UnityTearDown]
     public IEnumerator LeaveGameScenes()
     {
-        // A test that failed right after StartGame leaves a load pending; let it finish first
+        // A test that failed right after StartGame or LoadMainMenu leaves a load pending; let it finish first
         yield return null;
 
-        // Leave PlayScene while the saves still go to the temp folder: a game that ends now
-        // would otherwise write its Game Over into the real files.
-        Scene playScene = SceneManager.GetSceneByBuildIndex(PlaySceneIndex);
-        if (playScene.isLoaded)
-        {
-            // Unity cannot unload its only scene. PlayScene stays the active one until it is gone,
-            // so whatever it spawns meanwhile goes away with it.
-            SceneManager.CreateScene("After PlayScene");
-            yield return SceneManager.UnloadSceneAsync(playScene);
-        }
+        // Leave the game's scenes while the saves still go to the temp folder. Later, a game that ends
+        // would write its Game Over into the real files, and an open Settings page its unsaved change.
+        yield return Unload(PlaySceneIndex);
+        yield return Unload(MainMenuIndex);
 
-        // If PlayScene is still there, stop here: the saves stay in the temp folder
-        Assert.IsFalse(SceneManager.GetSceneByBuildIndex(PlaySceneIndex).isLoaded,
-            "PlayScene must be unloaded before SaveFolder goes back to the real saves");
+        // If one of them is still there, stop here: the saves stay in the temp folder
+        AssertNotLoaded(PlaySceneIndex, "PlayScene");
+        AssertNotLoaded(MainMenuIndex, "MainMenu");
 
         // These managers hold the test's saves, so they must not outlive the temp folder
         RemoveManagers();
@@ -56,6 +50,23 @@ public abstract class PlaySceneTest
         SaveManager.SaveFolder = folderAfterTest;
         Directory.Delete(dir, true);
     }
+
+    private static IEnumerator Unload(int buildIndex)
+    {
+        Scene scene = SceneManager.GetSceneByBuildIndex(buildIndex);
+        if (!scene.isLoaded)
+            yield break;
+
+        // Unity cannot unload its only scene. The old scene stays the active one until it is gone,
+        // so whatever it spawns meanwhile goes away with it.
+        if (SceneManager.sceneCount == 1)
+            SceneManager.CreateScene("After the test");
+        yield return SceneManager.UnloadSceneAsync(scene);
+    }
+
+    private static void AssertNotLoaded(int buildIndex, string sceneName) =>
+        Assert.IsFalse(SceneManager.GetSceneByBuildIndex(buildIndex).isLoaded,
+            sceneName + " must be unloaded before SaveFolder goes back to the real saves");
 
     protected void WriteSave(string fileName, string json) => File.WriteAllText(Path.Combine(dir, fileName), json);
 

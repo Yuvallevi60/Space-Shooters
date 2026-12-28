@@ -16,16 +16,21 @@ public abstract class PlaySceneTest
 
     private string dir;
 
+    // Where SaveFolder points after a test: null means the real saves.
+    // A test of the teardown sets a folder that stands in for them.
+    protected string folderAfterTest;
+
     [SetUp]
     public void UseTempSaves()
     {
+        folderAfterTest = null;
         dir = Path.Combine(Path.GetTempPath(), "PlaySceneTest_" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(dir);
         SaveManager.SaveFolder = dir;
     }
 
     [UnityTearDown]
-    public IEnumerator LeavePlayScene()
+    public IEnumerator LeaveGameScenes()
     {
         // A test that failed right after StartGame leaves a load pending; let it finish first
         yield return null;
@@ -48,7 +53,7 @@ public abstract class PlaySceneTest
         // These managers hold the test's saves, so they must not outlive the temp folder
         RemoveManagers();
         Time.timeScale = 1;
-        SaveManager.SaveFolder = null;
+        SaveManager.SaveFolder = folderAfterTest;
         Directory.Delete(dir, true);
     }
 

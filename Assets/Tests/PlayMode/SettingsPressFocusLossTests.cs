@@ -190,6 +190,53 @@ public class SettingsPressFocusLossTests : PlaySceneTest
         Assert.AreEqual(1, saves, "Saves after the release");
     }
 
+    // A focus loss can come after a test ended with Settings open, for example when Play Mode ends (#153)
+    [UnityTest]
+    public IEnumerator LeavingTheAppAfterATestEndedDuringAPress_ChangesNoRealSave()
+    {
+        yield return OpenSettings(Row.JoystickSpeed);
+        yield return Press(TrackPosition(1));
+        Assert.AreEqual("20", label.text, "The press did not move the slider");
+
+        yield return EndTestThenLeaveApp();
+    }
+
+    // The teardown also runs after a failed test, which can stop at any frame of the press
+    [UnityTest]
+    public IEnumerator LeavingTheAppAfterATestStoppedInTheFirstFrameOfAPress_ChangesNoRealSave()
+    {
+        yield return OpenSettings(Row.JoystickSpeed);
+        finger.Touch(TouchPhase.Began, TrackPosition(1));
+        yield return null;
+        Assert.AreEqual("20", label.text, "The press did not move the slider");
+
+        yield return EndTestThenLeaveApp();
+    }
+
+    // Runs the teardown inside the test, with a folder that stands in for the real saves
+    private IEnumerator EndTestThenLeaveApp()
+    {
+        const string PlayerSettings = "the player's settings";
+        string realSaves = Path.Combine(Path.GetTempPath(), "RealSaves_" + Guid.NewGuid().ToString("N"));
+        string settingsFile = Path.Combine(realSaves, "gameSettings.json");
+        Directory.CreateDirectory(realSaves);
+        File.WriteAllText(settingsFile, PlayerSettings);
+        folderAfterTest = realSaves;
+
+        yield return LeaveGameScenes();
+        Assert.AreEqual(realSaves, SaveManager.SaveFolder, "The teardown did not go back to the real saves");
+        SendToAll("OnApplicationFocus", false);
+        SendToAll("OnApplicationPause", true);
+
+        string[] files = Directory.GetFiles(realSaves);
+        string settings = File.ReadAllText(settingsFile);
+        Directory.Delete(realSaves, true);
+        // The teardown runs again after this test, and it needs a temp folder of its own
+        UseTempSaves();
+        Assert.AreEqual(PlayerSettings, settings, "The real settings file after leaving the app");
+        CollectionAssert.AreEqual(new[] { settingsFile }, files, "Files in the real save folder");
+    }
+
     private IEnumerator OpenSettings(Row row)
     {
         WriteSave("gameSettings.json", "{\"joystickType\":0,\"JoystickSpeed\":12.0,\"SpawnInterval\":2.5,\"WorldScale\":2.0}");
@@ -267,9 +314,14 @@ public class SettingsPressFocusLossTests : PlaySceneTest
     // Unity sends the application messages to every active object
     private static void SendToAll(string message, bool value)
     {
-        foreach (GameObject root in SceneManager.GetActiveScene().GetRootGameObjects())
-            root.BroadcastMessage(message, value, SendMessageOptions.DontRequireReceiver);
-        GameManager.Instance.transform.root.gameObject.BroadcastMessage(message, value, SendMessageOptions.DontRequireReceiver);
+        for (int i = 0; i < SceneManager.sceneCount; i++)
+        {
+            foreach (GameObject root in SceneManager.GetSceneAt(i).GetRootGameObjects())
+                root.BroadcastMessage(message, value, SendMessageOptions.DontRequireReceiver);
+        }
+        // The managers are gone once the test has ended
+        if (GameManager.Instance != null)
+            GameManager.Instance.transform.root.gameObject.BroadcastMessage(message, value, SendMessageOptions.DontRequireReceiver);
     }
 
     // The only input is one finger; the real mouse and keys do not disturb the test

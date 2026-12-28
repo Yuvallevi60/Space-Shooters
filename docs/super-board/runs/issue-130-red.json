@@ -1,0 +1,20 @@
+{
+  "issue": 130,
+  "red": [
+    {
+      "commit": "97767c976df8b90c3ce34b825acd658d8092761f",
+      "recordedAt": "2026-12-28T15:17:27+00:00",
+      "factory": "0.22.3",
+      "tests": [
+        {
+          "fullName": "HudCoinCounterTests.CoinCounter_WithFiveDigitsOnTheNewRecordScreen_IsOneLineInsideTheScreen",
+          "message": "Lines of the coin counter that shows 10000\r\n  Expected: 1\r\n  But was:  2"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/PlayMode/HudCoinCounterTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

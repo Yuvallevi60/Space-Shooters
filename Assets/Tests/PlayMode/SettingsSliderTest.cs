@@ -1,14 +1,19 @@
+using System;
 using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Base for tests that press and drag a slider of the Settings page.
+// Base for tests that press and drag a slider of the Settings page, count its saves or leave the app from it.
 // A test puts the slider in `slider` once the page has run its Start and its layout.
 public abstract class SettingsSliderTest : PlaySceneTest
 {
     protected Slider slider;
+
+    // Every try to save the settings since CountSaves, also one that failed
+    protected int saves;
 
     // The screen point of the middle of the handle
     protected Vector2 HandlePosition() => ScreenPosition(slider.handleRect, 0.5f);
@@ -47,5 +52,38 @@ public abstract class SettingsSliderTest : PlaySceneTest
     protected void Release(PointerEventData finger)
     {
         ExecuteEvents.Execute(slider.gameObject, finger, ExecuteEvents.pointerUpHandler);
+    }
+
+    // Call after CreateManagers
+    protected void CountSaves()
+    {
+        saves = 0;
+        Func<GameSettings, bool> save = GameManager.Instance.saveGameSettings;
+        GameManager.Instance.saveGameSettings = settings =>
+        {
+            saves++;
+            return save(settings);
+        };
+    }
+
+    // What Unity sends when the app goes to the background
+    protected static void LeaveApp()
+    {
+        SendToAll("OnApplicationFocus", false);
+        SendToAll("OnApplicationPause", true);
+        Assert.IsFalse(EventSystem.current.isFocused, "The event system did not see the focus loss");
+    }
+
+    // Unity sends the application messages to every active object
+    protected static void SendToAll(string message, bool value)
+    {
+        for (int i = 0; i < SceneManager.sceneCount; i++)
+        {
+            foreach (GameObject root in SceneManager.GetSceneAt(i).GetRootGameObjects())
+                root.BroadcastMessage(message, value, SendMessageOptions.DontRequireReceiver);
+        }
+        // The managers are gone once the test has ended
+        if (GameManager.Instance != null)
+            GameManager.Instance.transform.root.gameObject.BroadcastMessage(message, value, SendMessageOptions.DontRequireReceiver);
     }
 }

@@ -5,7 +5,6 @@ using NUnit.Framework;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 
@@ -16,7 +15,6 @@ public class SettingsPressFocusLossTests : SettingsSliderTest
 {
     public enum Row { JoystickSpeed, SpawnInterval, WorldScale }
 
-    private int saves;
     private TMP_Text label;
     private OneFinger finger;
 
@@ -61,27 +59,11 @@ public class SettingsPressFocusLossTests : SettingsSliderTest
     [UnityTest]
     public IEnumerator LosingOnlyTheFocusDuringAPress_KeepsTheValueTheLabelShows([Values] Row row)
     {
-        yield return OpenSettings(row);
-        yield return TouchDown(TrackPosition(1));
-        (string shown, float expected) = row switch
-        {
-            Row.JoystickSpeed => ("20", 20f),
-            Row.SpawnInterval => ("5 s", 5f),
-            _ => ("3", 3f)
-        };
-        Assert.AreEqual(shown, label.text, "The press did not move the slider");
+        yield return PressTheEnd(row);
 
         SendToAll("OnApplicationFocus", false);
 
-        GameSettings saved = SavedSettings();
-        float actual = row switch
-        {
-            Row.JoystickSpeed => saved.JoystickSpeed,
-            Row.SpawnInterval => saved.SpawnInterval,
-            _ => saved.WorldScale
-        };
-        Assert.AreEqual(expected, actual, 1e-5f, row + " in the settings file after the focus loss");
-        Assert.AreEqual(1, saves, "Saves after the focus loss");
+        AssertTheEndIsSavedOnce(row);
     }
 
     [UnityTest]
@@ -100,15 +82,13 @@ public class SettingsPressFocusLossTests : SettingsSliderTest
 
     // A pause can come with no focus loss before it
     [UnityTest]
-    public IEnumerator PausingTheAppDuringAPress_WritesOnce()
+    public IEnumerator PausingTheAppDuringAPress_WritesOnce([Values] Row row)
     {
-        yield return OpenSettings(Row.JoystickSpeed);
-        yield return TouchDown(TrackPosition(1));
+        yield return PressTheEnd(row);
 
         SendToAll("OnApplicationPause", true);
 
-        Assert.AreEqual(1, saves, "Saves after the pause");
-        Assert.AreEqual(20f, SavedSettings().JoystickSpeed, 1e-5f, "Joystick speed in the settings file");
+        AssertTheEndIsSavedOnce(row);
     }
 
     [UnityTest]
@@ -240,13 +220,7 @@ public class SettingsPressFocusLossTests : SettingsSliderTest
     {
         WriteSave("gameSettings.json", "{\"joystickType\":0,\"JoystickSpeed\":12.0,\"SpawnInterval\":2.5,\"WorldScale\":2.0}");
         CreateManagers();
-        saves = 0;
-        Func<GameSettings, bool> save = GameManager.Instance.saveGameSettings;
-        GameManager.Instance.saveGameSettings = settings =>
-        {
-            saves++;
-            return save(settings);
-        };
+        CountSaves();
         yield return LoadMainMenu();
         UnityEngine.Object.FindFirstObjectByType<MenuHandler>().ShowMenu((int)MenuHandler.MenuState.Settings);
         yield return null;
@@ -268,6 +242,33 @@ public class SettingsPressFocusLossTests : SettingsSliderTest
         SendToAll("OnApplicationFocus", true);
     }
 
+    // Opens Settings and presses the end of the slider, with no release
+    private IEnumerator PressTheEnd(Row row)
+    {
+        yield return OpenSettings(row);
+        yield return TouchDown(TrackPosition(1));
+        string shown = row switch
+        {
+            Row.JoystickSpeed => "20",
+            Row.SpawnInterval => "5 s",
+            _ => "3"
+        };
+        Assert.AreEqual(shown, label.text, "The press did not move the slider");
+    }
+
+    private void AssertTheEndIsSavedOnce(Row row)
+    {
+        GameSettings saved = SavedSettings();
+        (float expected, float actual) = row switch
+        {
+            Row.JoystickSpeed => (20f, saved.JoystickSpeed),
+            Row.SpawnInterval => (5f, saved.SpawnInterval),
+            _ => (3f, saved.WorldScale)
+        };
+        Assert.AreEqual(expected, actual, 1e-5f, row + " in the settings file");
+        Assert.AreEqual(1, saves, "Saves");
+    }
+
     private IEnumerator TouchDown(Vector2 position)
     {
         finger.Touch(TouchPhase.Began, position);
@@ -281,14 +282,6 @@ public class SettingsPressFocusLossTests : SettingsSliderTest
     private void StepRight() =>
         ExecuteEvents.Execute(slider.gameObject, new AxisEventData(EventSystem.current) { moveDir = MoveDirection.Right }, ExecuteEvents.moveHandler);
 
-    // What Unity sends when the app goes to the background
-    private static void LeaveApp()
-    {
-        SendToAll("OnApplicationFocus", false);
-        SendToAll("OnApplicationPause", true);
-        Assert.IsFalse(EventSystem.current.isFocused, "The event system did not see the focus loss");
-    }
-
     private static void ReturnToApp()
     {
         SendToAll("OnApplicationPause", false);
@@ -297,19 +290,6 @@ public class SettingsPressFocusLossTests : SettingsSliderTest
 
     private static GameSettings SavedSettings() =>
         JsonUtility.FromJson<GameSettings>(File.ReadAllText(Path.Combine(SaveManager.SaveFolder, "gameSettings.json")));
-
-    // Unity sends the application messages to every active object
-    private static void SendToAll(string message, bool value)
-    {
-        for (int i = 0; i < SceneManager.sceneCount; i++)
-        {
-            foreach (GameObject root in SceneManager.GetSceneAt(i).GetRootGameObjects())
-                root.BroadcastMessage(message, value, SendMessageOptions.DontRequireReceiver);
-        }
-        // The managers are gone once the test has ended
-        if (GameManager.Instance != null)
-            GameManager.Instance.transform.root.gameObject.BroadcastMessage(message, value, SendMessageOptions.DontRequireReceiver);
-    }
 
     // The only input is one finger; the real mouse and keys do not disturb the test
     private class OneFinger : BaseInput

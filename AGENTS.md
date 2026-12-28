@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- super-board:begin v0.22.2 (managed; edits inside are overwritten on upgrade) -->
+<!-- super-board:begin v0.22.3 (managed; edits inside are overwritten on upgrade) -->
 ## Super Board
 
 Board: Backlog · Ready · Building · QA · Review · Blocked · Done. Labels route: `qa` skips Building · `bug`, `feature`, none → built first.
@@ -55,5 +55,8 @@ A problem in the factory itself (super-board, its hooks and skills, the Unity ad
 - Search the open issues in `Yuvallevi60/game-studio-system` first. If one matches, add a comment with the new evidence.
 - Otherwise open an issue there with `gh issue create -R Yuvallevi60/game-studio-system`, labeled `finding` (something broke, was missing or misbehaved) or `idea` (an improvement not caused by a failure).
 - The body has five parts: What happened, Where, Evidence, Local workaround, Suggestion.
+- When a card run opens or comments on a finding issue, the issue also has:
+  - a severity line: `**Severity:** high | medium | low`, and why in a few words. High = a run can do the wrong thing with no sign, or lose work. Medium = it costs a round, a stop or much time. Low = the rest.
+  - a link to the run record: `https://github.com/Yuvallevi60/Space-Shooters/blob/staging/docs/super-board/runs/<date>-<slug>.md`. It opens once the records PR is merged.
 - A local patch to a super-board file is committed in this repo and linked from its finding issue: an upgrade overwrites it.
 - At the end of a run, check the manifest and the comments, and make sure every system problem has an issue.

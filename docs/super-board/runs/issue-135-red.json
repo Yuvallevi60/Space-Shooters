@@ -23,6 +23,30 @@
         "Assets/Tests/EditMode/UpgradesMenuTests.cs"
       ],
       "otherFiles": []
+    },
+    {
+      "commit": "759f54018658544db7398134a64b8ecb61b0ffba",
+      "recordedAt": "2026-12-28T17:39:50+00:00",
+      "factory": "0.22.3",
+      "tests": [
+        {
+          "fullName": "UpgradesScreenRatioTests.EachStatName_IsClearOfItsSliderAndItsValue(R16x9)",
+          "message": "Names too close to what is beside them:\n'Max Health' ends at -53.0, its slider starts at -51.7\r\n  Expected: <empty>\r\n  But was:  < \"'Max Health' ends at -53.0, its slider starts at -51.7\" >"
+        },
+        {
+          "fullName": "UpgradesScreenRatioTests.EachStatName_IsClearOfItsSliderAndItsValue(R20x9)",
+          "message": "Names too close to what is beside them:\n'Max Health' ends at -53.0, its slider starts at -51.7\r\n  Expected: <empty>\r\n  But was:  < \"'Max Health' ends at -53.0, its slider starts at -51.7\" >"
+        },
+        {
+          "fullName": "UpgradesScreenRatioTests.EachStatName_IsClearOfItsSliderAndItsValue(R4x3)",
+          "message": "Names too close to what is beside them:\n'Max Health' ends at -53.0, its slider starts at -51.7\r\n  Expected: <empty>\r\n  But was:  < \"'Max Health' ends at -53.0, its slider starts at -51.7\" >"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/EditMode/UpgradesMenuTests.cs",
+        "Assets/Tests/PlayMode/UpgradesScreenRatioTests.cs"
+      ],
+      "otherFiles": []
     }
   ]
 }

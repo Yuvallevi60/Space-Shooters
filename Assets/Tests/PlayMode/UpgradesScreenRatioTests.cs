@@ -8,13 +8,15 @@ using UnityEngine.EventSystems;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 
-// The coin counter of the Upgrades page stays clear of the upgrade rows and inside the panel on every screen (#131)
+// The coin counter of the Upgrades page stays clear of the upgrade rows and inside the panel on every screen (#131).
+// The name of each stat is on one line, clear of the value and the slider beside it (#135).
 [Category("upgrades")]
 public class UpgradesScreenRatioTests : PlaySceneTest
 {
     public enum Ratio { R4x3, R16x9, R20x9 }
 
     private const int Rows = 4;
+    private const float MinGapToSlider = 8f;
 
     private Camera screen;
     private RectTransform canvas;
@@ -93,6 +95,42 @@ public class UpgradesScreenRatioTests : PlaySceneTest
         float centre = page.InverseTransformPoint(counter.TransformPoint(counter.rect.center)).y;
 
         Assert.AreEqual(-130, centre - ((RectTransform)page).rect.center.y, 0.5f);
+    }
+
+    [UnityTest]
+    public IEnumerator EachStatName_IsOnOneLine([Values] Ratio ratio)
+    {
+        yield return OpenUpgradesAt(ratio);
+
+        foreach (Transform row in Child("Fields"))
+        {
+            TMP_Text name = row.Find("Name").GetComponent<TMP_Text>();
+            name.ForceMeshUpdate();
+            Assert.AreEqual(1, name.textInfo.lineCount, $"Lines of '{name.text}'");
+        }
+    }
+
+    [UnityTest]
+    public IEnumerator EachStatName_IsClearOfItsSliderAndItsValue([Values] Ratio ratio)
+    {
+        yield return OpenUpgradesAt(ratio);
+
+        var tooClose = new List<string>();
+        foreach (Transform row in Child("Fields"))
+        {
+            TMP_Text name = row.Find("Name").GetComponent<TMP_Text>();
+            Rect nameArea = TextArea(name);
+            Rect valueArea = TextArea(row.Find("Value").GetComponent<TMP_Text>());
+            // With the handle, which reaches past the track at its ends
+            float slider = Drawn(row.Find("Slider")).Min(part => part.area.xMin);
+
+            if (slider - nameArea.xMax < MinGapToSlider)
+                tooClose.Add($"'{name.text}' ends at {nameArea.xMax:F1}, its slider starts at {slider:F1}");
+            if (valueArea.xMax > nameArea.xMin)
+                tooClose.Add($"'{name.text}' starts at {nameArea.xMin:F1}, its value ends at {valueArea.xMax:F1}");
+        }
+
+        Assert.IsEmpty(tooClose, "Names too close to what is beside them:\n" + string.Join("\n", tooClose));
     }
 
     private IEnumerator OpenUpgradesAt(Ratio ratio)

@@ -40,7 +40,7 @@ public class UpgradesMenu : MonoBehaviour
         Transform upgrdeTransform = Instantiate(updateTemplate, updatesContainer);
         upgrdeTransform.gameObject.SetActive(true);
 
-        upgrdeTransform.Find("Name").GetComponent<TextMeshProUGUI>().SetText(upgradeStat.Name);
+        upgrdeTransform.Find("Name").GetComponent<TextMeshProUGUI>().SetText(DisplayName(upgradeStat.Name));
 
         TextMeshProUGUI value = upgrdeTransform.Find("Value").GetComponent<TextMeshProUGUI>();
         value.SetText(upgradeStat.Value.ToString());
@@ -60,6 +60,15 @@ public class UpgradesMenu : MonoBehaviour
             }
         });
     }
+
+
+    // The name of a stat is its key in the code and in the save file. The page shows this text instead.
+    private static string DisplayName(string statName) => statName switch
+    {
+        StatNames.MaxHealth => "Max Health",
+        StatNames.HealRate => "Heal Rate",
+        _ => statName
+    };
 
 
     private bool TryUpgrade(string stateName)

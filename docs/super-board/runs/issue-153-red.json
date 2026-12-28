@@ -1,0 +1,25 @@
+{
+  "issue": 153,
+  "red": [
+    {
+      "commit": "8ef67334c52ed9458c61e7be6000e3a044a57062",
+      "recordedAt": "2026-12-28T13:40:52+00:00",
+      "factory": "0.22.3",
+      "tests": [
+        {
+          "fullName": "SettingsPressFocusLossTests.LeavingTheAppAfterATestEndedDuringAPress_ChangesNoRealSave",
+          "message": "The real settings file after leaving the app\r\n  Expected string length 21 but was 76. Strings differ at index 0.\r\n  Expected: \"the player's settings\"\r\n  But was:  \"{\"joystickType\":0,\"JoystickSpeed\":20.0,\"SpawnInterval\":2.5,\"W...\"\r\n  -----------^"
+        },
+        {
+          "fullName": "SettingsPressFocusLossTests.LeavingTheAppAfterATestStoppedInTheFirstFrameOfAPress_ChangesNoRealSave",
+          "message": "The real settings file after leaving the app\r\n  Expected string length 21 but was 76. Strings differ at index 0.\r\n  Expected: \"the player's settings\"\r\n  But was:  \"{\"joystickType\":0,\"JoystickSpeed\":20.0,\"SpawnInterval\":2.5,\"W...\"\r\n  -----------^"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/PlayMode/PlaySceneTest.cs",
+        "Assets/Tests/PlayMode/SettingsPressFocusLossTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

@@ -71,6 +71,7 @@ public class MenuScreenRatioTests : PlaySceneTest
     }
 
     // The longest label of the column and a value with a decimal point, so the widest the row gets
+    [Category("settings")]
     [UnityTest]
     public IEnumerator SpawnRow_LabelValueAndSliderDoNotTouch([Values] Ratio ratio)
     {

@@ -1,0 +1,20 @@
+Issue #153, QA v1, tested at 9700f44
+
+Full run (before and after the temporary breaks, same result):
+  super-board-unity-verify.py
+  unity-verify: ok tests=91/91 playmode=107/107 seconds=83
+  sha256 of gameSettings, gameStats, playerStats and progress in the real save folder: unchanged
+
+Red evidence:
+  super-board-red-evidence.py check --issue 153: ok, 2 tests failed on 8ef6733 and pass now
+
+Temporary breaks, never committed (during them the teardown went back to a scratch folder, not the real one):
+  teardown does not unload MainMenu         21/21 SettingsPressFocusLossTests red, "MainMenu must be unloaded ..."
+  teardown does not unload PlayScene        3/3 ScoreKeeperTests red, "PlayScene must be unloaded ..."
+  SaveFolder set back before the unloads    both LeavingTheAppAfterATest... tests red, nothing else
+  old teardown, OnApplicationFocus off      both red: the pause alone writes the file
+  old teardown, OnApplicationPause off      both red: the focus loss alone writes the file
+
+A test that really fails (Assert.Fail) while the slider is held, then a focus loss and a pause:
+  new teardown  SaveFolder is back, 0 files in the stand-in folder
+  old teardown  SaveFolder is back, 1 file in the stand-in folder

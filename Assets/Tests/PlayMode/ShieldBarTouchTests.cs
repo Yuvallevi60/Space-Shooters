@@ -40,6 +40,57 @@ public class ShieldBarTouchTests : PlaySceneTest
         Assert.Greater(shipMoved, 0f, "The ship must follow the drag to the right. " + result);
     }
 
+    [UnityTest]
+    public IEnumerator HealthBars_TakeNoTouch()
+    {
+        CreateManagers();
+        yield return StartGame();
+
+        foreach (string barName in new[] { "Health Bar", "Shield Health Bar" })
+        {
+            HealthBar bar = FindBar(barName);
+            Assert.IsFalse(bar.slider.interactable, barName + ": Interactable must be off");
+            Assert.IsFalse(bar.fill.raycastTarget, barName + ": Raycast Target of its Fill must be off");
+        }
+    }
+
+    [UnityTest]
+    public IEnumerator Damage_OnTheShield_LowersItsBar()
+    {
+        CreateManagers();
+        yield return StartGame();
+        yield return RemoveEnemies();
+
+        Player.Instance.ActivateShield();
+        HealthBar shieldBar = FindBar("Shield Health Bar");
+        float shownBefore = shieldBar.slider.value;
+
+        Object.FindFirstObjectByType<PlayerShield>().TakeDamage(1f);
+
+        Assert.IsTrue(shieldBar.gameObject.activeInHierarchy, "Setup: this damage does not break the shield");
+        Assert.AreEqual(shownBefore - 1f, shieldBar.slider.value);
+    }
+
+    [UnityTest]
+    public IEnumerator Damage_WithoutAShield_LowersTheHealthBar()
+    {
+        CreateManagers();
+        yield return StartGame();
+        yield return RemoveEnemies();
+
+        HealthBar healthBar = FindBar("Health Bar");
+        float shownBefore = healthBar.slider.value;
+
+        Player.Instance.TakeDamage(1f);
+
+        Assert.AreEqual(shownBefore - 1f, healthBar.slider.value);
+    }
+
+    // Also finds a bar that is off, as the shield bar is without a shield
+    private static HealthBar FindBar(string barName) =>
+        Object.FindObjectsByType<HealthBar>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+            .Single(bar => bar.name == barName);
+
     // Presses a quarter along the bar's place on the screen, drags to the right and lets go
     private IEnumerator DragRightFrom(HealthBar bar)
     {

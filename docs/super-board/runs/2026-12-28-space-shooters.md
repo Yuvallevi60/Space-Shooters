@@ -36,3 +36,84 @@
 ### Owner
 
 - Manual fixes: none recorded. The run merged these records itself: tell the session that judges the run of anything you fixed by hand, for the next run's records; each one counts as an intervention.
+
+## Run 17:12
+
+| Card | Lanes | Final | Column | Detail |
+|---|---|---|---|---|
+| #130 | proof:fails → build:advanced → qa:advanced → review:advanced | advanced | Done | PR #158 squash-merged to staging as 902f971 through the merge gate; truth 95/100, two non-blocking nits |
+
+- 🔎 #130 proof · fails at 9d41b8f20: HudCoinCounterTests.CoinCounter_WithFiveDigitsOnTheNewRecordScreen_IsOneLineInsideTheScreen, expected 1 line, was 2.
+
+| Card | Lanes | Final | Column | Detail |
+|---|---|---|---|---|
+| #131 | proof:fails → build:advanced → qa:advanced → review:advanced | advanced | Done | PR #159 merged through the merge gate as 8329f8270; first review, 0 findings, truth 94/100 |
+
+- 🔎 #131 proof · fails at 902f97128: CoinCounter_At4x3_CoversNothingInTheRows and PressOnTheMiddleOfEachArrow_At4x3_BuysTheUpgrade still fail on HealRate; no player-save note.
+
+| Card | Lanes | Final | Column | Detail |
+|---|---|---|---|---|
+| #132 | proof:fails → build:advanced → qa:advanced → review:advanced | advanced | Done | PR #160 merged through the merge gate as fbb0a4c; first review, truth 95/100, no blocking findings |
+
+- 🔎 #132 proof · fails at 8329f8270: 'Enemies Killed: 46800' still cut at R16x9 and R4x3 (drawn to 17.0, Fields shows 7.7); compile ok, no save note.
+
+| Card | Lanes | Final | Column | Detail |
+|---|---|---|---|---|
+| #134 | proof:none → build:advanced → qa:advanced → review:advanced | advanced | Done | PR #161 squash-merged through the merge gate as 758c47c; truth 90/100, one non-blocking nit (R1) |
+
+- 🔎 #134 proof · none: the card has no `## Proof` in the form that the search writes (commit fbb0a4ce0); no test ran, build from the card.
+
+| Card | Lanes | Final | Column | Detail |
+|---|---|---|---|---|
+| #135 | proof:none → build:advanced → qa:advanced → review:advanced | advanced | Done | PR #162 squash-merged through the merge gate as 84f7e5e; 4/4 AC hold, no findings, truth 95/100; not checked on a device |
+
+- 🔎 #135 proof · none: the card has no `## Proof` in the form that the search writes (commit 758c47c2f); write the failing test from the card.
+
+| Card | Lanes | Final | Column | Detail |
+|---|---|---|---|---|
+| #141 | proof:fails → build:advanced → qa:advanced → review:advanced | advanced | Done | PR #163 merged through the merge gate as cfae6fd; no findings, truth 94/100 |
+
+- 🔎 #141 proof · Proof still fails at 84f7e5eb8: ShieldBarTouchTests drag on the shield bar moves it from 2 to 0.5 and the ship moves 0; no save note.
+
+### Events
+
+- 17:12 · remote-control: on (connecting at first, on a minute later)
+- 17:12 · skill-fallback: not installed, fallback used: ponytail:ponytail -> simplest-solution-first, ponytail:ponytail-review -> over-engineering-ladder
+- 21:04 · push: ✅ Board run ended: 6 merged, 0 blocked. Records PR, the run merges it: https://github.com/Yuvallevi60/Space-Shooters/pull/164 → Mobile push requested.
+
+### Stops
+
+- none
+
+### Open gaps
+
+- #130 · https://github.com/Yuvallevi60/Space-Shooters/pull/158 · review: The Solution text of PR #158 says HudCoinCounterTests covers only the 4:3 New Record screen, but it also covers 16:9, 20:9 and 1180 coins. → leave: Wording in a merged PR; its acceptance criteria section and the squash commit message are correct.
+- #130 · https://github.com/Yuvallevi60/Space-Shooters/pull/158 · review: The QA runs of the wide-screen and 1180 coin tests on the old scene, and with the counter box moved, have no committed record. → leave: The main failure is recorded and re-checked, and the 1180 coin counter has the same pixel edges in the old and new images at 4:3 and the same right edge at 16:9.
+- #130 · https://github.com/Yuvallevi60/Space-Shooters/pull/158 · review: QA reported that no test area lists Assets/Scenes/PlayScene.unity, so a change to that scene selects the full test suite. → leave: Running everything is the safe choice for the main game scene; it only costs time.
+- #131 · https://github.com/Yuvallevi60/Space-Shooters/pull/159 · qa: The test that keeps the Upgrades coin counter in place at 16:9 and 20:9 checks only its height, not its horizontal position → leave: Low: the fix did not change the horizontal anchor or offset, and the screenshots look right
+- #131 · https://github.com/Yuvallevi60/Space-Shooters/pull/159 · qa: No test covers the Upgrades coin counter on ratios between 4:3 and 16:9, such as 3:2 or 16:10 → leave: Low: both ends of the range are tested and the layout changes evenly between them
+- #132 · https://github.com/Yuvallevi60/Space-Shooters/pull/160 · qa: No automated test checks that a press still reaches the Reset button beside the wider Stats mask; QA checked it by hand (81 of 81 points at all 3 ratios). → leave: Low risk: the button works today, and the result is saved in buttons.log in the QA evidence folder.
+- #132 · https://github.com/Yuvallevi60/Space-Shooters/pull/160 · review: In the QA evidence for the Stats page (#132), the 'before' line of buttons.log cannot be repeated from the committed buttons.cs, which sets other values. → leave: Evidence file only: no acceptance criterion depends on it, and the recorded failing tests already prove the old behavior.
+- #132 · https://github.com/Yuvallevi60/Space-Shooters/pull/160 · review: The Stats page fix was checked only in the Unity Editor at 4:3, 16:9 and 20:9, not on a real device. → leave: No acceptance criterion asks for a device, and the PlayMode tests cover all three screen ratios.
+- #134 · https://github.com/Yuvallevi60/Space-Shooters/pull/161 · qa: The menu title test asserts the text color of each title, not the face color of its outline material (MenuTitleOutlineTests.cs:57) → leave: Low: the face color is white today and the screenshots show white letters
+- #134 · https://github.com/Yuvallevi60/Space-Shooters/pull/161 · qa: The light green 'New Record!!' line has no outline, so it may be hard to read over a white enemy (not tested over one) → leave: Decision D2 of #134 left it out; the screen tour did not see the flaw there
+- #134 · https://github.com/Yuvallevi60/Space-Shooters/pull/161 · review: At 4:3 (1440x1080) the black outline of the Game Over and Game Pause titles is thin and looks dark gray; a smaller 4:3 screen was not checked → leave: The letters still stand out over a pure white object at 4:3, so the criterion is met
+- #135 · https://github.com/Yuvallevi60/Space-Shooters/pull/162 · qa: The PlayMode test that checks that a stat's value does not overlap its name on the Upgrades page runs only with the starting values (Max Health 10), not with the highest one (20) → leave: Low: QA measured 6.9 free canvas units at 20, the same as at 10, and the highest value has two digits.
+- #141 · https://github.com/Yuvallevi60/Space-Shooters/pull/163 · review: The runs showing that the shield-damage and health-damage bar tests fail when the bar update is removed have no committed record, so review could not confirm them. → leave: Both tests compare the bar's value before and after damage, so they would fail without the update; a record adds little.
+
+### Save files
+
+- no change in 6 files
+
+### Factory problems
+
+- none
+
+### Not checked
+
+- No fix of this run was checked on a real device; all checks ran in the Unity Editor
+- Cards #134 and #135 had no stored proof from the search; the Builder wrote their failing tests from the card
+
+### Owner
+
+- Manual fixes: none recorded. The run merged these records itself: tell the session that judges the run of anything you fixed by hand, for the next run's records; each one counts as an intervention.

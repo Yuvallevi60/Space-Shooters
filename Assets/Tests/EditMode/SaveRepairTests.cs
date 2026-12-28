@@ -262,6 +262,21 @@ public class SaveRepairTests
         Assert.AreEqual(want.WorldScale, loaded.WorldScale, 1e-5f);
     }
 
+    // The other tests write the file from GameSettings itself, so they would also pass under a new name (#154)
+    [Test]
+    [Category("settings")][Category("saves")]
+    public void GameSettings_SpawnInterval_IsLoadedFromAndSavedUnderItsName()
+    {
+        string path = WriteRaw("gameSettings.json", "{\"joystickType\":0,\"JoystickSpeed\":12.0,\"SpawnInterval\":2.5,\"WorldScale\":2.0}");
+
+        GameSettings loaded = SaveManager.LoadFile<GameSettings>(path);
+        Assert.AreEqual(2.5f, loaded.SpawnInterval);
+
+        loaded.SpawnInterval = 4.5f;
+        SaveManager.SaveFile(loaded, path);
+        StringAssert.Contains("\"SpawnInterval\":4.5", File.ReadAllText(path));
+    }
+
     // The spawn interval was saved under another name before #145, and an old file is not converted.
     // The old name is in two parts so that a search for it finds only code that still uses it.
     [Test]

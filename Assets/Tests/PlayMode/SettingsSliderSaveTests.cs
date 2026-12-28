@@ -15,7 +15,6 @@ public class SettingsSliderSaveTests : SettingsSliderTest
 {
     public enum Row { JoystickSpeed, SpawnInterval, WorldScale }
 
-    private int saves;
     private Row row;
     private TMP_Text label;
 
@@ -134,13 +133,7 @@ public class SettingsSliderSaveTests : SettingsSliderTest
     {
         WriteSave("gameSettings.json", "{\"joystickType\":0,\"JoystickSpeed\":12.0,\"SpawnInterval\":2.5,\"WorldScale\":2.0}");
         CreateManagers();
-        saves = 0;
-        Func<GameSettings, bool> save = GameManager.Instance.saveGameSettings;
-        GameManager.Instance.saveGameSettings = settings =>
-        {
-            saves++;
-            return save(settings);
-        };
+        CountSaves();
         yield return LoadMainMenu();
         yield return ShowSettings();
 

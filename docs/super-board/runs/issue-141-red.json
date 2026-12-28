@@ -1,0 +1,20 @@
+{
+  "issue": 141,
+  "red": [
+    {
+      "commit": "d07a9a40a09f0d998c0d15cf8a4f9586ca26ed1e",
+      "recordedAt": "2026-12-28T18:32:49+00:00",
+      "factory": "0.22.3",
+      "tests": [
+        {
+          "fullName": "ShieldBarTouchTests.Drag_ThatStartsOnTheShieldBar_SteersTheShipAndLeavesTheBarAlone",
+          "message": "The shield was not hit, so its bar must not change. On the press the bar went from 2 to 0.5; the drag moved the ship 0\r\n  Expected: 2.0f\r\n  But was:  0.5f"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/PlayMode/ShieldBarTouchTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

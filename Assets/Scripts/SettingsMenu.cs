@@ -41,24 +41,30 @@ public class SettingsMenu : MonoBehaviour
     private IEnumerable<SettingsSlider> SettingsSliders() =>
         new[] { joystickSpeedSlider, spawnIntervalSlider, worldScaleSlider }.OfType<SettingsSlider>();
 
-    // The app can be closed while it is in the background, so a pending change is saved on the way out.
+    // The app can be closed while it is in the background, so a change that is not on the disk is saved on the way out.
     // This is here and not in SettingsSlider, where it would hide Selectable's own OnApplicationFocus.
     private void OnApplicationFocus(bool hasFocus)
     {
         if (!hasFocus)
-            EndHolds();
+            SaveBeforeLeaving();
     }
 
     private void OnApplicationPause(bool isPaused)
     {
         if (isPaused)
-            EndHolds();
+            SaveBeforeLeaving();
     }
 
-    private void EndHolds()
+    // Ends the holds, which saves their pending change, and tries again a save that failed before.
+    // The end of a hold already tries that again, so one call never tries twice for the same change.
+    private void SaveBeforeLeaving()
     {
+        bool wasHeld = SettingsSliders().Any(slider => slider.IsHeld);
         foreach (SettingsSlider slider in SettingsSliders())
             slider.EndHold();
+
+        if (!wasHeld && GameManager.Instance != null && GameManager.Instance.SettingsSaveFailed)
+            SaveIfChanged();
     }
 
     // The page can close during a drag (Android Back), and then the slider gets no release.

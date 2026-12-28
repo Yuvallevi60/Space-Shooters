@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using System.IO;
 using NUnit.Framework;
 using TMPro;
@@ -12,13 +11,12 @@ using UnityEngine.UI;
 // One press or drag of a Settings slider writes the settings file once, when it ends (#43).
 // The tests send the pointer and key events that Unity's input module sends, to the sliders of the real MainMenu.
 [Category("settings")][Category("saves")]
-public class SettingsSliderSaveTests : PlaySceneTest
+public class SettingsSliderSaveTests : SettingsSliderTest
 {
     public enum Row { JoystickSpeed, SpawnInterval, WorldScale }
 
     private int saves;
     private Row row;
-    private Slider slider;
     private TMP_Text label;
 
     [UnityTest]
@@ -191,42 +189,6 @@ public class SettingsSliderSaveTests : PlaySceneTest
             _ => saved.WorldScale
         };
         Assert.AreEqual(value, savedValue, 1e-5f, "Value in the settings file");
-    }
-
-    private Vector2 HandlePosition() => ScreenPosition(slider.handleRect, 0.5f);
-
-    private Vector2 TrackPosition(float along) => ScreenPosition((RectTransform)slider.handleRect.parent, along);
-
-    private static Vector2 ScreenPosition(RectTransform area, float along)
-    {
-        Rect rect = area.rect;
-        // The menu canvas is an overlay, so it has no camera
-        return RectTransformUtility.WorldToScreenPoint(null,
-            area.TransformPoint(new Vector2(Mathf.Lerp(rect.xMin, rect.xMax, along), rect.center.y)));
-    }
-
-    private PointerEventData Press(Vector2 position)
-    {
-        PointerEventData finger = new PointerEventData(EventSystem.current) { position = position };
-        List<RaycastResult> hits = new List<RaycastResult>();
-        EventSystem.current.RaycastAll(finger, hits);
-        Assert.IsNotEmpty(hits, "Nothing gets the press");
-        finger.pointerCurrentRaycast = finger.pointerPressRaycast = hits[0];
-
-        GameObject pressed = ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, finger, ExecuteEvents.pointerDownHandler);
-        Assert.AreEqual(slider.gameObject, pressed, "The slider does not get the press");
-        return finger;
-    }
-
-    private void Drag(PointerEventData finger, Vector2 position)
-    {
-        finger.position = position;
-        ExecuteEvents.Execute(slider.gameObject, finger, ExecuteEvents.dragHandler);
-    }
-
-    private void Release(PointerEventData finger)
-    {
-        ExecuteEvents.Execute(slider.gameObject, finger, ExecuteEvents.pointerUpHandler);
     }
 
     private void KeyStep(MoveDirection direction)

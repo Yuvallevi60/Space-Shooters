@@ -1,0 +1,6 @@
+head: d7560f64b73aa2f0cabab3bb5cac85e287067b1d
+command: super-board-unity-verify.py --filter SettingsPressFocusLossTests --filter SettingsSaveRetryTests --filter SettingsSliderSaveTests
+exit: 0
+unity-verify: compile=ok
+unity-verify: playmode=ok (48/48 passed)
+unity-verify: ok tests=unmatched playmode=48/48 seconds=206 editor_pid=5644 restarted=no

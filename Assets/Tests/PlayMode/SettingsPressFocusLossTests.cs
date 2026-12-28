@@ -12,12 +12,11 @@ using UnityEngine.UI;
 // The player presses a Settings slider and the app goes to the background before the finger moves (#138).
 // The touch goes through Unity's own input module, in the real MainMenu.
 [Category("settings")][Category("saves")]
-public class SettingsPressFocusLossTests : PlaySceneTest
+public class SettingsPressFocusLossTests : SettingsSliderTest
 {
     public enum Row { JoystickSpeed, SpawnInterval, WorldScale }
 
     private int saves;
-    private Slider slider;
     private TMP_Text label;
     private OneFinger finger;
 
@@ -25,7 +24,7 @@ public class SettingsPressFocusLossTests : PlaySceneTest
     public IEnumerator LeavingTheAppDuringAPress_KeepsTheValueTheLabelShows()
     {
         yield return OpenSettings(Row.JoystickSpeed);
-        yield return Press(TrackPosition(1));
+        yield return TouchDown(TrackPosition(1));
         Assert.AreEqual("20", label.text, "The press did not move the slider");
 
         LeaveApp();
@@ -38,7 +37,7 @@ public class SettingsPressFocusLossTests : PlaySceneTest
     public IEnumerator LeavingTheAppDuringAPress_KeepsTheSpawnInterval()
     {
         yield return OpenSettings(Row.SpawnInterval);
-        yield return Press(TrackPosition(1));
+        yield return TouchDown(TrackPosition(1));
         Assert.AreEqual("5 s", label.text, "The press did not move the slider");
 
         LeaveApp();
@@ -50,7 +49,7 @@ public class SettingsPressFocusLossTests : PlaySceneTest
     public IEnumerator LeavingTheAppDuringAPress_KeepsTheWorldScale()
     {
         yield return OpenSettings(Row.WorldScale);
-        yield return Press(TrackPosition(1));
+        yield return TouchDown(TrackPosition(1));
         Assert.AreEqual("3", label.text, "The press did not move the slider");
 
         LeaveApp();
@@ -63,7 +62,7 @@ public class SettingsPressFocusLossTests : PlaySceneTest
     public IEnumerator LosingOnlyTheFocusDuringAPress_KeepsTheValueTheLabelShows([Values] Row row)
     {
         yield return OpenSettings(row);
-        yield return Press(TrackPosition(1));
+        yield return TouchDown(TrackPosition(1));
         (string shown, float expected) = row switch
         {
             Row.JoystickSpeed => ("20", 20f),
@@ -89,7 +88,7 @@ public class SettingsPressFocusLossTests : PlaySceneTest
     public IEnumerator KeyStepAfterOnlyTheFocusWasLost_WithNoRelease_WritesOnce([Values] Row row)
     {
         yield return OpenSettings(row);
-        yield return Press(HandlePosition());
+        yield return TouchDown(HandlePosition());
         SendToAll("OnApplicationFocus", false);
         SendToAll("OnApplicationFocus", true);
         Assert.AreEqual(0, saves, "Saves before the key step");
@@ -104,7 +103,7 @@ public class SettingsPressFocusLossTests : PlaySceneTest
     public IEnumerator PausingTheAppDuringAPress_WritesOnce()
     {
         yield return OpenSettings(Row.JoystickSpeed);
-        yield return Press(TrackPosition(1));
+        yield return TouchDown(TrackPosition(1));
 
         SendToAll("OnApplicationPause", true);
 
@@ -116,7 +115,7 @@ public class SettingsPressFocusLossTests : PlaySceneTest
     public IEnumerator KeyStepAfterTheReturn_WithNoRelease_WritesOnce([Values] Row row)
     {
         yield return OpenSettings(row);
-        yield return Press(HandlePosition());
+        yield return TouchDown(HandlePosition());
         LeaveApp();
         ReturnToApp();
 
@@ -130,7 +129,7 @@ public class SettingsPressFocusLossTests : PlaySceneTest
     {
         yield return OpenSettings(row);
         string startValue = label.text;
-        yield return Press(HandlePosition());
+        yield return TouchDown(HandlePosition());
         Assert.AreEqual(startValue, label.text, "The press moved the slider");
 
         LeaveApp();
@@ -142,7 +141,7 @@ public class SettingsPressFocusLossTests : PlaySceneTest
     public IEnumerator DragThatGoesOnAfterTheReturn_WritesOnceOnRelease()
     {
         yield return OpenSettings(Row.JoystickSpeed);
-        yield return Press(TrackPosition(1));
+        yield return TouchDown(TrackPosition(1));
         LeaveApp();
         ReturnToApp();
         saves = 0;
@@ -162,7 +161,7 @@ public class SettingsPressFocusLossTests : PlaySceneTest
     public IEnumerator LeavingTheAppDuringADrag_KeepsTheValue_AndWritesOnce()
     {
         yield return OpenSettings(Row.JoystickSpeed);
-        yield return Press(HandlePosition());
+        yield return TouchDown(HandlePosition());
         finger.Touch(TouchPhase.Moved, TrackPosition(1));
         yield return null;
         Assert.AreEqual("20", label.text, "The drag did not move the slider");
@@ -179,7 +178,7 @@ public class SettingsPressFocusLossTests : PlaySceneTest
     public IEnumerator ReleaseAfterTheReturn_WritesNothingMore()
     {
         yield return OpenSettings(Row.JoystickSpeed);
-        yield return Press(TrackPosition(1));
+        yield return TouchDown(TrackPosition(1));
         LeaveApp();
         ReturnToApp();
         Assert.AreEqual(1, saves, "Saves after the return");
@@ -195,7 +194,7 @@ public class SettingsPressFocusLossTests : PlaySceneTest
     public IEnumerator LeavingTheAppAfterATestEndedDuringAPress_ChangesNoRealSave()
     {
         yield return OpenSettings(Row.JoystickSpeed);
-        yield return Press(TrackPosition(1));
+        yield return TouchDown(TrackPosition(1));
         Assert.AreEqual("20", label.text, "The press did not move the slider");
 
         yield return EndTestThenLeaveApp();
@@ -269,7 +268,7 @@ public class SettingsPressFocusLossTests : PlaySceneTest
         SendToAll("OnApplicationFocus", true);
     }
 
-    private IEnumerator Press(Vector2 position)
+    private IEnumerator TouchDown(Vector2 position)
     {
         finger.Touch(TouchPhase.Began, position);
         yield return null;
@@ -298,18 +297,6 @@ public class SettingsPressFocusLossTests : PlaySceneTest
 
     private static GameSettings SavedSettings() =>
         JsonUtility.FromJson<GameSettings>(File.ReadAllText(Path.Combine(SaveManager.SaveFolder, "gameSettings.json")));
-
-    private Vector2 HandlePosition() => ScreenPosition(slider.handleRect, 0.5f);
-
-    private Vector2 TrackPosition(float along) => ScreenPosition((RectTransform)slider.handleRect.parent, along);
-
-    private static Vector2 ScreenPosition(RectTransform area, float along)
-    {
-        Rect rect = area.rect;
-        // The menu canvas is an overlay, so it has no camera
-        return RectTransformUtility.WorldToScreenPoint(null,
-            area.TransformPoint(new Vector2(Mathf.Lerp(rect.xMin, rect.xMax, along), rect.center.y)));
-    }
 
     // Unity sends the application messages to every active object
     private static void SendToAll(string message, bool value)

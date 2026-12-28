@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using NUnit.Framework;
@@ -153,5 +154,32 @@ public class UpgradesMenuTests
         Assert.AreEqual("5", LabelOf(field));
         Assert.AreEqual(5, SliderOf(field).value, 1e-5f);
         Assert.AreEqual(10, gameManager.gameStats.TotalCoins);
+    }
+
+    [Test]
+    public void Open_ShowsTheStatsByNormalWords()
+    {
+        Call("Awake");
+        Call("OnEnable");
+
+        var names = new List<string>();
+        foreach (Transform field in container)
+            names.Add(field.Find("Name").GetComponent<TextMeshProUGUI>().text);
+
+        CollectionAssert.AreEqual(new[] { "Strength", "Defense", "Max Health", "Heal Rate" }, names);
+    }
+
+    // The shown name is not the key of the stat: the save file keeps the key (#135)
+    [TestCase("Max Health", "MaxHealth", 12)]
+    [TestCase("Heal Rate", "HealRate", 3)]
+    public void Buy_RaisesTheStatAndSavesItUnderItsKey(string shownName, string key, float expected)
+    {
+        Transform field = Open(shownName);
+
+        Press(field);
+
+        Assert.AreEqual(expected, Stat(key).Value);
+        var saved = JsonUtility.FromJson<Progress>(File.ReadAllText(Path.Combine(dir, "progress.json")));
+        Assert.AreEqual(expected, saved.playerStats.GetStatValue(key));
     }
 }

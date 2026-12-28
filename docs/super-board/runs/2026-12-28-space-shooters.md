@@ -119,3 +119,41 @@
 ### Owner
 
 - Manual fixes: none recorded. The run merged these records itself: tell the session that judges the run of anything you fixed by hand, for the next run's records; each one counts as an intervention.
+
+## Run 23:36
+
+| Card | Lanes | Final | Column | Detail |
+|---|---|---|---|---|
+| #150 | build:advanced → qa:advanced → review:advanced | advanced | Done | PR #167 merged through the merge gate as 5d9d834; 3/3 AC, truth 96/100, one comment nit left open |
+| #154 | build:advanced → qa:advanced → review:advanced | advanced | Done | PR #168 merged through the merge gate as 1eee9ff; 5/5 AC, truth 94/100, one comment nit left open |
+
+### Events
+
+- 23:36 · remote-control: on
+
+### Stops
+
+- none
+
+### Open gaps
+
+- #150 · https://github.com/Yuvallevi60/Space-Shooters/pull/167 · review: The comment at Assets/Tests/PlayMode/SettingsSliderTest.cs:27 says Press sends its event straight to the slider, but Press raycasts first and then checks that the slider took it. → leave: Comment wording only, with no effect on the tests; it can be corrected the next time the file is edited.
+- #154 · https://github.com/Yuvallevi60/Space-Shooters/pull/168 · qa: If Settings is closed while saves still fail, leaving the app later from the main menu or a game does not retry the failed settings save → leave: The card limits the retry to while Settings is open; it needs storage that still fails at closing, and the loss is one settings change. Found by reading the code, not run.
+- #154 · https://github.com/Yuvallevi60/Space-Shooters/pull/168 · review: The comment at Assets/Scripts/SettingsMenu.cs:59 says one call never tries a save twice, but with two sliders held by two fingers while saves fail, leaving the app tries once per held slider → leave: One extra failed write attempt and log line in a very rare case, with no data loss; found by reading the code, not run
+
+### Save files
+
+- no change in 6 files
+
+### Factory problems
+
+- none
+
+### Not checked
+
+- No fix of this run was checked on a real device; all checks ran in the Unity Editor
+- Factory problems: the output of every tool call in both waves was searched by script for exit codes, tracebacks and missing commands, and the comments on #150, #154, PR #167 and PR #168 were read. Three hits were slips in the agents own temporary commands, not factory faults. A failure inside a chained command that printed none of these can be missed
+
+### Owner
+
+- Manual fixes: none recorded. The run merged these records itself: tell the session that judges the run of anything you fixed by hand, for the next run's records; each one counts as an intervention.

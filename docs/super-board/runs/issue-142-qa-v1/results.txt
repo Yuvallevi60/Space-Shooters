@@ -1,0 +1,17 @@
+# issue 142 QA v1, code head ee7e6adccecb31ecf79adc643dd313a47734428f
+$ super-board-unity-verify.py --filter GameOverTotalsTests --filter SameStepGameOverTests --category flow --category combat
+unity-verify: ok tests=20/20 playmode=17/17 (exit 0)
+$ super-board-unity-verify.py --filter ScoreKeeperTests --filter RestartInPlaySceneTests
+unity-verify: ok playmode=4/4 (exit 0)
+
+Breaks, one at a time, never committed (super-board-unity-verify.py --filter GameOverTotalsTests, exit 1 each):
+ScoreKeeper.AddScore guard off -> AfterGameOver_..._LeaveTheTotalsUnchanged red: score 15 instead of 5
+ScoreKeeper.AddMoney guard off -> same test red: coins 6 instead of 3
+Enemy.Death kill guard off -> same test red: kills 1 instead of 0
+Enemy.OnTriggerEnter2D Death after Attack -> EnemyThatKillsThePlayer_IsCountedInTheShownAndSavedTotals red: shown kills 0 instead of 1
+
+$ (restored) super-board-unity-verify.py --filter GameOverTotalsTests --filter SameStepGameOverTests
+unity-verify: compile=ok
+unity-verify: playmode=ok (3/3 passed)
+unity-verify: ok tests=unmatched playmode=3/3 seconds=57 editor_pid=1568 restarted=no
+(exit 0)

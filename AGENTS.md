@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- super-board:begin v0.22.5 (managed; edits inside are overwritten on upgrade) -->
+<!-- super-board:begin v0.22.6 (managed; edits inside are overwritten on upgrade) -->
 ## Super Board
 
 Board: Backlog · Ready · Building · QA · Review · Blocked · Done. Labels route: `qa` skips Building · `bug`, `feature`, none → built first.

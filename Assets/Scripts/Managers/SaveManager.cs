@@ -124,7 +124,7 @@ public class SaveManager : MonoBehaviour
         // Not File.Exists: it also says false for a file that is there but cannot be reached
         catch (Exception e) when (e is FileNotFoundException || e is DirectoryNotFoundException)
         {
-            // No save yet: json stays null and the defaults are written below
+            // json stays null: the save is looked for in the temp file, else the defaults are written below
         }
         catch (Exception e)
         {
@@ -133,55 +133,109 @@ public class SaveManager : MonoBehaviour
             return new T();
         }
 
-        if (json != null)
+        bool saveIsGood = true;
+        if (!TryParse(json, out T data, out string reason))
         {
-            string reason;
-            T data = default;
-            try
-            {
-                data = JsonUtility.FromJson<T>(json);
-                reason = "file is empty";
-            }
-            catch (Exception e)
-            {
-                reason = e.Message;
-            }
+            string problem = json == null
+                ? $"did not find '{fileName}'"
+                : $"could not load '{fileName}' ({reason}). {CopyAside(path)}";
 
-            if (data != null)
+            // A save that was cut off can still be complete in its temp file
+            if (!TryReadTempFile(path, out data))
             {
-                // A file that parses can still miss fields or hold bad values (old or edited save).
-                if (data is IRepairableSave save)
+                if (json != null)
                 {
-                    List<string> repaired = save.Repair();
-                    foreach (string field in repaired)
-                    {
-                        Debug.LogWarning($"SaveManager: '{fileName}' had a missing, invalid or out-of-range '{field}'. Set it to a valid value.");
-                    }
-                    if (repaired.Count > 0)
-                    {
-                        SaveFile(data, path);
-                    }
+                    Debug.LogWarning($"SaveManager: {problem} and reset to defaults.");
                 }
-                return data;
+                T defaults = new T();
+                SaveFile(defaults, path);
+                return defaults;
             }
 
-            // Keep the bad file aside for inspection instead of crashing the game, then start fresh.
-            string backup;
-            try
-            {
-                File.Copy(path, path + ".corrupt", true);
-                backup = $"Copied it to '{fileName}.corrupt'";
-            }
-            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
-            {
-                backup = $"Could not back it up ({e.Message})";
-            }
-            Debug.LogWarning($"SaveManager: could not load '{fileName}' ({reason}). {backup} and reset to defaults.");
+            string putBack = PutBackTempFile(path, out saveIsGood);
+            Debug.LogWarning($"SaveManager: {problem} and recovered the save from '{fileName}.tmp'.{putBack}");
         }
 
-        T defaults = new T();
-        SaveFile(defaults, path);
-        return defaults;
+        // A file that parses can still miss fields or hold bad values (old or edited save).
+        if (data is IRepairableSave save)
+        {
+            List<string> repaired = save.Repair();
+            foreach (string field in repaired)
+            {
+                Debug.LogWarning($"SaveManager: '{fileName}' had a missing, invalid or out-of-range '{field}'. Set it to a valid value.");
+            }
+            // SaveFile empties the temp file first, so not while that is the only good copy
+            if (repaired.Count > 0 && saveIsGood)
+            {
+                SaveFile(data, path);
+            }
+        }
+        return data;
+    }
+
+    // False for a missing (null), empty or damaged file
+    private static bool TryParse<T>(string json, out T data, out string reason)
+    {
+        data = default;
+        reason = "file is empty";
+        if (json == null)
+        {
+            return false;
+        }
+        try
+        {
+            data = JsonUtility.FromJson<T>(json);
+        }
+        catch (Exception e)
+        {
+            reason = e.Message;
+        }
+        return data != null;
+    }
+
+    private static bool TryReadTempFile<T>(string path, out T data)
+    {
+        try
+        {
+            return TryParse(readFile(path + ".tmp"), out data, out _);
+        }
+        // Missing or unreadable: there is nothing to recover from
+        catch (Exception)
+        {
+            data = default;
+            return false;
+        }
+    }
+
+    // Copies instead of calling SaveFile, which would empty the only good copy before writing.
+    // Returns what to add to the log message.
+    private static string PutBackTempFile(string path, out bool done)
+    {
+        try
+        {
+            File.Copy(path + ".tmp", path, true);
+            done = true;
+            return "";
+        }
+        catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+        {
+            done = false;
+            return $" Could not put it back ({e.Message}).";
+        }
+    }
+
+    // Keeps a bad file for inspection. Returns what happened, for the log message.
+    private static string CopyAside(string path)
+    {
+        try
+        {
+            File.Copy(path, path + ".corrupt", true);
+            return $"Copied it to '{Path.GetFileName(path)}.corrupt'";
+        }
+        catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+        {
+            return $"Could not back it up ({e.Message})";
+        }
     }
 }
 

@@ -1,0 +1,44 @@
+{
+  "issue": 113,
+  "red": [
+    {
+      "commit": "bc074e9b35c396600c8927cd96243ac3bfce3807",
+      "recordedAt": "2026-12-29T11:19:55+00:00",
+      "factory": "0.22.5",
+      "tests": [
+        {
+          "fullName": "InterruptedFallbackSaveTests.MissingOrDamagedSave_IsRecoveredFromTheTempFile(\"cut off\")",
+          "message": "Expected: 2.5f\r\n  But was:  3.0f"
+        },
+        {
+          "fullName": "InterruptedFallbackSaveTests.MissingOrDamagedSave_IsRecoveredFromTheTempFile(\"empty\")",
+          "message": "Expected: 2.5f\r\n  But was:  3.0f"
+        },
+        {
+          "fullName": "InterruptedFallbackSaveTests.MissingOrDamagedSave_IsRecoveredFromTheTempFile(\"missing\")",
+          "message": "Expected: 2.5f\r\n  But was:  3.0f"
+        },
+        {
+          "fullName": "InterruptedFallbackSaveTests.RecoveredSaveThatCannotBePutBack_StaysInTheTempFile",
+          "message": "Expected: 2.5f\r\n  But was:  3.0f"
+        },
+        {
+          "fullName": "InterruptedFallbackSaveTests.RecoveredTempFile_IsRepairedLikeANormalLoad(\"invalid value\")",
+          "message": "Expected: 2.5f\r\n  But was:  3.0f"
+        },
+        {
+          "fullName": "InterruptedFallbackSaveTests.RecoveredTempFile_IsRepairedLikeANormalLoad(\"missing field\")",
+          "message": "Expected: 2.5f\r\n  But was:  3.0f"
+        },
+        {
+          "fullName": "InterruptedFallbackSaveTests.SaveFile_WhenSwapAndDirectWriteFail_NextLoadStillHasTheCoins",
+          "message": "the old or the new save must survive a failed save\r\n  Expected: 400.0f or 500.0f\r\n  But was:  0.0f"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/EditMode/InterruptedFallbackSaveTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

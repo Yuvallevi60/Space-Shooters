@@ -1,0 +1,20 @@
+{
+  "issue": 142,
+  "red": [
+    {
+      "commit": "3fd5b45323800005dd4bcad30d882472d6fb6c74",
+      "recordedAt": "2026-12-29T11:46:58+00:00",
+      "factory": "0.22.5",
+      "tests": [
+        {
+          "fullName": "SameStepGameOverTests.GameOver_EnemiesAndCoinsTouchThePlayerInTheDeadlyStep_ShownTotalsAreSaved",
+          "message": "The Game Over screen (expected) against the save file (actual)\r\n  Expected string length 26 but was 25. Strings differ at index 6.\r\n  Expected: \"score 10, coins 2, kills 2\"\r\n  But was:  \"score 5, coins 1, kills 1\"\r\n  -----------------^"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/PlayMode/SameStepGameOverTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

@@ -169,4 +169,49 @@ public class InterruptedFallbackSaveTests
         LogAssert.NoUnexpectedReceived();
         Assert.AreEqual(invalid, File.ReadAllText(TempPath));
     }
+
+    // A read-only file refuses the copy with UnauthorizedAccessException, an open one with IOException
+    [Test]
+    public void DamagedReadOnlySave_IsStillRecoveredFromTheTempFile()
+    {
+        File.WriteAllText(SettingsPath, "");
+        File.WriteAllText(TempPath, SettingsJson(2.5f));
+        File.SetAttributes(SettingsPath, FileAttributes.ReadOnly);
+        ExpectOneWarning("recovered.*[Cc]ould not put it back");
+        try
+        {
+            Assert.AreEqual(2.5f, LoadedSpawnInterval());
+        }
+        finally
+        {
+            // The .corrupt copy takes over the attribute, and the teardown deletes both
+            foreach (string file in Directory.GetFiles(dir))
+                File.SetAttributes(file, FileAttributes.Normal);
+        }
+
+        LogAssert.NoUnexpectedReceived();
+        Assert.AreEqual(SettingsJson(2.5f), File.ReadAllText(TempPath), "The only good copy");
+    }
+
+    [Test]
+    public void RecoveredProgressWithAMissingUpgrade_IsRepairedAndSaved()
+    {
+        string path = Path.Combine(dir, "progress.json");
+        var upgrades = new PlayerStats();
+        upgrades.upgradableStats.Find(s => s.Name == "Strength").Value = 3;
+        upgrades.upgradableStats.RemoveAll(s => s.Name == "Defense");
+        File.WriteAllText(path + ".tmp", JsonUtility.ToJson(new Progress { gameStats = { TotalCoins = 500 }, playerStats = upgrades }));
+        LogAssert.Expect(LogType.Warning, new Regex(@"progress\.json.*recovered"));
+        LogAssert.Expect(LogType.Warning, new Regex(@"progress\.json.*Defense"));
+
+        Progress loaded = SaveManager.LoadFile<Progress>(path);
+
+        Assert.AreEqual(500f, loaded.gameStats.TotalCoins);
+        Assert.AreEqual(3f, loaded.playerStats.GetStatValue("Strength"));
+        Assert.AreEqual(1f, loaded.playerStats.GetStatValue("Defense"));
+        LogAssert.NoUnexpectedReceived();
+        Progress onDisk = JsonUtility.FromJson<Progress>(File.ReadAllText(path));
+        Assert.AreEqual(500f, onDisk.gameStats.TotalCoins);
+        Assert.IsTrue(onDisk.playerStats.upgradableStats.Exists(s => s.Name == "Defense"), "The repair is saved too");
+    }
 }

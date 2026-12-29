@@ -1,0 +1,5 @@
+unity-verify: compile=ok
+unity-verify: tests=ok (92/92 passed)
+unity-verify: restored ProjectSettings/TimeManager.asset: Unity rewrote only its line endings
+unity-verify: playmode=ok (61/61 passed)
+unity-verify: ok tests=92/92 playmode=61/61 seconds=79 editor_pid=1568 restarted=no

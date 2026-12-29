@@ -1,0 +1,53 @@
+Each part of the fix in SaveManager.cs was broken alone, never committed, and the file restored after.
+Command: super-board-unity-verify.py --filter InterruptedFallbackSaveTests
+
+AC1/AC2 temp file never used exit 1
+  9 of 19 tests failed
+  red: InterruptedFallbackSaveTests.DamagedReadOnlySave_IsStillRecoveredFromTheTempFile
+  red: InterruptedFallbackSaveTests.MissingOrDamagedSave_IsRecoveredFromTheTempFile("missing")
+  red: InterruptedFallbackSaveTests.MissingOrDamagedSave_IsRecoveredFromTheTempFile("empty")
+  red: InterruptedFallbackSaveTests.MissingOrDamagedSave_IsRecoveredFromTheTempFile("cut off")
+  red: InterruptedFallbackSaveTests.RecoveredProgressWithAMissingUpgrade_IsRepairedAndSaved
+  red: InterruptedFallbackSaveTests.RecoveredSaveThatCannotBePutBack_StaysInTheTempFile
+  red: InterruptedFallbackSaveTests.RecoveredTempFile_IsRepairedLikeANormalLoad("missing field")
+  red: InterruptedFallbackSaveTests.RecoveredTempFile_IsRepairedLikeANormalLoad("invalid value")
+  red: InterruptedFallbackSaveTests.SaveFile_WhenSwapAndDirectWriteFail_NextLoadStillHasTheCoins
+AC3 temp file wins over valid save exit 1
+  4 of 19 tests failed
+  red: InterruptedFallbackSaveTests.MissingOrDamagedSave_IsRecoveredFromTheTempFile("missing")
+  red: InterruptedFallbackSaveTests.MissingOrDamagedSave_IsRecoveredFromTheTempFile("empty")
+  red: InterruptedFallbackSaveTests.MissingOrDamagedSave_IsRecoveredFromTheTempFile("cut off")
+  red: InterruptedFallbackSaveTests.ValidSave_IgnoresTheTempFile
+AC4 failed read falls through exit 1
+  1 of 19 tests failed
+  red: InterruptedFallbackSaveTests.SaveThatCannotBeRead_IgnoresTheTempFile
+AC5 no corrupt copy exit 1
+  10 of 19 tests failed
+  red: InterruptedFallbackSaveTests.DamagedSaveWithoutAGoodTempFile_IsCopiedAsideAndReset("empty","missing")
+  red: InterruptedFallbackSaveTests.DamagedSaveWithoutAGoodTempFile_IsCopiedAsideAndReset("empty","empty")
+  red: InterruptedFallbackSaveTests.DamagedSaveWithoutAGoodTempFile_IsCopiedAsideAndReset("empty","cut off")
+  red: InterruptedFallbackSaveTests.DamagedSaveWithoutAGoodTempFile_IsCopiedAsideAndReset("empty","locked")
+  red: InterruptedFallbackSaveTests.DamagedSaveWithoutAGoodTempFile_IsCopiedAsideAndReset("cut off","missing")
+  red: InterruptedFallbackSaveTests.DamagedSaveWithoutAGoodTempFile_IsCopiedAsideAndReset("cut off","empty")
+  red: InterruptedFallbackSaveTests.DamagedSaveWithoutAGoodTempFile_IsCopiedAsideAndReset("cut off","cut off")
+  red: InterruptedFallbackSaveTests.DamagedSaveWithoutAGoodTempFile_IsCopiedAsideAndReset("cut off","locked")
+  red: InterruptedFallbackSaveTests.MissingOrDamagedSave_IsRecoveredFromTheTempFile("empty")
+  red: Interr
+AC5 unreadable temp throws exit 1
+  2 of 19 tests failed
+  red: InterruptedFallbackSaveTests.DamagedSaveWithoutAGoodTempFile_IsCopiedAsideAndReset("empty","locked")
+  red: InterruptedFallbackSaveTests.DamagedSaveWithoutAGoodTempFile_IsCopiedAsideAndReset("cut off","locked")
+AC6 no repair after recovery exit 1
+  3 of 19 tests failed
+  red: InterruptedFallbackSaveTests.RecoveredProgressWithAMissingUpgrade_IsRepairedAndSaved
+  red: InterruptedFallbackSaveTests.RecoveredSaveThatCannotBePutBack_StaysInTheTempFile
+  red: InterruptedFallbackSaveTests.RecoveredTempFile_IsRepairedLikeANormalLoad("invalid value")
+repair saved over only good copy exit 1
+  1 of 19 tests failed
+  red: InterruptedFallbackSaveTests.RecoveredSaveThatCannotBePutBack_StaysInTheTempFile
+QA repair not saved after recovery exit 1
+  1 of 19 tests failed
+  red: InterruptedFallbackSaveTests.RecoveredProgressWithAMissingUpgrade_IsRepairedAndSaved
+QA put-back Unauthorized not caught exit 1
+  1 of 19 tests failed
+  red: InterruptedFallbackSaveTests.DamagedReadOnlySave_IsStillRecoveredFromTheTempFile

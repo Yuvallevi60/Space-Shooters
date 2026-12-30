@@ -1,0 +1,24 @@
+Tested commit: 3b62df6
+
+$ super-board-red-evidence.py check --issue 139
+4 test(s) failed before the fix and pass now
+NOTE changed since it failed on b98489e4e: Assets/Tests/PlayMode/SettingsSaveRetryTests.cs
+(the change adds one test and one TearDown line; the 4 recorded tests are the same)
+
+$ super-board-unity-verify.py
+compile=ok
+tests=ok (90/90 passed)
+playmode=ok (105/105 passed)
+
+Uncommitted break, to see the two guard tests that were never recorded as failing fail:
+- SettingsMenu.SaveIfChanged never skips a save
+- SaveManager.Save returns false for a skipped save
+$ super-board-unity-verify.py --filter SettingsSaveRetryTests
+FAILED SameValueAndClosingAfterASuccessfulSave_WriteNothing(True): The release on the same value saved
+FAILED SameValueAndClosingAfterASuccessfulSave_WriteNothing(False): The release on the same value saved
+FAILED SaveSkippedForAnUnreadFile_IsNotAFailedSave: The skipped save counts as a failed one
+playmode=failed (3 failed, 3/6 passed)
+
+Both files restored:
+$ super-board-unity-verify.py --filter SettingsSaveRetryTests
+playmode=ok (6/6 passed)

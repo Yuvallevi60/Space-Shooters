@@ -11,7 +11,7 @@ public class EnemyShotController : MonoBehaviour, IDamageDealer
 
     private Vector2 direction;
 
-    public ParticleSystem HitExploasionEffect;
+    public ParticleSystem HitExplosionEffect;
 
     // Block a second hit in the same physics step (both would despawn and spawn a hit effect)
     private bool hasHit;
@@ -68,7 +68,7 @@ public class EnemyShotController : MonoBehaviour, IDamageDealer
             if (damageable != null)
                 DamageManager.Instance.Attack(this, damageable);
 
-            PoolManager.Spawn(HitExploasionEffect, transform.position, Quaternion.identity);
+            PoolManager.Spawn(HitExplosionEffect, transform.position, Quaternion.identity);
             PooledObject.Despawn(gameObject);
         }
     }

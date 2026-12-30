@@ -1,0 +1,2 @@
+screen=1920x1080 handler=SetSpawnInterval inMemory=0.6 file={"joystickType":0,"JoystickSpeed":20.0,"SpawnInterval":0.6000000238418579,"WorldScale":2.0}
+screen=2400x1080 handler=SetSpawnInterval inMemory=0.6 file={"joystickType":0,"JoystickSpeed":20.0,"SpawnInterval":0.6000000238418579,"WorldScale":2.0}

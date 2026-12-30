@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class UpgradesMenu : MonoBehaviour
 {
 
-    [SerializeField] private Transform updateTamplate;
+    [SerializeField] private Transform updateTemplate;
     [SerializeField] private Transform updatesContainer;
 
     [SerializeField] private TextMeshProUGUI _coinsAmount;
@@ -18,13 +18,13 @@ public class UpgradesMenu : MonoBehaviour
 
     private void Awake()
     {
-        updateTamplate.gameObject.SetActive(false);   
+        updateTemplate.gameObject.SetActive(false);   
     }
 
     private void OnEnable()
     {
         foreach (UpgradableStat stat in GameManager.Instance.playerStats.upgradableStats)
-            CerateUpgradeField(stat);
+            CreateUpgradeField(stat);
         _coinsAmount.text = GameManager.Instance.gameStats.TotalCoins.ToString();
     }
 
@@ -35,12 +35,12 @@ public class UpgradesMenu : MonoBehaviour
     }
 
 
-    private void CerateUpgradeField(UpgradableStat upgradeStat)
+    private void CreateUpgradeField(UpgradableStat upgradeStat)
     {
-        Transform upgrdeTransform = Instantiate(updateTamplate, updatesContainer);
+        Transform upgrdeTransform = Instantiate(updateTemplate, updatesContainer);
         upgrdeTransform.gameObject.SetActive(true);
 
-        upgrdeTransform.Find("Name").GetComponent<TextMeshProUGUI>().SetText(upgradeStat.Name);
+        upgrdeTransform.Find("Name").GetComponent<TextMeshProUGUI>().SetText(DisplayName(upgradeStat.Name));
 
         TextMeshProUGUI value = upgrdeTransform.Find("Value").GetComponent<TextMeshProUGUI>();
         value.SetText(upgradeStat.Value.ToString());
@@ -62,6 +62,15 @@ public class UpgradesMenu : MonoBehaviour
     }
 
 
+    // The name of a stat is its key in the code and in the save file. The page shows this text instead.
+    private static string DisplayName(string statName) => statName switch
+    {
+        StatNames.MaxHealth => "Max Health",
+        StatNames.HealRate => "Heal Rate",
+        _ => statName
+    };
+
+
     private bool TryUpgrade(string stateName)
     {
         if (_upgradePrice > GameManager.Instance.gameStats.TotalCoins)
@@ -72,11 +81,9 @@ public class UpgradesMenu : MonoBehaviour
         {
             GameManager.Instance.gameStats.TotalCoins -= _upgradePrice;
             GameManager.Instance.gameStats.SpentCoins += _upgradePrice;
-            SaveManager.Instance.SaveGameStats(GameManager.Instance.gameStats); // should change it to an event
+            GameManager.Instance.SaveProgress();
 
             _coinsAmount.text = GameManager.Instance.gameStats.TotalCoins.ToString();
-
-            GameManager.Instance.UpdatePlayerStats();
         }
         return result;
     }

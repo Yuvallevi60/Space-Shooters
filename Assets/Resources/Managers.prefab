@@ -106,7 +106,7 @@ MonoBehaviour:
       Value: 1
       MinValue: 1
       MaxValue: 5
-    AutoHealPrecent: 1
+    AutoHealPercent: 1
     HeartHealVal: 2
     MagnetDuration: 15
     ShieldHealth: 2
@@ -115,7 +115,7 @@ MonoBehaviour:
   gameSettings:
     joystickType: 2
     JoystickSpeed: 8
-    SpawnRate: 3
+    SpawnInterval: 3
     WorldScale: 1
   gameStats:
     GamesPlayed: 0

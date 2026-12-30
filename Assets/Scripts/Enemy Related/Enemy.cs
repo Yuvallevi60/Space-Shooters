@@ -17,7 +17,7 @@ public class Enemy : MonoBehaviour, IDamageable, IDamageDealer
 
     // Relate to attacking the chicken
     [SerializeField] private ParticleSystem BloodDropEffect;
-    [SerializeField] private ParticleSystem ExploasionEffect;
+    [SerializeField] private ParticleSystem ExplosionEffect;
     private float pushBackDistance = 0.2f;
 
     // Relate to the drops after thew enemy killed
@@ -68,11 +68,13 @@ public class Enemy : MonoBehaviour, IDamageable, IDamageDealer
             return;
         isDead = true;
 
-        GameManager.Instance.currentPlayStats.EnemiesKilled++;
+        // The totals are saved and final once the game is over
+        if (GameManager.Instance.State != GameState.GameOver)
+            GameManager.Instance.currentPlayStats.EnemiesKilled++;
         EventManager.Instance.ScoreChanged(scorePoints); // Add score when chicken is killed              
         if (isDrop)
             HandleDrops();
-        PoolManager.Spawn(ExploasionEffect, transform.position, Quaternion.identity); // ExploasionEffect
+        PoolManager.Spawn(ExplosionEffect, transform.position, Quaternion.identity); // ExplosionEffect
         Destroy(gameObject);
     }
 

@@ -1,0 +1,13 @@
+$ super-board-unity-verify.py   (commit 43b7eb4)
+unity-verify: compile=ok
+unity-verify: tests=ok (90/90 passed)
+unity-verify: restored ProjectSettings/TimeManager.asset: Unity rewrote only its line endings
+unity-verify: playmode=ok (76/76 passed)
+unity-verify: ok tests=90/90 playmode=76/76 seconds=74 editor_pid=16336 restarted=no
+exit 0
+
+$ super-board-red-evidence.py check --issue 117
+was red PurchaseSaveTests.Buy_WhenTheUpgradeCannotBeWritten_TheCoinsAreNotLostAfterARestart: Expected: 10.0f But was: 0.0f
+was red PurchaseSaveTests.StatsReset_WhenItCannotBeWritten_ARestartHasAllTheOldProgress: Strength Expected: 2.0f But was: 1.0f
+NOTE changed since it failed on 0ba6c25d1: Assets/Tests/EditMode/PurchaseSaveTests.cs
+ok 2 test(s) failed before the fix and pass now

@@ -1,0 +1,40 @@
+{
+  "issue": 154,
+  "red": [
+    {
+      "commit": "1eac7963aef07ec93a34aca067cbdc1454a8e262",
+      "recordedAt": "2026-12-28T22:15:08+00:00",
+      "factory": "0.22.4",
+      "tests": [
+        {
+          "fullName": "SettingsSaveRetryTests.LeavingTheAppAfterAFailedSave_WritesTheChosenValueOnce(FocusLossAndPause)",
+          "message": "Joystick speed in the settings file, after leaving the app\r\n  Expected: 20.0f\r\n  But was:  12.0f"
+        },
+        {
+          "fullName": "SettingsSaveRetryTests.LeavingTheAppAfterAFailedSave_WritesTheChosenValueOnce(FocusLossOnly)",
+          "message": "Joystick speed in the settings file, after leaving the app\r\n  Expected: 20.0f\r\n  But was:  12.0f"
+        },
+        {
+          "fullName": "SettingsSaveRetryTests.LeavingTheAppAfterAFailedSave_WritesTheChosenValueOnce(PauseOnly)",
+          "message": "Joystick speed in the settings file, after leaving the app\r\n  Expected: 20.0f\r\n  But was:  12.0f"
+        },
+        {
+          "fullName": "SettingsSaveRetryTests.LeavingTheAppWhileSavesKeepFailing_TriesTwice(False)",
+          "message": "Expected: 2\r\n  But was:  0"
+        },
+        {
+          "fullName": "SettingsSaveRetryTests.LeavingTheAppWhileSavesKeepFailing_TriesTwice(True)",
+          "message": "Expected: 2\r\n  But was:  1"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/EditMode/SaveRepairTests.cs",
+        "Assets/Tests/PlayMode/SettingsPressFocusLossTests.cs",
+        "Assets/Tests/PlayMode/SettingsSaveRetryTests.cs",
+        "Assets/Tests/PlayMode/SettingsSliderSaveTests.cs",
+        "Assets/Tests/PlayMode/SettingsSliderTest.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

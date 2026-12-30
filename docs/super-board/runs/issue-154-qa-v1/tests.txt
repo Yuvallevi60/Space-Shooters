@@ -1,0 +1,56 @@
+head: 76fa512965819b6db2d6ef3df72bf9d646c873a8
+command: super-board-unity-verify.py --filter SaveRepairTests --filter SettingsPressFocusLossTests --filter SettingsSaveRetryTests --filter SettingsSliderSaveTests --category settings
+exit: 0
+unity-verify: compile=ok
+unity-verify: tests=ok (43/43 passed)
+unity-verify: playmode=ok (68/68 passed)
+unity-verify: ok tests=43/43 playmode=68/68 seconds=388 editor_pid=5644 restarted=no
+
+Breaks made one at a time and restored, never committed:
+OnApplicationFocus = the handler does nothing, OnApplicationPause = the handler does nothing
+always-write = leaving the app saves with no condition, close-no-retry = closing Settings ignores a failed save, rename-key = the field SpawnInterval has another name
+
+== OnApplicationFocus off
+unity-verify: failed-test SettingsSaveRetryTests.LeavingTheAppAfterAFailedSave_WritesTheChosenValueOnce(FocusLossOnly)
+unity-verify: failed-test SettingsSaveRetryTests.LeavingTheAppWhileSavesKeepFailing_TriesTwice(True)
+unity-verify: failed-test SettingsSaveRetryTests.LeavingTheAppWhileSavesKeepFailing_TriesTwice(False)
+unity-verify: failed-test SettingsPressFocusLossTests.KeyStepAfterOnlyTheFocusWasLost_WithNoRelease_WritesOnce(JoystickSpeed)
+unity-verify: failed-test SettingsPressFocusLossTests.KeyStepAfterOnlyTheFocusWasLost_WithNoRelease_WritesOnce(SpawnInterval)
+unity-verify: failed-test SettingsPressFocusLossTests.KeyStepAfterOnlyTheFocusWasLost_WithNoRelease_WritesOnce(WorldScale)
+unity-verify: failed-test SettingsPressFocusLossTests.LosingOnlyTheFocusDuringAPress_KeepsTheValueTheLabelShows(JoystickSpeed)
+unity-verify: failed-test SettingsPressFocusLossTests.LosingOnlyTheFocusDuringAPress_KeepsTheValueTheLabelShows(SpawnInterval)
+unity-verify: failed-test SettingsPressFocusLossTests.LosingOnlyTheFocusDuringAPress_KeepsTheValueTheLabelShows(WorldScale)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=206 restarted=no
+
+== OnApplicationPause off
+unity-verify: failed-test SettingsSaveRetryTests.LeavingTheAppAfterAFailedSave_WritesTheChosenValueOnce(PauseOnly)
+unity-verify: failed-test SettingsSaveRetryTests.LeavingTheAppWhileSavesKeepFailing_TriesTwice(True)
+unity-verify: failed-test SettingsSaveRetryTests.LeavingTheAppWhileSavesKeepFailing_TriesTwice(False)
+unity-verify: failed-test SettingsPressFocusLossTests.PausingTheAppDuringAPress_WritesOnce(JoystickSpeed)
+unity-verify: failed-test SettingsPressFocusLossTests.PausingTheAppDuringAPress_WritesOnce(SpawnInterval)
+unity-verify: failed-test SettingsPressFocusLossTests.PausingTheAppDuringAPress_WritesOnce(WorldScale)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=212 restarted=no
+
+== always-write
+unity-verify: failed-test SettingsSaveRetryTests.LeavingTheAppAfterAFailedSave_WritesTheChosenValueOnce(FocusLossAndPause)
+unity-verify: failed-test SettingsSaveRetryTests.LeavingTheAppAfterASuccessfulSave_WritesNothing
+unity-verify: failed-test SettingsSaveRetryTests.LeavingTheAppWhileSavesKeepFailing_TriesTwice(True)
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=144 restarted=no
+
+== close-no-retry
+unity-verify: failed-test SettingsSaveRetryTests.ClosingSettingsAfterAFailedJoystickTypeChange_WritesTheChosenType
+unity-verify: failed-test SettingsSaveRetryTests.ClosingSettingsAfterAFailedReset_WritesTheDefaults
+unity-verify: failed-test SettingsSaveRetryTests.ClosingSettingsAfterAFailedSave_WritesTheChosenValue
+unity-verify: FAIL exit=1 PlayMode tests failed seconds=148 restarted=no
+
+== rename-key
+unity-verify: failed-test SaveRepairTests.GameSettings_ClampedFile_IsWrittenOnce_AndTheNextLoadLogsAndWritesNothing
+unity-verify: failed-test SaveRepairTests.GameSettings_NaN_IsResetToDefault("SpawnInterval",3.0f)
+unity-verify: failed-test SaveRepairTests.GameSettings_PositiveInfinity_IsClampedToTheMaximum("SpawnInterval",5.0f)
+unity-verify: failed-test SaveRepairTests.GameSettings_Repair_IsSavedBack_SoTheNextLoadHasNoWarning
+unity-verify: failed-test SaveRepairTests.GameSettings_SpawnInterval_IsLoadedFromAndSavedUnderItsName
+unity-verify: failed-test SaveRepairTests.GameSettings_SpawnIntervalNotOnATenth_IsRoundedWithOneWarning
+unity-verify: failed-test SaveRepairTests.GameSettings_ValueOutsideSettingsRange_IsClampedWithOneWarning("SpawnInterval",9.0f,5.0f)
+unity-verify: failed-test SaveRepairTests.GameSettings_ValueOutsideSettingsRange_IsClampedWithOneWarning("SpawnInterval",0.04f,0.1f)
+unity-verify: failed-test SaveRepairTests.GameSettings_ZeroOrNegativeField_IsResetToDefault("SpawnInterval")
+unity-verify: FAIL exit=1 EditMode tests failed seconds=94 restarted=no

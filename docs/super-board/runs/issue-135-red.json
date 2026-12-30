@@ -1,0 +1,52 @@
+{
+  "issue": 135,
+  "red": [
+    {
+      "commit": "5c8542f3724f36802702ad5275aca2b67739bd6d",
+      "recordedAt": "2026-12-28T17:37:19+00:00",
+      "factory": "0.22.3",
+      "tests": [
+        {
+          "fullName": "UpgradesMenuTests.Buy_RaisesTheStatAndSavesItUnderItsKey(\"Heal Rate\",\"HealRate\",3)",
+          "message": "No upgrade field for Heal Rate"
+        },
+        {
+          "fullName": "UpgradesMenuTests.Buy_RaisesTheStatAndSavesItUnderItsKey(\"Max Health\",\"MaxHealth\",12)",
+          "message": "No upgrade field for Max Health"
+        },
+        {
+          "fullName": "UpgradesMenuTests.Open_ShowsTheStatsByNormalWords",
+          "message": "Expected is <System.String[4]>, actual is <System.Collections.Generic.List`1[System.String]> with 4 elements\r\n  Values differ at index [2]\r\n  Expected string length 10 but was 9. Strings differ at index 3.\r\n  Expected: \"Max Health\"\r\n  But was:  \"MaxHealth\"\r\n  --------------^"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/EditMode/UpgradesMenuTests.cs"
+      ],
+      "otherFiles": []
+    },
+    {
+      "commit": "759f54018658544db7398134a64b8ecb61b0ffba",
+      "recordedAt": "2026-12-28T17:39:50+00:00",
+      "factory": "0.22.3",
+      "tests": [
+        {
+          "fullName": "UpgradesScreenRatioTests.EachStatName_IsClearOfItsSliderAndItsValue(R16x9)",
+          "message": "Names too close to what is beside them:\n'Max Health' ends at -53.0, its slider starts at -51.7\r\n  Expected: <empty>\r\n  But was:  < \"'Max Health' ends at -53.0, its slider starts at -51.7\" >"
+        },
+        {
+          "fullName": "UpgradesScreenRatioTests.EachStatName_IsClearOfItsSliderAndItsValue(R20x9)",
+          "message": "Names too close to what is beside them:\n'Max Health' ends at -53.0, its slider starts at -51.7\r\n  Expected: <empty>\r\n  But was:  < \"'Max Health' ends at -53.0, its slider starts at -51.7\" >"
+        },
+        {
+          "fullName": "UpgradesScreenRatioTests.EachStatName_IsClearOfItsSliderAndItsValue(R4x3)",
+          "message": "Names too close to what is beside them:\n'Max Health' ends at -53.0, its slider starts at -51.7\r\n  Expected: <empty>\r\n  But was:  < \"'Max Health' ends at -53.0, its slider starts at -51.7\" >"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/EditMode/UpgradesMenuTests.cs",
+        "Assets/Tests/PlayMode/UpgradesScreenRatioTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

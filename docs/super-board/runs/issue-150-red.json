@@ -1,0 +1,7 @@
+{
+  "issue": 150,
+  "waived": {
+    "reason": "Test-only refactor: the slider test helpers move to one base class, no behavior changes.",
+    "factory": "0.22.4"
+  }
+}

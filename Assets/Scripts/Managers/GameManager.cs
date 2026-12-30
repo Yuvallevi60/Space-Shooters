@@ -25,8 +25,13 @@ public class GameManager : MonoBehaviour
     // Every scene load goes through here; EditMode tests replace it, since SceneManager.LoadScene cannot run there
     public Action<int> loadScene = SceneManager.LoadScene;
 
-    // Every settings save goes through here; EditMode tests replace it to count saves without the file system
-    public Action<GameSettings> saveGameSettings = settings => SaveManager.Instance.SaveGameSettings(settings);
+    // Every settings save goes through here; EditMode tests replace it to count saves without the file system.
+    // Returns false when the write failed.
+    public Func<GameSettings, bool> saveGameSettings = settings => SaveManager.Instance.SaveGameSettings(settings);
+
+    // True while the settings in memory are not on the disk because their last write failed.
+    // Kept here because SettingsMenu is created again with every MainMenu.
+    public bool SettingsSaveFailed { get; private set; }
 
     // Every quit goes through here; tests replace it to count quits without leaving Play Mode
     public Action quitGame = Quit;
@@ -54,8 +59,9 @@ public class GameManager : MonoBehaviour
         }
 
         gameSettings = SaveManager.Instance.LoadGameSettings();
-        gameStats = SaveManager.Instance.LoadGameStats();
-        playerStats = SaveManager.Instance.LoadPlayerStats();
+        Progress progress = SaveManager.Instance.LoadProgress();
+        gameStats = progress.gameStats;
+        playerStats = progress.playerStats;
 
         // Play pressed in the Editor with PlayScene open: this Awake runs before the scene's objects
         // wake up, so start the game in place and they see a running game, as after StartGame
@@ -258,24 +264,25 @@ public class GameManager : MonoBehaviour
         gameStats.TotalCoins += currentPlayStats.Coins;
         gameStats.TotalEnemiesKilled += currentPlayStats.EnemiesKilled;
 
-        SaveManager.Instance.SaveGameStats(gameStats); 
+        SaveProgress();
     }
 
     public void UpdateGameSettings()
     {
-        saveGameSettings(gameSettings);
+        SettingsSaveFailed = !saveGameSettings(gameSettings);
     }
 
     // return the game settings to defualt
     public void ResetGameSettings()
     {
+        SaveManager.GiveUpUnreadSettings();
         gameSettings = new GameSettings();
         UpdateGameSettings();
     }
 
-    // after buying an upgrade
-    public void UpdatePlayerStats()
+    // Saves the stats and the upgrades with one write. Call it once, after both have changed.
+    public void SaveProgress()
     {
-        SaveManager.Instance.SavePlayerStats(playerStats);
+        SaveManager.Instance.SaveProgress(new Progress { gameStats = gameStats, playerStats = playerStats });
     }
 }

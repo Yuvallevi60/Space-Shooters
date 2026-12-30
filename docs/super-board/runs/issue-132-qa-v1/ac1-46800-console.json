@@ -1,0 +1,71 @@
+{
+  "4x3": {
+    "entries": [],
+    "cursor": 1394,
+    "session": "08a8e5bedc9247ff9d259f60ae383cb4",
+    "returned": 0,
+    "dropped": false,
+    "reset": false,
+    "counts": {
+      "error": 0,
+      "warn": 0,
+      "log": 0
+    },
+    "groundTruth": {
+      "sampledUtc": "2026-12-28T16:43:00.6150712Z",
+      "ageMs": 206,
+      "compilationFailed": false,
+      "compiling": false,
+      "consoleErrors": 0,
+      "consoleWarnings": 0,
+      "consoleLogs": 0,
+      "seeded": true
+    }
+  },
+  "16x9": {
+    "entries": [],
+    "cursor": 1394,
+    "session": "08a8e5bedc9247ff9d259f60ae383cb4",
+    "returned": 0,
+    "dropped": false,
+    "reset": false,
+    "counts": {
+      "error": 0,
+      "warn": 0,
+      "log": 0
+    },
+    "groundTruth": {
+      "sampledUtc": "2026-12-28T16:43:39.4315802Z",
+      "ageMs": 226,
+      "compilationFailed": false,
+      "compiling": false,
+      "consoleErrors": 0,
+      "consoleWarnings": 0,
+      "consoleLogs": 0,
+      "seeded": true
+    }
+  },
+  "20x9": {
+    "entries": [],
+    "cursor": 1394,
+    "session": "08a8e5bedc9247ff9d259f60ae383cb4",
+    "returned": 0,
+    "dropped": false,
+    "reset": false,
+    "counts": {
+      "error": 0,
+      "warn": 0,
+      "log": 0
+    },
+    "groundTruth": {
+      "sampledUtc": "2026-12-28T16:44:18.3810176Z",
+      "ageMs": 223,
+      "compilationFailed": false,
+      "compiling": false,
+      "consoleErrors": 0,
+      "consoleWarnings": 0,
+      "consoleLogs": 0,
+      "seeded": true
+    }
+  }
+}

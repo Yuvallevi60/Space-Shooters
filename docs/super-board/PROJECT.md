@@ -12,7 +12,7 @@ A 2D mobile space shooter in Unity and C#. The player flies a ship, shoots waves
 - `Assets/Scripts/`: game code. `Managers/` (GameManager, EventManager, DamageManager, SpawnManager, UIManager, SaveManager, PoolManager), `Enemy Related/`, `Drops/`, `Stats/`.
 - `Assets/Scenes/`: `MainMenu`, `PlayScene`.
 - `Assets/Prefabs/`, `Assets/Resources/` (Managers prefab created before the first scene), `Assets/Scriptable Objects/` (drops loot table).
-- Saves: stats and upgrades as JSON files on the device.
+- Saves: stats and upgrades as JSON files on the device. This is a learning project with no official release, so existing saves have no value: a change may break or reset them, and needs no migration.
 
 ## Assemblies
 - `SpaceShooters` (`Assets/Scripts/SpaceShooters.asmdef`): all game code. References `Unity.TextMeshPro`, `UnityEngine.UI`, `JoystickPack`.
@@ -26,5 +26,4 @@ A 2D mobile space shooter in Unity and C#. The player flies a ship, shoots waves
 - Game feel, balance, visuals and on-device behavior are the owner's call: give evidence, not a verdict.
 
 ## Out of scope for the board
-- Renaming save-file keys without a migration.
 - Adding or removing Asset Store packages.

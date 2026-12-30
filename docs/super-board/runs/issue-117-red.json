@@ -1,0 +1,24 @@
+{
+  "issue": 117,
+  "red": [
+    {
+      "commit": "0ba6c25d183611e11b3700c2c4a8c7a19770b0dc",
+      "recordedAt": "2026-12-24T18:24:43+00:00",
+      "factory": "0.20.1",
+      "tests": [
+        {
+          "fullName": "PurchaseSaveTests.Buy_WhenTheUpgradeCannotBeWritten_TheCoinsAreNotLostAfterARestart",
+          "message": "After a restart Strength is 1, so the coins must be 10\r\n  Expected: 10.0f\r\n  But was:  0.0f"
+        },
+        {
+          "fullName": "PurchaseSaveTests.StatsReset_WhenItCannotBeWritten_ARestartHasAllTheOldProgress",
+          "message": "Strength\r\n  Expected: 2.0f\r\n  But was:  1.0f"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/EditMode/PurchaseSaveTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

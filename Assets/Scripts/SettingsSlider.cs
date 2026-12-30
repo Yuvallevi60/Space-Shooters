@@ -33,6 +33,16 @@ public class SettingsSlider : Slider
         Released?.Invoke();
     }
 
+    // For a press that may get no release event, such as when the app goes to the background
+    public void EndHold()
+    {
+        if (!IsHeld)
+            return;
+
+        IsHeld = false;
+        Released?.Invoke();
+    }
+
     protected override void OnDisable()
     {
         base.OnDisable();

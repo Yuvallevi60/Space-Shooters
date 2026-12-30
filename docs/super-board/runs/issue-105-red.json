@@ -1,0 +1,44 @@
+{
+  "issue": 105,
+  "red": [
+    {
+      "commit": "88057cdb279399aa117b7d3d0df614c1e6c1bee9",
+      "recordedAt": "2026-12-23T13:36:40+00:00",
+      "factory": "0.18.0",
+      "tests": [
+        {
+          "fullName": "SerializedNamesTests.EnemyLaserShotPrefab_ReferencesTheHitExplosionEffect",
+          "message": "EnemyShotController has no serialized field 'HitExplosionEffect'\r\n  Expected: not null\r\n  But was:  null"
+        },
+        {
+          "fullName": "SerializedNamesTests.EnemyPrefab_ReferencesTheExplosionEffect(\"Chicken\")",
+          "message": "Enemy has no serialized field 'ExplosionEffect'\r\n  Expected: not null\r\n  But was:  null"
+        },
+        {
+          "fullName": "SerializedNamesTests.EnemyPrefab_ReferencesTheExplosionEffect(\"Owl\")",
+          "message": "Enemy has no serialized field 'ExplosionEffect'\r\n  Expected: not null\r\n  But was:  null"
+        },
+        {
+          "fullName": "SerializedNamesTests.EnemyPrefab_ReferencesTheExplosionEffect(\"Seagull\")",
+          "message": "Enemy has no serialized field 'ExplosionEffect'\r\n  Expected: not null\r\n  But was:  null"
+        },
+        {
+          "fullName": "SerializedNamesTests.LaserShotPrefab_KeepsItsStrength",
+          "message": "ShotController has no serialized field 'strength'\r\n  Expected: not null\r\n  But was:  null"
+        },
+        {
+          "fullName": "SerializedNamesTests.MainMenu_UpgradesMenu_ReferencesTheUpgradeTemplate",
+          "message": "UpgradesMenu has no serialized field 'updateTemplate'\r\n  Expected: not null\r\n  But was:  null"
+        },
+        {
+          "fullName": "SerializedNamesTests.PlayerStats_AutoHealPercent_IsSavedUnderItsNameAndLoadedBack",
+          "message": "Expected: String containing \"\"AutoHealPercent\":2.0\"\r\n  But was:  \"{\"upgradableStats\":[{\"Name\":\"Strength\",\"Value\":1.0,\"MinValue\":1.0,\"MaxValue\":5.0},{\"Name\":\"Defense\",\"Value\":1.0,\"MinValue\":1.0,\"MaxValue\":5.0},{\"Name\":\"MaxHealth\",\"Value\":10.0,\"MinValue\":10.0,\"MaxValue\":20.0},{\"Name\":\"HealRate\",\"Value\":1.0,\"MinValue\":1.0,\"MaxValue\":5.0}],\"AutoHealPrecent\":1.0,\"HeartHealVal\":2.0,\"MagnetDuration\":15.0,\"ShieldHealth\":2.0,\"CoinMinValue\":1,\"CoinMaxValue\":5}\""
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/EditMode/SerializedNamesTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

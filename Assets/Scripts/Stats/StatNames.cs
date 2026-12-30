@@ -1,4 +1,4 @@
-// The four upgradable stat names. They are also the keys in the player stats save file.
+// The four upgradable stat names. They are also the keys of the stats in progress.json.
 public static class StatNames
 {
     public const string Strength = "Strength";

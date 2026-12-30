@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using System.IO;
 using NUnit.Framework;
 using TMPro;
@@ -12,13 +11,11 @@ using UnityEngine.UI;
 // One press or drag of a Settings slider writes the settings file once, when it ends (#43).
 // The tests send the pointer and key events that Unity's input module sends, to the sliders of the real MainMenu.
 [Category("settings")][Category("saves")]
-public class SettingsSliderSaveTests : PlaySceneTest
+public class SettingsSliderSaveTests : SettingsSliderTest
 {
-    public enum Row { JoystickSpeed, SpawnRate, WorldScale }
+    public enum Row { JoystickSpeed, SpawnInterval, WorldScale }
 
-    private int saves;
     private Row row;
-    private Slider slider;
     private TMP_Text label;
 
     [UnityTest]
@@ -30,7 +27,7 @@ public class SettingsSliderSaveTests : PlaySceneTest
         foreach ((float along, float value) in Stops())
         {
             Drag(finger, TrackPosition(along));
-            Assert.AreEqual(value.ToString(), label.text, "Label during the drag");
+            Assert.AreEqual(Shown(value), label.text, "Label during the drag");
             Assert.AreEqual(0, saves, $"Saves during the drag, at {value}");
         }
         Release(finger);
@@ -44,7 +41,7 @@ public class SettingsSliderSaveTests : PlaySceneTest
         yield return OpenSettings(row);
 
         PointerEventData finger = Press(TrackPosition(1));
-        Assert.AreEqual(LastStop().ToString(), label.text, "Label on the press");
+        Assert.AreEqual(Shown(LastStop()), label.text, "Label on the press");
         Assert.AreEqual(0, saves, "Saves before the release");
         Release(finger);
 
@@ -134,15 +131,9 @@ public class SettingsSliderSaveTests : PlaySceneTest
 
     private IEnumerator OpenSettings(Row row)
     {
-        WriteSave("gameSettings.json", "{\"joystickType\":0,\"JoystickSpeed\":12.0,\"SpawnRate\":2.5,\"WorldScale\":2.0}");
+        WriteSave("gameSettings.json", "{\"joystickType\":0,\"JoystickSpeed\":12.0,\"SpawnInterval\":2.5,\"WorldScale\":2.0}");
         CreateManagers();
-        saves = 0;
-        Action<GameSettings> save = GameManager.Instance.saveGameSettings;
-        GameManager.Instance.saveGameSettings = settings =>
-        {
-            saves++;
-            save(settings);
-        };
+        CountSaves();
         yield return LoadMainMenu();
         yield return ShowSettings();
 
@@ -151,7 +142,7 @@ public class SettingsSliderSaveTests : PlaySceneTest
         (string name, string labelName) = row switch
         {
             Row.JoystickSpeed => ("Joystick Speed", "Value Text"),
-            Row.SpawnRate => ("Spawn Rate", "Value Name"),
+            Row.SpawnInterval => ("Spawn Interval", "Value Name"),
             _ => ("World Scale", "Value Text")
         };
         slider = fields.Find(name + "/Slider").GetComponent<Slider>();
@@ -171,11 +162,14 @@ public class SettingsSliderSaveTests : PlaySceneTest
     private (float along, float value)[] Stops() => row switch
     {
         Row.JoystickSpeed => new[] { (0.2f, 8f), (0.6f, 14f), (1f, 20f) },
-        Row.SpawnRate => new[] { (0.2f, 1.1f), (0.6f, 3f), (1f, 5f) },
+        Row.SpawnInterval => new[] { (0.2f, 1.1f), (0.6f, 3f), (1f, 5f) },
         _ => new[] { (0f, 1f), (0.5f, 2f), (1f, 3f) }
     };
 
     private float LastStop() => Stops()[2].value;
+
+    // The spawn row shows its value with the unit, seconds
+    private string Shown(float value) => row == Row.SpawnInterval ? $"{value} s" : value.ToString();
 
     private void AssertSavedOnce(float value)
     {
@@ -184,46 +178,10 @@ public class SettingsSliderSaveTests : PlaySceneTest
         float savedValue = row switch
         {
             Row.JoystickSpeed => saved.JoystickSpeed,
-            Row.SpawnRate => saved.SpawnRate,
+            Row.SpawnInterval => saved.SpawnInterval,
             _ => saved.WorldScale
         };
         Assert.AreEqual(value, savedValue, 1e-5f, "Value in the settings file");
-    }
-
-    private Vector2 HandlePosition() => ScreenPosition(slider.handleRect, 0.5f);
-
-    private Vector2 TrackPosition(float along) => ScreenPosition((RectTransform)slider.handleRect.parent, along);
-
-    private static Vector2 ScreenPosition(RectTransform area, float along)
-    {
-        Rect rect = area.rect;
-        // The menu canvas is an overlay, so it has no camera
-        return RectTransformUtility.WorldToScreenPoint(null,
-            area.TransformPoint(new Vector2(Mathf.Lerp(rect.xMin, rect.xMax, along), rect.center.y)));
-    }
-
-    private PointerEventData Press(Vector2 position)
-    {
-        PointerEventData finger = new PointerEventData(EventSystem.current) { position = position };
-        List<RaycastResult> hits = new List<RaycastResult>();
-        EventSystem.current.RaycastAll(finger, hits);
-        Assert.IsNotEmpty(hits, "Nothing gets the press");
-        finger.pointerCurrentRaycast = finger.pointerPressRaycast = hits[0];
-
-        GameObject pressed = ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, finger, ExecuteEvents.pointerDownHandler);
-        Assert.AreEqual(slider.gameObject, pressed, "The slider does not get the press");
-        return finger;
-    }
-
-    private void Drag(PointerEventData finger, Vector2 position)
-    {
-        finger.position = position;
-        ExecuteEvents.Execute(slider.gameObject, finger, ExecuteEvents.dragHandler);
-    }
-
-    private void Release(PointerEventData finger)
-    {
-        ExecuteEvents.Execute(slider.gameObject, finger, ExecuteEvents.pointerUpHandler);
     }
 
     private void KeyStep(MoveDirection direction)

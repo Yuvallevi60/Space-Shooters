@@ -96,8 +96,8 @@ public class PooledShotTests : PlaySceneTest
 
     private IEnumerator StartGameWithoutEnemies()
     {
-        WriteSave("playerStats.json",
-            "{\"upgradableStats\":[{\"Name\":\"Strength\",\"Value\":3,\"MinValue\":1,\"MaxValue\":5}]}");
+        WriteSave("progress.json",
+            "{\"playerStats\":{\"upgradableStats\":[{\"Name\":\"Strength\",\"Value\":3,\"MinValue\":1,\"MaxValue\":5}]}}");
         CreateManagers();
         yield return StartGame();
 

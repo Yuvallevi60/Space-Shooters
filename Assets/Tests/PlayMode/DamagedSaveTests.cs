@@ -3,7 +3,7 @@ using NUnit.Framework;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
-// A damaged playerStats.json must not stop a game from starting (#13, #18)
+// A progress.json with damaged upgrades must not stop a game from starting (#13, #18)
 [Category("saves")][Category("player")]
 public class DamagedSaveTests : PlaySceneTest
 {
@@ -22,7 +22,7 @@ public class DamagedSaveTests : PlaySceneTest
         string stats = damage == Damage.DefenseMissing
             ? $"{Strength},{MaxHealth},{HealRate}"
             : $"{Strength},{{\"Name\":\"Defense\"}},{MaxHealth}";
-        WriteSave("playerStats.json", $"{{\"upgradableStats\":[{stats}]}}");
+        WriteSave("progress.json", $"{{\"playerStats\":{{\"upgradableStats\":[{stats}]}}}}");
         CreateManagers();
 
         yield return StartGame();

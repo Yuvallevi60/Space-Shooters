@@ -1,0 +1,20 @@
+{
+  "issue": 145,
+  "red": [
+    {
+      "commit": "7c4936487098302cd5ea2764ba42b289caee223e",
+      "recordedAt": "2026-12-27T17:11:12+00:00",
+      "factory": "0.22.2",
+      "tests": [
+        {
+          "fullName": "SaveRepairTests.GameSettings_FileWithTheOldIntervalName_GetsTheDefaultAndKeepsTheOthers",
+          "message": "Expected: 3.0f\r\n  But was:  2.5f"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/EditMode/SaveRepairTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

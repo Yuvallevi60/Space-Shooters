@@ -1,0 +1,24 @@
+{
+  "issue": 131,
+  "red": [
+    {
+      "commit": "a227abfd68aec3166f5903973dde8308ea0c5e73",
+      "recordedAt": "2026-12-28T15:48:29+00:00",
+      "factory": "0.22.3",
+      "tests": [
+        {
+          "fullName": "UpgradesScreenRatioTests.CoinCounter_At4x3_CoversNothingInTheRows",
+          "message": "The coin counter overlaps an upgrade row:\nImage (x:-105.95, y:-133.35, width:30.00, height:30.00) on HealRate/Name (x:-172.67, y:-124.57, width:98.72, height:26.42)\nText (TMP) (x:-64.75, y:-138.33, width:40.19, height:40.22) on HealRate/Background (x:-51.65, y:-116.36, width:160.00, height:10.00)\nText (TMP) (x:-64.75, y:-138.33, width:40.19, height:40.22) on HealRate/Fill (x:-51.65, y:-116.36, width:0.00, height:10.00)\r\n  Expected: <empty>\r\n  But was:  < \"Image (x:-105.95, y:-133.35, width:30.00, height:30.00) on HealRate/Name (x:-172.67, y:-124.57, width:98.72, height:26.42)\", \"Text (TMP) (x:-64.75, y:-138.33, width:40.19, height:40.22) on HealRate/Background (x:-51.65, y:-116.36, width:160.00, height:10.00)\", \"Text (TMP) (x:-64.75, y:-138.33, width:40.19, height:40.22) on HealRate/Fill (x:-51.65, y:-116.36, width:0.00, height:10.00)\" >"
+        },
+        {
+          "fullName": "UpgradesScreenRatioTests.PressOnTheMiddleOfEachArrow_At4x3_BuysTheUpgrade",
+          "message": "HealRate after a press on the middle of its arrow. The press landed on Money Count/Text (TMP)\r\n  Expected: greater than 1.0f\r\n  But was:  1.0f"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/PlayMode/UpgradesScreenRatioTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

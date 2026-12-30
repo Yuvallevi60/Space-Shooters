@@ -14,7 +14,7 @@ You fly a spaceship, shoot down waves of enemies, collect coins and power-ups, a
 - **Drops and loot table**: enemies drop coins, hearts (heal), a magnet (pulls coins to you) and a shield. Drop chances come from a loot table stored as a ScriptableObject.
 - **Upgrades**: spend coins to level up Strength, Defense, Max Health and Heal Rate.
 - **Stats**: games played, best score, total coins and spent coins.
-- **Settings**: joystick type and speed, enemy spawn rate and world scale.
+- **Settings**: joystick type and speed, enemy spawn interval and world scale.
 - **Save system**: stats and upgrades are saved to JSON files on the device.
 - **Game architecture**: separate managers for game flow, events, damage, spawning, UI and saving.
 - **Polish**: damage popups, explosion and hit particle effects, a health bar and a pause menu.

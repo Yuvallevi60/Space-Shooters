@@ -1,0 +1,32 @@
+{
+  "issue": 139,
+  "red": [
+    {
+      "commit": "b98489e4e46a46f3b484578bda9c5fd92fbd75ca",
+      "recordedAt": "2026-12-27T16:46:27+00:00",
+      "factory": "0.22.2",
+      "tests": [
+        {
+          "fullName": "SettingsSaveRetryTests.ClosingSettingsAfterAFailedSave_WritesTheChosenValue",
+          "message": "Joystick speed in the settings file, after closing Settings\r\n  Expected: 20.0f\r\n  But was:  12.0f"
+        },
+        {
+          "fullName": "SettingsSaveRetryTests.SameValueAndClosingAfterASuccessfulSave_WriteNothing(True)",
+          "message": "Setup: the last save must succeed\r\n  Expected: 20.0f\r\n  But was:  12.0f"
+        },
+        {
+          "fullName": "SettingsSaveRetryTests.SameValueChosenAfterMainMenuLoadsAgain_ReachesTheDisk",
+          "message": "Joystick speed in the settings file, after the release\r\n  Expected: 20.0f\r\n  But was:  12.0f"
+        },
+        {
+          "fullName": "SettingsSaveRetryTests.SameValueChosenAgainAfterAFailedSave_ReachesTheDisk",
+          "message": "Joystick speed in the settings file, after saving worked again\r\n  Expected: 20.0f\r\n  But was:  12.0f"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/PlayMode/SettingsSaveRetryTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

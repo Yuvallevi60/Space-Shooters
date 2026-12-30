@@ -1,0 +1,5 @@
+SaveRepairTests.Progress_OnePartMissingOrNull_LoadsAndKeepsTheOtherPart
+Temporary break, never committed: Progress.Repair() replaced both parts with defaults.
+$ super-board-unity-verify.py --tests editor --filter Progress_OnePartMissingOrNull
+with the break: tests=failed, 4 of 4 tests failed, exit 1
+restored:       tests=ok (4/4 passed), exit 0

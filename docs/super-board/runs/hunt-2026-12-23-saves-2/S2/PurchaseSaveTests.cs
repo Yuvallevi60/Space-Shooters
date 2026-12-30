@@ -1,0 +1,160 @@
+using System;
+using System.IO;
+using System.Reflection;
+using NUnit.Framework;
+using TMPro;
+using UnityEngine;
+using UnityEngine.TestTools;
+using UnityEngine.UI;
+
+// A purchase is on the device whole or not at all: after a restart the player has the coins or the upgrade.
+// A folder named "<file>.tmp" blocks one write, as on a device whose storage is full; what is on the disk is
+// then the same as when the app is killed between the two writes of a purchase.
+// The coins, the purchase and the restart all go through the game's own code. Awake and OnEnable are called by hand.
+[Category("saves")]
+public class PurchaseSaveTests
+{
+    // As in MainMenu.unity
+    private const float Price = 10;
+    private const float UpgradeValue = 1;
+
+    private string dir;
+    private float timeScale;
+    private GameObject managers;
+    private GameObject menuRoot;
+    private UpgradesMenu menu;
+    private Transform container;
+
+    [SetUp]
+    public void SetUp()
+    {
+        dir = Path.Combine(Path.GetTempPath(), "PurchaseSaveTests_" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        SaveManager.SaveFolder = dir;
+        timeScale = Time.timeScale;
+        // Whether a refused write logs an error is not what this test checks
+        LogAssert.ignoreFailingMessages = true;
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        LogAssert.ignoreFailingMessages = false;
+        CloseApp();
+        Time.timeScale = timeScale;
+        SaveManager.SaveFolder = null;
+        Directory.Delete(dir, true);
+    }
+
+    // The managers as the game creates them at startup; GameManager.Awake loads the saves
+    private void StartApp()
+    {
+        managers = new GameObject("Managers");
+        EventManager.Instance = managers.AddComponent<EventManager>();
+        typeof(SaveManager).GetProperty("Instance").SetValue(null, managers.AddComponent<SaveManager>());
+        GameManager gameManager = managers.AddComponent<GameManager>();
+        gameManager.loadScene = _ => { };
+        Call(gameManager, "Awake");
+    }
+
+    private void CloseApp()
+    {
+        if (menuRoot != null)
+            UnityEngine.Object.DestroyImmediate(menuRoot);
+        if (managers != null)
+        {
+            Call(managers.GetComponent<GameManager>(), "OnDestroy");
+            UnityEngine.Object.DestroyImmediate(managers);
+        }
+        GameManager.Instance = null;
+        EventManager.Instance = null;
+        typeof(SaveManager).GetProperty("Instance").SetValue(null, null);
+    }
+
+    private static void Call(object target, string method)
+    {
+        target.GetType().GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(target, null);
+    }
+
+    private static void PlayAGameAndCollect(int coins)
+    {
+        GameManager.Instance.StartGame();
+        GameManager.Instance.SceneLoaded(1); // PlayScene
+        GameManager.Instance.currentPlayStats.Coins = coins;
+        GameManager.Instance.GameOver();
+        GameManager.Instance.ReturnToMenu();
+    }
+
+    private static T AddChild<T>(Transform parent, string name) where T : Component
+    {
+        var child = new GameObject(name);
+        child.transform.SetParent(parent);
+        return child.AddComponent<T>();
+    }
+
+    private void SetField(string name, object value)
+    {
+        typeof(UpgradesMenu).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).SetValue(menu, value);
+    }
+
+    private void OpenUpgradesMenu()
+    {
+        menuRoot = new GameObject("UpgradesMenu");
+        menu = menuRoot.AddComponent<UpgradesMenu>();
+
+        var template = new GameObject("Template").transform;
+        template.SetParent(menuRoot.transform);
+        AddChild<TextMeshProUGUI>(template, "Name");
+        AddChild<TextMeshProUGUI>(template, "Value");
+        AddChild<Slider>(template, "Slider");
+        AddChild<Button>(template, "Button");
+        container = new GameObject("Container").transform;
+        container.SetParent(menuRoot.transform);
+
+        SetField("updateTemplate", template);
+        SetField("updatesContainer", container);
+        SetField("_coinsAmount", AddChild<TextMeshProUGUI>(menuRoot.transform, "Coins"));
+        SetField("_upgradePrice", Price);
+        SetField("_upgradeValue", UpgradeValue);
+        Call(menu, "Awake");
+        Call(menu, "OnEnable");
+    }
+
+    private void PressUpgrade(string statName)
+    {
+        foreach (Transform field in container)
+        {
+            if (field.Find("Name").GetComponent<TextMeshProUGUI>().text == statName)
+            {
+                field.Find("Button").GetComponent<Button>().onClick.Invoke();
+                return;
+            }
+        }
+        Assert.Fail("No upgrade field for " + statName);
+    }
+
+    private static float Coins => GameManager.Instance.gameStats.TotalCoins;
+    private static float Strength => GameManager.Instance.playerStats.GetStatValue("Strength");
+
+    [Test]
+    public void Buy_WhenTheUpgradeCannotBeWritten_TheCoinsAreNotLostAfterARestart()
+    {
+        StartApp();
+        PlayAGameAndCollect(10);
+        CloseApp();
+        StartApp();
+        Assert.AreEqual(10f, Coins, "Setup: the collected coins are saved");
+        Assert.AreEqual(1f, Strength, "Setup: no upgrade yet");
+
+        OpenUpgradesMenu();
+        string blocker = Path.Combine(dir, "playerStats.json.tmp");
+        Directory.CreateDirectory(blocker);
+        PressUpgrade("Strength");
+        Directory.Delete(blocker);
+        CloseApp();
+        StartApp();
+
+        float expectedCoins = Strength > 1f ? 10f - Price : 10f;
+        Assert.AreEqual(expectedCoins, Coins, $"After a restart Strength is {Strength}, so the coins must be {expectedCoins}");
+    }
+}

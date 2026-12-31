@@ -78,6 +78,9 @@ About the process:
 - **`to-tickets`:** the owner asked whether to use Matt Pocock's skill. Its method fits: thin slices, preparation first, and a list with title, blocked by and what it delivers, approved before anything is opened. Its publishing does not: it applies `ready-for-agent`, it lacks the sections that the board needs, and its "None (can start immediately)" is a form that lint rejects.
 - **Double approval:** the difficulty values and the save format were already approved, but the factory builds a ⚠️ decision only after a comment on the card. For the command: decide whether an approved spec can count as that approval.
 - **Feature branch:** in the factory of the owner's company, all cards of a feature merge into their own branch, and only the complete branch merges to `staging`. This is an input for the open point of how a half-built feature is kept out of a release. Not used here: only one feature is built at a time, and the factory config has one `base_branch`.
+  - For: a feature can be cut into smaller cards, because stopping in the middle leaves nothing half-built on `staging`. The owner can play the whole feature before it gets there.
+  - Against: the branch drifts from `staging` the longer the feature takes, and conflicts in Unity scene files are hard to resolve. What the factory needs in order to support it was not checked.
+  - It pays off most when several features are built at the same time, or when a release is needed in the middle of one.
 - **Session size:** the interview, the spec and the cards filled one session, so lint and the run move to a new one. For the command: this is a natural place to stop and continue.
 
 To record after lint: what it found in the cards.

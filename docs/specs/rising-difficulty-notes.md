@@ -7,7 +7,8 @@ Lessons from planning this feature by hand, for phase 4 of `Yuvallevi60/game-stu
 | Intake, code and feasibility check | Done, 2026-12-31 |
 | Interview | Done, 2026-12-31: 9 questions, one per message |
 | Spec | Approved, 2026-12-31 |
-| Cards | Opened in Backlog, 2026-12-31: #182, #183, #184. Lint not run yet |
+| Cards | Opened in Backlog, 2026-12-31: #182, #183, #184 |
+| Lint | Done, 2027-01-02: #182 and #183 updated, #184 dropped. The feature is now pace only |
 | Factory run | Not started |
 | Play check | Not started |
 
@@ -83,10 +84,43 @@ About the process:
   - It pays off most when several features are built at the same time, or when a release is needed in the middle of one.
 - **Session size:** the interview, the spec and the cards filled one session, so lint and the run move to a new one. For the command: this is a natural place to stop and continue.
 
-To record after lint: what it found in the cards.
+### Lint, 2027-01-02
+The form of the three cards was clean: sections, size, order and the numbers of the tables. Reading the code against the cards found eight problems:
+
+| Card | Problem | Result |
+|---|---|---|
+| #182 | `PlayScene` stores an interval of 0, which the code hides today | Added to the card |
+| #182 | The screens tour still writes the removed setting | Added to the card |
+| #183 | "Nothing covered, also with the dropdown open" is impossible: an open list covers the row under it | Gone with the Settings row |
+| #183 | Four test files stop the enemies with `CancelInvoke`, which silently does nothing if the timing moves to another mechanism | Became decision D6 |
+| #183 | "Late in the rise" had no time and no number | Rewritten with numbers |
+| #183 | The screens tour opens the first dropdown it finds, and there would be two | Gone with the Settings row |
+| #184 | The test in a real game would pass even if the Owl and the Seagull never appeared | Gone with the card |
+| #184 | The README screenshot would show the old default | Gone with the card |
+
+None of them changed a ⚠️ decision. All eight came from the planning. The cards were written from the spec, and were not checked against the tests and the tools that touch the same code.
+
+**What the owner changed at this stage**
+- **Pace only.** The mix, the Settings row and #184 were dropped, to keep the feature lean. The owner decided it after the two ways were explained again, with the number of enemies per minute side by side.
+- **Who creates the enemies.** The owner asked whether a manager should do it, and about groups of enemies in the future. `SpawnManager` already does, but the explanation given was worded wrongly. The question also changed D6 from `Invoke` to a coroutine: the first reason was only to leave the tests alone.
+
+**Lessons for the command**
+- Explain each way with what the player feels and with numbers side by side, before asking which to build. In the interview the owner chose "both" in order to feel the difference, and the cards were written for more than the owner wanted.
+- Ask "what is the smallest version worth playing?" in the interview. It was never asked.
+- A switch that exists only to compare two options is a sign that the feature may be too big for a first try.
+- Present a decision to the owner in three parts: the topic and why a choice is needed, what was chosen, and the alternative. It took three tries: the English text of the cards, then headings with the choice, and only then the full explanation.
+- Approving the spec with no corrections did not mean that it was settled. The risk written in section 3 came true.
+- Lint belongs before the owner reads the decisions on the cards, and it has to read the code, not only the form.
+
+**To consider, not decided**
+- **Small steps for a big idea.** When the owner brings a big idea, the agent proposes to split it into small steps, and to build and play the first one before planning the next. Here the owner made the feature leaner alone, after three cards were already written. The agent never proposed it.
+- **A way to change an approved spec.** Cutting the feature meant updating the spec, the glossary and two cards, and closing a third. The plan of phase 4 has no step for this, and a document that still describes the old version could be left behind.
+- **A card of its own for each part that may be dropped.** The mix was easy to drop because it had its own card. #183 was almost rewritten, because the Settings row was inside it.
+- **Ask in the interview what is expected later:** "what do you already know that you will want to add here?" The question about groups of enemies changed how the feature is built, but came up only at lint. The aim is not to block the future, and not to build it now.
+- **Measure the cost of each stage.** No stage was measured so far. Writing down the share of the weekly plan at the start and the end of each stage would show whether planning costs more than building.
 
 ## 5. Factory run
-Not started. To record: cards that came back from QA or Review because of the planning and what was missing, and the cost as a share of the weekly plan.
+Not started. Two cards will run: #182, then #183. To record: cards that came back from QA or Review because of the planning and what was missing, and the cost as a share of the weekly plan.
 
 ## 6. Play check
-Not started. To record: what the owner changed after playing, and whether pace, mix or both stay.
+Not started. To record: what the owner changed after playing, and whether pace alone is enough or the mix is worth building.

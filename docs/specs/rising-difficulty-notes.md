@@ -107,11 +107,17 @@ None of them changed a ⚠️ decision. All eight came from the planning. The ca
 **Lessons for the command**
 - Explain each way with what the player feels and with numbers side by side, before asking which to build. In the interview the owner chose "both" in order to feel the difference, and the cards were written for more than the owner wanted.
 - Ask "what is the smallest version worth playing?" in the interview. It was never asked.
-- **To consider, not decided:** when the owner brings a big idea, the agent proposes to split it into small steps, and to build and play the first one before planning the next. Here the owner made the feature leaner alone, after three cards were already written. The agent never proposed it.
 - A switch that exists only to compare two options is a sign that the feature may be too big for a first try.
 - Present a decision to the owner in three parts: the topic and why a choice is needed, what was chosen, and the alternative. It took three tries: the English text of the cards, then headings with the choice, and only then the full explanation.
 - Approving the spec with no corrections did not mean that it was settled. The risk written in section 3 came true.
 - Lint belongs before the owner reads the decisions on the cards, and it has to read the code, not only the form.
+
+**To consider, not decided**
+- **Small steps for a big idea.** When the owner brings a big idea, the agent proposes to split it into small steps, and to build and play the first one before planning the next. Here the owner made the feature leaner alone, after three cards were already written. The agent never proposed it.
+- **A way to change an approved spec.** Cutting the feature meant updating the spec, the glossary and two cards, and closing a third. The plan of phase 4 has no step for this, and a document that still describes the old version could be left behind.
+- **A card of its own for each part that may be dropped.** The mix was easy to drop because it had its own card. #183 was almost rewritten, because the Settings row was inside it.
+- **Ask in the interview what is expected later:** "what do you already know that you will want to add here?" The question about groups of enemies changed how the feature is built, but came up only at lint. The aim is not to block the future, and not to build it now.
+- **Measure the cost of each stage.** No stage was measured so far. Writing down the share of the weekly plan at the start and the end of each stage would show whether planning costs more than building.
 
 ## 5. Factory run
 Not started. Two cards will run: #182, then #183. To record: cards that came back from QA or Review because of the planning and what was missing, and the cost as a share of the weekly plan.

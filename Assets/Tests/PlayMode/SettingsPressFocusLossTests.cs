@@ -13,7 +13,7 @@ using UnityEngine.UI;
 [Category("settings")][Category("saves")]
 public class SettingsPressFocusLossTests : SettingsSliderTest
 {
-    public enum Row { JoystickSpeed, SpawnInterval, WorldScale }
+    public enum Row { JoystickSpeed, WorldScale }
 
     private TMP_Text label;
     private OneFinger finger;
@@ -29,18 +29,6 @@ public class SettingsPressFocusLossTests : SettingsSliderTest
 
         // The app can be closed from here, and then the next start reads this file
         Assert.AreEqual(20f, SavedSettings().JoystickSpeed, 1e-5f, "Joystick speed in the settings file after leaving the app");
-    }
-
-    [UnityTest]
-    public IEnumerator LeavingTheAppDuringAPress_KeepsTheSpawnInterval()
-    {
-        yield return OpenSettings(Row.SpawnInterval);
-        yield return TouchDown(TrackPosition(1));
-        Assert.AreEqual("5 s", label.text, "The press did not move the slider");
-
-        LeaveApp();
-
-        Assert.AreEqual(5f, SavedSettings().SpawnInterval, 1e-5f, "Spawn interval in the settings file after leaving the app");
     }
 
     [UnityTest]
@@ -218,7 +206,7 @@ public class SettingsPressFocusLossTests : SettingsSliderTest
 
     private IEnumerator OpenSettings(Row row)
     {
-        WriteSave("gameSettings.json", "{\"joystickType\":0,\"JoystickSpeed\":12.0,\"SpawnInterval\":2.5,\"WorldScale\":2.0}");
+        WriteSave("gameSettings.json", "{\"joystickType\":0,\"JoystickSpeed\":12.0,\"WorldScale\":2.0}");
         CreateManagers();
         CountSaves();
         yield return LoadMainMenu();
@@ -229,7 +217,6 @@ public class SettingsPressFocusLossTests : SettingsSliderTest
         (string name, string labelName) = row switch
         {
             Row.JoystickSpeed => ("Joystick Speed", "Value Text"),
-            Row.SpawnInterval => ("Spawn Interval", "Value Name"),
             _ => ("World Scale", "Value Text")
         };
         Transform field = GameObject.Find("Settings Menu").transform.Find("Fields/" + name);
@@ -250,7 +237,6 @@ public class SettingsPressFocusLossTests : SettingsSliderTest
         string shown = row switch
         {
             Row.JoystickSpeed => "20",
-            Row.SpawnInterval => "5 s",
             _ => "3"
         };
         Assert.AreEqual(shown, label.text, "The press did not move the slider");
@@ -262,7 +248,6 @@ public class SettingsPressFocusLossTests : SettingsSliderTest
         (float expected, float actual) = row switch
         {
             Row.JoystickSpeed => (20f, saved.JoystickSpeed),
-            Row.SpawnInterval => (5f, saved.SpawnInterval),
             _ => (3f, saved.WorldScale)
         };
         Assert.AreEqual(expected, actual, 1e-5f, row + " in the settings file");

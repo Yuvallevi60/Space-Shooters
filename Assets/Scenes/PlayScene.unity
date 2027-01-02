@@ -18799,7 +18799,7 @@ MonoBehaviour:
   - {fileID: 3253362441857151207, guid: acbf22e04eabc7a4fbea32f8de16b074, type: 3}
   - {fileID: 1790761935397255042, guid: dca6fb952dedb214286c1d4bae599ea2, type: 3}
   - {fileID: 8679089877948161133, guid: 426b21ad8c80e2641b88e759de994eb5, type: 3}
-  spawnInterval: 0
+  spawnInterval: 3
   posXOffset: 2
   posXRange: 0
 --- !u!4 &2123866783

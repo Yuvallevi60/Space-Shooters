@@ -5,7 +5,7 @@ using UnityEngine;
 public class SpawnManager : MonoBehaviour
 {
     public GameObject[] EnemyPrefab;
-    [SerializeField] private float spawnInterval;
+    [SerializeField] private float spawnInterval = 3f; // seconds between two enemies
     [SerializeField] private float posXOffset = 2f;
     [SerializeField] private float posXRange;
 
@@ -24,8 +24,6 @@ public class SpawnManager : MonoBehaviour
 
         float posY = boundaries.TopY;
         transform.position = new Vector2(transform.position.x, posY + 1f);   
-
-        spawnInterval = GameManager.Instance.gameSettings.SpawnInterval;
 
         InvokeRepeating(nameof(EnemySpawn), 0, spawnInterval);
     }

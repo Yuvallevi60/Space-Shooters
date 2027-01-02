@@ -1,0 +1,30 @@
+{
+  "issue": 182,
+  "red": [
+    {
+      "commit": "0f7747e6847b07314ebc620460d1ed139ca33571",
+      "recordedAt": "2027-01-02T16:31:01+00:00",
+      "factory": "0.22.6",
+      "tests": [
+        {
+          "fullName": "MenuScreenRatioTests.Settings_HaveThreeRows_SpreadEvenly",
+          "message": "Expected is <System.String[3]>, actual is <System.Linq.Enumerable+SelectArrayIterator`2[UnityEngine.RectTransform,System.String]>\r\n  Values differ at index [2]\r\n  Expected string length 11 but was 14. Strings differ at index 0.\r\n  Expected: \"World Scale\"\r\n  But was:  \"Spawn Interval\"\r\n  -----------^"
+        },
+        {
+          "fullName": "SaveRepairTests.GameSettings_OldFileWithASpawnInterval_KeepsTheOthers_AndTheNextSaveDropsIt",
+          "message": "Expected: not String containing \"SpawnInterval\"\r\n  But was:  \"{\"joystickType\":1,\"JoystickSpeed\":12.0,\"SpawnInterval\":0.6000000238418579,\"WorldScale\":2.0}\""
+        },
+        {
+          "fullName": "SpawnIntervalTimingTests.OldFileWithAnotherInterval_TheNextEnemyStillComes3SecondsLater",
+          "message": "Seconds between two enemies\r\n  Expected: 3.0d +/- 0.30000001192092896d\r\n  But was:  0.25248119235038757d"
+        }
+      ],
+      "testFiles": [
+        "Assets/Tests/EditMode/SaveRepairTests.cs",
+        "Assets/Tests/PlayMode/MenuScreenRatioTests.cs",
+        "Assets/Tests/PlayMode/SpawnIntervalTimingTests.cs"
+      ],
+      "otherFiles": []
+    }
+  ]
+}

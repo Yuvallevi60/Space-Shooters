@@ -14,9 +14,6 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private Slider joystickSpeedSlider;
     [SerializeField] private TextMeshProUGUI _joystickSpeed;
 
-    [SerializeField] private Slider spawnIntervalSlider;
-    [SerializeField] private TextMeshProUGUI _spawnInterval;
-
     [SerializeField] private Slider worldScaleSlider;
     [SerializeField] private TextMeshProUGUI _worldScale;
 
@@ -29,7 +26,6 @@ public class SettingsMenu : MonoBehaviour
     private void Start()
     {      
         SetRangeWithoutNotify(joystickSpeedSlider, GameSettings.JoystickSpeedMin, GameSettings.JoystickSpeedMax);
-        SetRangeWithoutNotify(spawnIntervalSlider, GameSettings.SpawnIntervalMin, GameSettings.SpawnIntervalMax);
         SetRangeWithoutNotify(worldScaleSlider, GameSettings.WorldScaleMin, GameSettings.WorldScaleMax);
 
         InitializedFields();
@@ -39,7 +35,7 @@ public class SettingsMenu : MonoBehaviour
     }
 
     private IEnumerable<SettingsSlider> SettingsSliders() =>
-        new[] { joystickSpeedSlider, spawnIntervalSlider, worldScaleSlider }.OfType<SettingsSlider>();
+        new[] { joystickSpeedSlider, worldScaleSlider }.OfType<SettingsSlider>();
 
     // The app can be closed while it is in the background, so a change that is not on the disk is saved on the way out.
     // This is here and not in SettingsSlider, where it would hide Selectable's own OnApplicationFocus.
@@ -101,17 +97,11 @@ public class SettingsMenu : MonoBehaviour
         joystickSpeedSlider.SetValueWithoutNotify(GameManager.Instance.gameSettings.JoystickSpeed);
         _joystickSpeed.text = joystickSpeedSlider.value.ToString();
 
-        spawnIntervalSlider.SetValueWithoutNotify(GameManager.Instance.gameSettings.SpawnInterval);
-        ShowSpawnInterval();
-
         worldScaleSlider.SetValueWithoutNotify(GameManager.Instance.gameSettings.WorldScale);
         _worldScale.text = worldScaleSlider.value.ToString();
 
         savedSettings = CurrentSettings();
     }
-
-    // SpawnInterval is the number of seconds between two enemies, so the page shows it with its unit
-    private void ShowSpawnInterval() => _spawnInterval.text = $"{spawnIntervalSlider.value} s";
 
     private static string CurrentSettings() => JsonUtility.ToJson(GameManager.Instance.gameSettings);
 
@@ -151,14 +141,6 @@ public class SettingsMenu : MonoBehaviour
         GameManager.Instance.gameSettings.JoystickSpeed = joystickSpeed;
         _joystickSpeed.text = joystickSpeed.ToString();
         SaveUnlessHeld(joystickSpeedSlider);
-    }
-
-    public void SetSpawnInterval(Single spawnInterval)
-    {
-        spawnIntervalSlider.SetValueWithoutNotify(GameSettings.RoundSpawnInterval(spawnInterval)); // round it to the closest 0.1, without calling this handler again
-        GameManager.Instance.gameSettings.SpawnInterval = spawnIntervalSlider.value;
-        ShowSpawnInterval();
-        SaveUnlessHeld(spawnIntervalSlider);
     }
 
     public void SetWorldScale(Single worldScale)

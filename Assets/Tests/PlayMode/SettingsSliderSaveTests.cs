@@ -13,7 +13,7 @@ using UnityEngine.UI;
 [Category("settings")][Category("saves")]
 public class SettingsSliderSaveTests : SettingsSliderTest
 {
-    public enum Row { JoystickSpeed, SpawnInterval, WorldScale }
+    public enum Row { JoystickSpeed, WorldScale }
 
     private Row row;
     private TMP_Text label;
@@ -27,7 +27,7 @@ public class SettingsSliderSaveTests : SettingsSliderTest
         foreach ((float along, float value) in Stops())
         {
             Drag(finger, TrackPosition(along));
-            Assert.AreEqual(Shown(value), label.text, "Label during the drag");
+            Assert.AreEqual(value.ToString(), label.text, "Label during the drag");
             Assert.AreEqual(0, saves, $"Saves during the drag, at {value}");
         }
         Release(finger);
@@ -41,7 +41,7 @@ public class SettingsSliderSaveTests : SettingsSliderTest
         yield return OpenSettings(row);
 
         PointerEventData finger = Press(TrackPosition(1));
-        Assert.AreEqual(Shown(LastStop()), label.text, "Label on the press");
+        Assert.AreEqual(LastStop().ToString(), label.text, "Label on the press");
         Assert.AreEqual(0, saves, "Saves before the release");
         Release(finger);
 
@@ -131,7 +131,7 @@ public class SettingsSliderSaveTests : SettingsSliderTest
 
     private IEnumerator OpenSettings(Row row)
     {
-        WriteSave("gameSettings.json", "{\"joystickType\":0,\"JoystickSpeed\":12.0,\"SpawnInterval\":2.5,\"WorldScale\":2.0}");
+        WriteSave("gameSettings.json", "{\"joystickType\":0,\"JoystickSpeed\":12.0,\"WorldScale\":2.0}");
         CreateManagers();
         CountSaves();
         yield return LoadMainMenu();
@@ -142,7 +142,6 @@ public class SettingsSliderSaveTests : SettingsSliderTest
         (string name, string labelName) = row switch
         {
             Row.JoystickSpeed => ("Joystick Speed", "Value Text"),
-            Row.SpawnInterval => ("Spawn Interval", "Value Name"),
             _ => ("World Scale", "Value Text")
         };
         slider = fields.Find(name + "/Slider").GetComponent<Slider>();
@@ -162,14 +161,10 @@ public class SettingsSliderSaveTests : SettingsSliderTest
     private (float along, float value)[] Stops() => row switch
     {
         Row.JoystickSpeed => new[] { (0.2f, 8f), (0.6f, 14f), (1f, 20f) },
-        Row.SpawnInterval => new[] { (0.2f, 1.1f), (0.6f, 3f), (1f, 5f) },
         _ => new[] { (0f, 1f), (0.5f, 2f), (1f, 3f) }
     };
 
     private float LastStop() => Stops()[2].value;
-
-    // The spawn row shows its value with the unit, seconds
-    private string Shown(float value) => row == Row.SpawnInterval ? $"{value} s" : value.ToString();
 
     private void AssertSavedOnce(float value)
     {
@@ -178,7 +173,6 @@ public class SettingsSliderSaveTests : SettingsSliderTest
         float savedValue = row switch
         {
             Row.JoystickSpeed => saved.JoystickSpeed,
-            Row.SpawnInterval => saved.SpawnInterval,
             _ => saved.WorldScale
         };
         Assert.AreEqual(value, savedValue, 1e-5f, "Value in the settings file");

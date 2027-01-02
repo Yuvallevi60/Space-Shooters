@@ -194,7 +194,7 @@ public class SettingsSaveRetryTests : SettingsSliderTest
 
     private IEnumerator OpenSettingsAtStartSpeed()
     {
-        WriteSave("gameSettings.json", "{\"joystickType\":0,\"JoystickSpeed\":12.0,\"SpawnInterval\":2.5,\"WorldScale\":2.0}");
+        WriteSave("gameSettings.json", "{\"joystickType\":0,\"JoystickSpeed\":12.0,\"WorldScale\":2.0}");
         CreateManagers();
         CountSaves();
         yield return LoadMainMenu();

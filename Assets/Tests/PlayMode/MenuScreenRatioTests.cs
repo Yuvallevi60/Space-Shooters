@@ -70,19 +70,30 @@ public class MenuScreenRatioTests : PlaySceneTest
         }
     }
 
-    // The longest label of the column and a value with a decimal point, so the widest the row gets
     [Category("settings")]
     [UnityTest]
-    public IEnumerator SpawnRow_LabelValueAndSliderDoNotTouch([Values] Ratio ratio)
+    public IEnumerator Settings_HaveThreeRows_SpreadEvenly()
+    {
+        yield return OpenSettingsAt(Ratio.R16x9);
+
+        RectTransform[] rows = Child("Fields").Cast<RectTransform>().ToArray();
+        CollectionAssert.AreEqual(new[] { "Joystick Type", "Joystick Speed", "World Scale" }, rows.Select(row => row.name));
+        Assert.AreEqual(rows[0].anchoredPosition.y - rows[1].anchoredPosition.y, rows[1].anchoredPosition.y - rows[2].anchoredPosition.y, Tolerance, "Space between the rows");
+    }
+
+    // The longest label of the column and a value with two digits, so the widest the row gets
+    [Category("settings")]
+    [UnityTest]
+    public IEnumerator JoystickSpeedRow_LabelValueAndSliderDoNotTouch([Values] Ratio ratio)
     {
         yield return OpenSettingsAt(ratio);
 
-        Slider slider = Child("Fields/Spawn Interval/Slider").GetComponent<Slider>();
-        slider.value = 4.8f;
+        Slider slider = Child("Fields/Joystick Speed/Slider").GetComponent<Slider>();
+        slider.value = slider.maxValue;
         Canvas.ForceUpdateCanvases();
 
-        Rect name = TextArea(Child("Fields/Spawn Interval/Name Text").GetComponent<TMP_Text>());
-        Rect value = TextArea(Child("Fields/Spawn Interval/Value Name").GetComponent<TMP_Text>());
+        Rect name = TextArea(Child("Fields/Joystick Speed/Name Text").GetComponent<TMP_Text>());
+        Rect value = TextArea(Child("Fields/Joystick Speed/Value Text").GetComponent<TMP_Text>());
         // The handle reaches past the track at its ends
         slider.value = slider.minValue;
         Canvas.ForceUpdateCanvases();
@@ -116,13 +127,12 @@ public class MenuScreenRatioTests : PlaySceneTest
         settings = panel.Find("Settings Menu");
     }
 
-    // The title, the four rows and the Default button, from top to bottom
+    // The title, the three rows and the Default button, from top to bottom
     private (string name, Rect area)[] Column() => new[]
     {
         ("Headline", TextArea(Child("Headline").GetComponent<TMP_Text>())),
         ("Joystick Type", RowArea("Joystick Type")),
         ("Joystick Speed", RowArea("Joystick Speed")),
-        ("Spawn Interval", RowArea("Spawn Interval")),
         ("World Scale", RowArea("World Scale")),
         ("Default Button", Area(Child("Default Button")))
     };

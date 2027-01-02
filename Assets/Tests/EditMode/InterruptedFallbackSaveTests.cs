@@ -55,10 +55,10 @@ public class InterruptedFallbackSaveTests
     private string TempPath => SettingsPath + ".tmp";
     private string CorruptPath => SettingsPath + ".corrupt";
 
-    private static string SettingsJson(float spawnInterval) => JsonUtility.ToJson(new GameSettings { SpawnInterval = spawnInterval });
-    private static readonly string CutOffJson = SettingsJson(4).Substring(0, 30);
+    private static string SettingsJson(float joystickSpeed) => JsonUtility.ToJson(new GameSettings { JoystickSpeed = joystickSpeed });
+    private static readonly string CutOffJson = SettingsJson(14).Substring(0, 30);
 
-    private float LoadedSpawnInterval() => SaveManager.LoadFile<GameSettings>(SettingsPath).SpawnInterval;
+    private float LoadedJoystickSpeed() => SaveManager.LoadFile<GameSettings>(SettingsPath).JoystickSpeed;
 
     private static void ExpectOneWarning(string pattern) =>
         LogAssert.Expect(LogType.Warning, new Regex(@"gameSettings\.json.*" + pattern));
@@ -70,15 +70,15 @@ public class InterruptedFallbackSaveTests
     {
         if (state != "missing")
             File.WriteAllText(SettingsPath, DamagedSave(state));
-        File.WriteAllText(TempPath, SettingsJson(2.5f));
+        File.WriteAllText(TempPath, SettingsJson(12));
         ExpectOneWarning(@"recovered.*gameSettings\.json\.tmp");
 
-        Assert.AreEqual(2.5f, LoadedSpawnInterval());
-        Assert.AreEqual(2.5f, LoadedSpawnInterval(), "The second load");
+        Assert.AreEqual(12f, LoadedJoystickSpeed());
+        Assert.AreEqual(12f, LoadedJoystickSpeed(), "The second load");
 
         LogAssert.NoUnexpectedReceived();
-        Assert.AreEqual(SettingsJson(2.5f), File.ReadAllText(SettingsPath));
-        Assert.AreEqual(SettingsJson(2.5f), File.ReadAllText(TempPath), "The temp file stays until the next save");
+        Assert.AreEqual(SettingsJson(12), File.ReadAllText(SettingsPath));
+        Assert.AreEqual(SettingsJson(12), File.ReadAllText(TempPath), "The temp file stays until the next save");
         if (state == "missing")
             Assert.IsFalse(File.Exists(CorruptPath));
         else
@@ -88,27 +88,27 @@ public class InterruptedFallbackSaveTests
     [Test]
     public void ValidSave_IgnoresTheTempFile()
     {
-        File.WriteAllText(SettingsPath, SettingsJson(4));
-        File.WriteAllText(TempPath, SettingsJson(2.5f));
+        File.WriteAllText(SettingsPath, SettingsJson(14));
+        File.WriteAllText(TempPath, SettingsJson(12));
 
-        Assert.AreEqual(4f, LoadedSpawnInterval());
+        Assert.AreEqual(14f, LoadedJoystickSpeed());
 
         LogAssert.NoUnexpectedReceived();
-        Assert.AreEqual(SettingsJson(4), File.ReadAllText(SettingsPath));
+        Assert.AreEqual(SettingsJson(14), File.ReadAllText(SettingsPath));
     }
 
     [Test]
     public void SaveThatCannotBeRead_IgnoresTheTempFile()
     {
-        File.WriteAllText(SettingsPath, SettingsJson(4));
-        File.WriteAllText(TempPath, SettingsJson(2.5f));
+        File.WriteAllText(SettingsPath, SettingsJson(14));
+        File.WriteAllText(TempPath, SettingsJson(12));
         LogAssert.Expect(LogType.Error, new Regex(@"could not read 'gameSettings\.json'"));
 
         using (new FileStream(SettingsPath, FileMode.Open, FileAccess.Read, FileShare.None))
-            Assert.AreEqual(3f, LoadedSpawnInterval(), "The default");
+            Assert.AreEqual(8f, LoadedJoystickSpeed(), "The default");
 
         LogAssert.NoUnexpectedReceived();
-        Assert.AreEqual(SettingsJson(4), File.ReadAllText(SettingsPath));
+        Assert.AreEqual(SettingsJson(14), File.ReadAllText(SettingsPath));
     }
 
     [Test]
@@ -118,14 +118,14 @@ public class InterruptedFallbackSaveTests
     {
         File.WriteAllText(SettingsPath, DamagedSave(state));
         if (temp != "missing")
-            File.WriteAllText(TempPath, temp == "locked" ? SettingsJson(2.5f) : DamagedSave(temp));
+            File.WriteAllText(TempPath, temp == "locked" ? SettingsJson(12) : DamagedSave(temp));
         ExpectOneWarning("reset to defaults");
         // A locked temp file also makes the save of the defaults fail
         if (temp == "locked")
             LogAssert.Expect(LogType.Error, new Regex(@"could not save 'gameSettings\.json'"));
 
         using (temp == "locked" ? new FileStream(TempPath, FileMode.Open, FileAccess.Read, FileShare.None) : null)
-            Assert.AreEqual(3f, LoadedSpawnInterval(), "The default");
+            Assert.AreEqual(8f, LoadedJoystickSpeed(), "The default");
 
         LogAssert.NoUnexpectedReceived();
         Assert.AreEqual(DamagedSave(state), File.ReadAllText(CorruptPath));
@@ -134,7 +134,7 @@ public class InterruptedFallbackSaveTests
     [Test]
     public void RecoveredTempFile_IsRepairedLikeANormalLoad([Values("missing field", "invalid value")] string fault)
     {
-        string bad = fault == "missing field" ? "{\"SpawnInterval\":2.5}" : "{\"JoystickSpeed\":-1,\"SpawnInterval\":2.5,\"WorldScale\":99}";
+        string bad = fault == "missing field" ? "{\"joystickType\":1}" : "{\"joystickType\":1,\"JoystickSpeed\":-1,\"WorldScale\":99}";
         File.WriteAllText(SettingsPath, "");
         File.WriteAllText(TempPath, bad);
         ExpectOneWarning("recovered");
@@ -146,7 +146,7 @@ public class InterruptedFallbackSaveTests
 
         GameSettings loaded = SaveManager.LoadFile<GameSettings>(SettingsPath);
 
-        Assert.AreEqual(2.5f, loaded.SpawnInterval);
+        Assert.AreEqual(JoystickType.Floating, loaded.joystickType);
         Assert.AreEqual(8f, loaded.JoystickSpeed);
         Assert.AreEqual(fault == "missing field" ? 1f : 3f, loaded.WorldScale);
         LogAssert.NoUnexpectedReceived();
@@ -156,7 +156,7 @@ public class InterruptedFallbackSaveTests
     [Test]
     public void RecoveredSaveThatCannotBePutBack_StaysInTheTempFile()
     {
-        const string invalid = "{\"JoystickSpeed\":-1,\"SpawnInterval\":2.5}";
+        const string invalid = "{\"JoystickSpeed\":-1,\"WorldScale\":2}";
         File.WriteAllText(SettingsPath, "");
         File.WriteAllText(TempPath, invalid);
         ExpectOneWarning("recovered.*[Cc]ould not put it back");
@@ -164,7 +164,7 @@ public class InterruptedFallbackSaveTests
 
         // The save can be read but not written
         using (new FileStream(SettingsPath, FileMode.Open, FileAccess.Read, FileShare.Read))
-            Assert.AreEqual(2.5f, LoadedSpawnInterval());
+            Assert.AreEqual(2f, SaveManager.LoadFile<GameSettings>(SettingsPath).WorldScale);
 
         LogAssert.NoUnexpectedReceived();
         Assert.AreEqual(invalid, File.ReadAllText(TempPath));
@@ -175,12 +175,12 @@ public class InterruptedFallbackSaveTests
     public void DamagedReadOnlySave_IsStillRecoveredFromTheTempFile()
     {
         File.WriteAllText(SettingsPath, "");
-        File.WriteAllText(TempPath, SettingsJson(2.5f));
+        File.WriteAllText(TempPath, SettingsJson(12));
         File.SetAttributes(SettingsPath, FileAttributes.ReadOnly);
         ExpectOneWarning("recovered.*[Cc]ould not put it back");
         try
         {
-            Assert.AreEqual(2.5f, LoadedSpawnInterval());
+            Assert.AreEqual(12f, LoadedJoystickSpeed());
         }
         finally
         {
@@ -190,7 +190,7 @@ public class InterruptedFallbackSaveTests
         }
 
         LogAssert.NoUnexpectedReceived();
-        Assert.AreEqual(SettingsJson(2.5f), File.ReadAllText(TempPath), "The only good copy");
+        Assert.AreEqual(SettingsJson(12), File.ReadAllText(TempPath), "The only good copy");
     }
 
     [Test]

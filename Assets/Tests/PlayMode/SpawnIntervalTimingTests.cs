@@ -27,17 +27,16 @@ public class SpawnIntervalTimingTests : PlaySceneTest
     {
         CreateManagers();
         yield return StartGame();
-        float startedAt = Time.time;
 
+        // Counted from the load of the scene: the first frames after it are long, so a test sees the first enemy late
         yield return WaitFor(() => Object.FindFirstObjectByType<Enemy>() != null, "No first enemy");
-        float firstAt = Time.time;
-        Assert.AreEqual(0f, firstAt - startedAt, 0.5f, "Seconds until the first enemy");
+        Assert.Less(Time.timeSinceLevelLoad, 1f, "Seconds until the first enemy");
 
         // Out of the way, so it cannot hurt the player and the next one found is the second
         Object.FindFirstObjectByType<Enemy>().gameObject.SetActive(false);
         Time.timeScale = 3;
         yield return WaitFor(() => Object.FindFirstObjectByType<Enemy>() != null, "No second enemy");
 
-        Assert.AreEqual(3f, Time.time - firstAt, 0.3f, "Seconds between two enemies");
+        Assert.AreEqual(3f, Time.timeSinceLevelLoad, 0.3f, "Seconds until the second enemy");
     }
 }

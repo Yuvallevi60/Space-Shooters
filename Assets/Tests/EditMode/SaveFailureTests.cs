@@ -124,7 +124,7 @@ public class SaveFailureTests
         Assert.DoesNotThrow(() => loaded = SaveManager.LoadFile<GameSettings>(path));
 
         Assert.IsNotNull(loaded);
-        Assert.AreEqual(new GameSettings().SpawnInterval, loaded.SpawnInterval);
+        Assert.AreEqual(new GameSettings().JoystickSpeed, loaded.JoystickSpeed);
     }
 
     [Test]

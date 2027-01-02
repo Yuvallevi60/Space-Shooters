@@ -69,13 +69,11 @@ public class SaveRepairTests
         Assert.AreEqual(4f, loaded.GetStatValue("Strength"));
     }
 
-    [TestCase("SpawnInterval")]
     [TestCase("WorldScale")]
     [TestCase("JoystickSpeed")]
     public void GameSettings_ZeroOrNegativeField_IsResetToDefault(string field)
     {
-        var saved = new GameSettings { SpawnInterval = 5, WorldScale = 2, JoystickSpeed = 6 };
-        if (field == "SpawnInterval") saved.SpawnInterval = 0;
+        var saved = new GameSettings { WorldScale = 2, JoystickSpeed = 6 };
         if (field == "WorldScale") saved.WorldScale = -1;
         if (field == "JoystickSpeed") saved.JoystickSpeed = 0;
         string path = WriteSave("gameSettings.json", saved);
@@ -83,7 +81,6 @@ public class SaveRepairTests
 
         GameSettings loaded = SaveManager.LoadFile<GameSettings>(path);
 
-        Assert.AreEqual(field == "SpawnInterval" ? 3f : 5f, loaded.SpawnInterval);
         Assert.AreEqual(field == "WorldScale" ? 1f : 2f, loaded.WorldScale);
         Assert.AreEqual(field == "JoystickSpeed" ? 8f : 6f, loaded.JoystickSpeed);
     }
@@ -162,14 +159,14 @@ public class SaveRepairTests
     [Test]
     public void GameSettings_Repair_IsSavedBack_SoTheNextLoadHasNoWarning()
     {
-        string path = WriteSave("gameSettings.json", new GameSettings { SpawnInterval = 0 });
-        LogAssert.Expect(LogType.Warning, new Regex("gameSettings.json.*SpawnInterval"));
+        string path = WriteSave("gameSettings.json", new GameSettings { WorldScale = 0 });
+        LogAssert.Expect(LogType.Warning, new Regex("gameSettings.json.*WorldScale"));
         SaveManager.LoadFile<GameSettings>(path);
 
         GameSettings reloaded = SaveManager.LoadFile<GameSettings>(path);
 
         LogAssert.NoUnexpectedReceived();
-        Assert.AreEqual(3f, reloaded.SpawnInterval);
+        Assert.AreEqual(1f, reloaded.WorldScale);
     }
 
     // #18: a stat saved without MinValue/MaxValue loads as 0/0/0. Min and Max always come from the defaults.
@@ -241,13 +238,11 @@ public class SaveRepairTests
     [Category("settings")][Category("saves")]
     [TestCase("JoystickSpeed", 25f, 20f)]
     [TestCase("JoystickSpeed", 2f, 5f)]
-    [TestCase("SpawnInterval", 9f, 5f)]
-    [TestCase("SpawnInterval", 0.04f, 0.1f)]
     [TestCase("WorldScale", 5f, 3f)]
     [TestCase("WorldScale", 0.5f, 1f)]
     public void GameSettings_ValueOutsideSettingsRange_IsClampedWithOneWarning(string field, float saved, float expected)
     {
-        var settings = new GameSettings { JoystickSpeed = 12, SpawnInterval = 2.5f, WorldScale = 2 };
+        var settings = new GameSettings { JoystickSpeed = 12, WorldScale = 2 };
         SetSetting(settings, field, saved);
         string path = WriteSave("gameSettings.json", settings);
         LogAssert.Expect(LogType.Warning, new Regex("gameSettings.json.*" + field));
@@ -255,26 +250,25 @@ public class SaveRepairTests
         GameSettings loaded = SaveManager.LoadFile<GameSettings>(path);
 
         LogAssert.NoUnexpectedReceived();
-        var want = new GameSettings { JoystickSpeed = 12, SpawnInterval = 2.5f, WorldScale = 2 };
+        var want = new GameSettings { JoystickSpeed = 12, WorldScale = 2 };
         SetSetting(want, field, expected);
         Assert.AreEqual(want.JoystickSpeed, loaded.JoystickSpeed, 1e-5f);
-        Assert.AreEqual(want.SpawnInterval, loaded.SpawnInterval, 1e-5f);
         Assert.AreEqual(want.WorldScale, loaded.WorldScale, 1e-5f);
     }
 
     // The other tests write the file from GameSettings itself, so they would also pass under a new name (#154)
     [Test]
     [Category("settings")][Category("saves")]
-    public void GameSettings_SpawnInterval_IsLoadedFromAndSavedUnderItsName()
+    public void GameSettings_WorldScale_IsLoadedFromAndSavedUnderItsName()
     {
-        string path = WriteRaw("gameSettings.json", "{\"joystickType\":0,\"JoystickSpeed\":12.0,\"SpawnInterval\":2.5,\"WorldScale\":2.0}");
+        string path = WriteRaw("gameSettings.json", "{\"joystickType\":0,\"JoystickSpeed\":12.0,\"WorldScale\":2.0}");
 
         GameSettings loaded = SaveManager.LoadFile<GameSettings>(path);
-        Assert.AreEqual(2.5f, loaded.SpawnInterval);
+        Assert.AreEqual(2f, loaded.WorldScale);
 
-        loaded.SpawnInterval = 4.5f;
+        loaded.WorldScale = 3;
         SaveManager.SaveFile(loaded, path);
-        StringAssert.Contains("\"SpawnInterval\":4.5", File.ReadAllText(path));
+        StringAssert.Contains("\"WorldScale\":3", File.ReadAllText(path));
     }
 
     // The spawn interval is no longer a setting (#182), and an old file is not converted
@@ -297,39 +291,8 @@ public class SaveRepairTests
         StringAssert.Contains("\"JoystickSpeed\":12", saved);
     }
 
-    // The spawn interval was saved under another name before #145, and an old file is not converted.
-    // The old name is in two parts so that a search for it finds only code that still uses it.
-    [Test]
-    [Category("settings")][Category("saves")]
-    public void GameSettings_FileWithTheOldIntervalName_GetsTheDefaultAndKeepsTheOthers()
-    {
-        string path = WriteRaw("gameSettings.json", "{\"joystickType\":1,\"JoystickSpeed\":12.0,\"Spawn" + "Rate\":2.5,\"WorldScale\":2.0}");
-
-        GameSettings loaded = SaveManager.LoadFile<GameSettings>(path);
-
-        LogAssert.NoUnexpectedReceived();
-        Assert.AreEqual(3f, loaded.SpawnInterval);
-        Assert.AreEqual(JoystickType.Floating, loaded.joystickType);
-        Assert.AreEqual(12f, loaded.JoystickSpeed);
-        Assert.AreEqual(2f, loaded.WorldScale);
-    }
-
-    [Test]
-    [Category("settings")][Category("saves")]
-    public void GameSettings_SpawnIntervalNotOnATenth_IsRoundedWithOneWarning()
-    {
-        string path = WriteSave("gameSettings.json", new GameSettings { SpawnInterval = 2.37f });
-        LogAssert.Expect(LogType.Warning, new Regex("gameSettings.json.*SpawnInterval"));
-
-        GameSettings loaded = SaveManager.LoadFile<GameSettings>(path);
-
-        LogAssert.NoUnexpectedReceived();
-        Assert.AreEqual(2.4f, loaded.SpawnInterval);
-    }
-
     [Category("settings")][Category("saves")]
     [TestCase("JoystickSpeed", 20f)]
-    [TestCase("SpawnInterval", 5f)]
     [TestCase("WorldScale", 3f)]
     public void GameSettings_PositiveInfinity_IsClampedToTheMaximum(string field, float max)
     {
@@ -344,7 +307,6 @@ public class SaveRepairTests
 
     [Category("settings")][Category("saves")]
     [TestCase("JoystickSpeed", 8f)]
-    [TestCase("SpawnInterval", 3f)]
     [TestCase("WorldScale", 1f)]
     public void GameSettings_NaN_IsResetToDefault(string field, float defaultValue)
     {
@@ -361,11 +323,11 @@ public class SaveRepairTests
     [Category("settings")][Category("saves")]
     public void GameSettings_ClampedFile_IsWrittenOnce_AndTheNextLoadLogsAndWritesNothing()
     {
-        string path = WriteSave("gameSettings.json", new GameSettings { WorldScale = 5, SpawnInterval = 2.37f });
+        string path = WriteSave("gameSettings.json", new GameSettings { WorldScale = 5, JoystickSpeed = 25 });
         var stamp = new DateTime(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc);
         File.SetLastWriteTimeUtc(path, stamp);
-        LogAssert.Expect(LogType.Warning, new Regex("gameSettings.json.*SpawnInterval"));
         LogAssert.Expect(LogType.Warning, new Regex("gameSettings.json.*WorldScale"));
+        LogAssert.Expect(LogType.Warning, new Regex("gameSettings.json.*JoystickSpeed"));
 
         SaveManager.LoadFile<GameSettings>(path);
 
@@ -373,7 +335,7 @@ public class SaveRepairTests
         Assert.AreNotEqual(stamp, File.GetLastWriteTimeUtc(path));
         GameSettings onDisk = JsonUtility.FromJson<GameSettings>(File.ReadAllText(path));
         Assert.AreEqual(3f, onDisk.WorldScale);
-        Assert.AreEqual(2.4f, onDisk.SpawnInterval);
+        Assert.AreEqual(20f, onDisk.JoystickSpeed);
 
         File.SetLastWriteTimeUtc(path, stamp);
         SaveManager.LoadFile<GameSettings>(path);
@@ -383,11 +345,11 @@ public class SaveRepairTests
     }
 
     [Category("settings")][Category("saves")]
-    [TestCase(5f, 0.1f, 1f)]
-    [TestCase(20f, 5f, 3f)]
-    public void GameSettings_ValuesAtTheRangeBounds_AreKeptAndNotRewritten(float joystickSpeed, float spawnInterval, float worldScale)
+    [TestCase(5f, 1f)]
+    [TestCase(20f, 3f)]
+    public void GameSettings_ValuesAtTheRangeBounds_AreKeptAndNotRewritten(float joystickSpeed, float worldScale)
     {
-        string path = WriteSave("gameSettings.json", new GameSettings { JoystickSpeed = joystickSpeed, SpawnInterval = spawnInterval, WorldScale = worldScale });
+        string path = WriteSave("gameSettings.json", new GameSettings { JoystickSpeed = joystickSpeed, WorldScale = worldScale });
         var stamp = new DateTime(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc);
         File.SetLastWriteTimeUtc(path, stamp);
 
@@ -395,7 +357,6 @@ public class SaveRepairTests
 
         LogAssert.NoUnexpectedReceived();
         Assert.AreEqual(joystickSpeed, loaded.JoystickSpeed);
-        Assert.AreEqual(spawnInterval, loaded.SpawnInterval);
         Assert.AreEqual(worldScale, loaded.WorldScale);
         Assert.AreEqual(stamp, File.GetLastWriteTimeUtc(path));
     }
@@ -403,14 +364,12 @@ public class SaveRepairTests
     private static void SetSetting(GameSettings settings, string field, float value)
     {
         if (field == "JoystickSpeed") settings.JoystickSpeed = value;
-        if (field == "SpawnInterval") settings.SpawnInterval = value;
         if (field == "WorldScale") settings.WorldScale = value;
     }
 
     private static float GetSetting(GameSettings settings, string field) => field switch
     {
         "JoystickSpeed" => settings.JoystickSpeed,
-        "SpawnInterval" => settings.SpawnInterval,
         _ => settings.WorldScale
     };
 

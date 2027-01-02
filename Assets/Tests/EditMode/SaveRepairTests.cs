@@ -277,6 +277,26 @@ public class SaveRepairTests
         StringAssert.Contains("\"SpawnInterval\":4.5", File.ReadAllText(path));
     }
 
+    // The spawn interval is no longer a setting (#182), and an old file is not converted
+    [Test]
+    [Category("settings")][Category("saves")]
+    public void GameSettings_OldFileWithASpawnInterval_KeepsTheOthers_AndTheNextSaveDropsIt()
+    {
+        string path = WriteRaw("gameSettings.json", "{\"joystickType\":1,\"JoystickSpeed\":12.0,\"SpawnInterval\":0.6,\"WorldScale\":2.0}");
+
+        GameSettings loaded = SaveManager.LoadFile<GameSettings>(path);
+
+        LogAssert.NoUnexpectedReceived();
+        Assert.AreEqual(JoystickType.Floating, loaded.joystickType);
+        Assert.AreEqual(12f, loaded.JoystickSpeed);
+        Assert.AreEqual(2f, loaded.WorldScale);
+
+        SaveManager.SaveFile(loaded, path);
+        string saved = File.ReadAllText(path);
+        StringAssert.DoesNotContain("SpawnInterval", saved);
+        StringAssert.Contains("\"JoystickSpeed\":12", saved);
+    }
+
     // The spawn interval was saved under another name before #145, and an old file is not converted.
     // The old name is in two parts so that a search for it finds only code that still uses it.
     [Test]

@@ -70,6 +70,17 @@ public class MenuScreenRatioTests : PlaySceneTest
         }
     }
 
+    [Category("settings")]
+    [UnityTest]
+    public IEnumerator Settings_HaveThreeRows_SpreadEvenly()
+    {
+        yield return OpenSettingsAt(Ratio.R16x9);
+
+        RectTransform[] rows = Child("Fields").Cast<RectTransform>().ToArray();
+        CollectionAssert.AreEqual(new[] { "Joystick Type", "Joystick Speed", "World Scale" }, rows.Select(row => row.name));
+        Assert.AreEqual(rows[0].anchoredPosition.y - rows[1].anchoredPosition.y, rows[1].anchoredPosition.y - rows[2].anchoredPosition.y, Tolerance, "Space between the rows");
+    }
+
     // The longest label of the column and a value with a decimal point, so the widest the row gets
     [Category("settings")]
     [UnityTest]

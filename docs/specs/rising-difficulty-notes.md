@@ -107,6 +107,7 @@ None of them changed a ⚠️ decision. All eight came from the planning. The ca
 **Lessons for the command**
 - Explain each way with what the player feels and with numbers side by side, before asking which to build. In the interview the owner chose "both" in order to feel the difference, and the cards were written for more than the owner wanted.
 - Ask "what is the smallest version worth playing?" in the interview. It was never asked.
+- **To consider, not decided:** when the owner brings a big idea, the agent proposes to split it into small steps, and to build and play the first one before planning the next. Here the owner made the feature leaner alone, after three cards were already written. The agent never proposed it.
 - A switch that exists only to compare two options is a sign that the feature may be too big for a first try.
 - Present a decision to the owner in three parts: the topic and why a choice is needed, what was chosen, and the alternative. It took three tries: the English text of the cards, then headings with the choice, and only then the full explanation.
 - Approving the spec with no corrections did not mean that it was settled. The risk written in section 3 came true.
